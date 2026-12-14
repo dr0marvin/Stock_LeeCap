@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>국내 상위 10대 제약·바이오사 임상시험 대시보드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .cnt-btn {
+      transition: all 0.15s ease;
+    }
+    .cnt-btn:hover {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full border border-teal-200 mb-2">
+          <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+          ClinicalTrials.gov 실시간 기준 · 완료 건 제외
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          국내 매출 상위 10대 제약·바이오사 임상시험 대시보드
+        </h1>
+        <p class="text-sm text-slate-600 mt-1">
+          표의 <strong>임상 개수</strong> 또는 차트 막대를 클릭하면 해당 기업의 단계별 세부 임상시험 내역과 NCT 원문 링크를 확인할 수 있습니다. (2026-12-14 조회)
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnViewAll" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition">
+          <i data-lucide="list" class="w-3.5 h-3.5"></i>
+          전체 126건 보기
+        </button>
+        <button id="btnReset" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          선택 초기화
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <button type="button" id="kpiAll" class="text-left bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:border-teal-400 hover:shadow transition">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+          <span>진행 중인 스폰서 임상</span>
+          <i data-lucide="flask-conical" class="w-4 h-4 text-teal-600"></i>
+        </div>
+        <div id="kpiTotalVal" class="text-2xl font-bold text-slate-900 mt-2">126건</div>
+        <div class="text-xs text-teal-700 mt-1 font-medium">클릭하여 전체 목록 보기 →</div>
+      </button>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+          <span>임상 진행 기업</span>
+          <i data-lucide="building-2" class="w-4 h-4 text-sky-600"></i>
+        </div>
+        <div id="kpiCompaniesVal" class="text-2xl font-bold text-slate-900 mt-2">8개사</div>
+        <div class="text-xs text-slate-500 mt-1">매출 상위 10개사 중 (삼성바이오·광동 0건)</div>
+      </div>
+
+      <button type="button" id="kpiTopCompany" class="text-left bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:border-teal-400 hover:shadow transition">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+          <span>진행 중 임상 최다</span>
+          <i data-lucide="award" class="w-4 h-4 text-indigo-600"></i>
+        </div>
+        <div class="text-2xl font-bold text-slate-900 mt-2">대웅제약 28건</div>
+        <div class="text-xs text-indigo-700 mt-1 font-medium">클릭하여 대웅제약 상세 보기 →</div>
+      </button>
+
+      <button type="button" id="kpiPhase3" class="text-left bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:border-teal-400 hover:shadow transition">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+          <span>진행 중 3상 임상</span>
+          <i data-lucide="layers" class="w-4 h-4 text-blue-700"></i>
+        </div>
+        <div id="kpiP3Val" class="text-2xl font-bold text-slate-900 mt-2">24건</div>
+        <div class="text-xs text-blue-700 mt-1 font-medium">클릭하여 3상 전체 보기 →</div>
+      </button>
+    </section>
+
+    <!-- Chart Section -->
+    <section class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">기업별 진행 중 임상시험 단계 분포</h2>
+          <p class="text-xs text-slate-500">막대를 클릭하면 해당 기업의 세부 임상 목록이 아래에 열립니다.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-teal-700"></span>1상·1/2상</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-sky-600"></span>2상·2/3상</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-900"></span>3상</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-violet-600"></span>4상</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400"></span>관찰·기타</span>
+        </div>
+      </div>
+      <div class="relative h-80 w-full">
+        <canvas id="phaseChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Summary Matrix Table -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">매출 순위 10개사 단계별 임상시험 현황표</h2>
+          <p class="text-xs text-slate-500">숫자 버튼을 클릭하면 해당 기업·단계의 세부 임상시험 목록으로 바로 필터링됩니다. 괄호(+N)는 1/2상·2/3상 복합 임상입니다.</p>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead class="bg-slate-50 text-xs font-semibold text-slate-600 border-b border-slate-200">
+            <tr>
+              <th class="py-3 px-3 text-center w-12">순위</th>
+              <th class="py-3 px-3 min-w-[180px]">기업명 (영문 스폰서 · 2025 매출)</th>
+              <th class="py-3 px-2 text-center">1상</th>
+              <th class="py-3 px-2 text-center">2상</th>
+              <th class="py-3 px-2 text-center">3상</th>
+              <th class="py-3 px-2 text-center">4상</th>
+              <th class="py-3 px-2 text-center">관찰·기타</th>
+              <th class="py-3 px-2 text-center">합계</th>
+              <th class="py-3 px-3 min-w-[240px]">비고 (특이사항)</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody" class="divide-y divide-slate-100"></tbody>
+          <tfoot id="matrixFoot" class="bg-slate-50 font-semibold text-slate-800 border-t-2 border-slate-200"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Interactive Detail Panel -->
+    <section id="detailPanel" class="bg-white rounded-xl border-2 border-teal-500/40 shadow-md overflow-hidden scroll-mt-6">
+      <div class="bg-slate-900 text-white px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="detailBadge" class="px-2 py-0.5 text-xs font-semibold rounded bg-teal-500 text-white">전체 기업</span>
+            <h2 id="detailTitle" class="text-lg font-bold">세부 임상시험 내역</h2>
+          </div>
+          <p id="detailSubtitle" class="text-xs text-slate-300 mt-1">표의 숫자를 클릭하거나 아래 필터로 원하는 임상을 탐색하세요.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="companySelect" aria-label="기업 선택" class="text-xs bg-slate-800 text-white border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-400">
+            <option value="ALL">전체 10개사</option>
+          </select>
+          <select id="statusSelect" aria-label="모집 상태 필터" class="text-xs bg-slate-800 text-white border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-400">
+            <option value="ALL">모든 진행 상태</option>
+            <option value="RECRUITING">Recruiting (모집 중)</option>
+            <option value="ACTIVE_NOT_RECRUITING">Active, not recruiting (진행 중)</option>
+            <option value="NOT_YET_RECRUITING">Not yet recruiting (모집 예정)</option>
+            <option value="ENROLLING_BY_INVITATION">Enrolling by invitation (초대 모집)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Phase Tabs + Search -->
+      <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div id="phaseTabs" class="flex flex-wrap items-center gap-1.5"></div>
+        <div class="relative w-full lg:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="searchInput" type="text" placeholder="약물명, 질환, NCT 번호 검색..." class="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+      </div>
+
+      <!-- Detail List -->
+      <div id="detailList" class="divide-y divide-slate-100 max-h-[640px] overflow-y-auto"></div>
+    </section>
+
+    <footer class="text-xs text-slate-500 pt-2 flex flex-col sm:flex-row justify-between gap-2">
+      <span>출처: ClinicalTrials.gov API v2 (Lead Sponsor 기준, 2026-12-14 조회) · 2025년 매출 순위 기준</span>
+      <span>완료(Completed)·중단(Terminated)·철회(Withdrawn)·상태미상(Unknown) 제외</span>
+    </footer>
+  </div>
+
+  <script>
+    const DATA = [{"rank": 1, "krName": "삼성바이오로직스", "enName": "Samsung Biologics", "revenue": "4조 5,570억 원", "activeCount": 0, "counts": {"p1": 0, "p12": 0, "p2": 0, "p23": 0, "p3": 0, "p4": 0, "obs": 0}, "note": "CDMO 사업 특성상 자체 스폰서 진행 임상 0건 (바이오시밀러는 관계사 Samsung Bioepis 수행)", "studies": []}, {"rank": 2, "krName": "셀트리온", "enName": "Celltrion", "revenue": "4조 1,625억 원", "activeCount": 9, "counts": {"p1": 1, "p12": 0, "p2": 0, "p23": 0, "p3": 5, "p4": 0, "obs": 3}, "note": "글로벌 3상 바이오시밀러 5건(키트루다·코센틱스·다잘렉스 SC·오크레부스 등) 집중", "studies": [{"nctId": "NCT06997055", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "ROLL'YN-UST: an Observational Study in Patients Treated by Steqeyma®, an Ustekinumab Biosimilar", "interventions": ["Ustekinumab 45 mg", "Ustekinumab 90 mg"], "conditions": ["Crohn Disease", "Plaque Psoriasis"], "sponsor": "Celltrion HealthCare France", "startDate": "2025-03-17"}, {"nctId": "NCT06630559", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE3", "title": "A Study to Compare Efficacy and Safety of CT-P55 and Cosentyx in Patients With Moderate to Severe Psoriasis", "interventions": ["CT-P55", "EU-approved Cosentyx"], "conditions": ["Plaque Psoriasis"], "sponsor": "Celltrion", "startDate": "2025-05-26"}, {"nctId": "NCT05866614", "status": "ACTIVE_NOT_RECRUITING", "phase": "OBSERVATIONAL", "title": "A Study to Evaluate the Safety of Remsima® SC in the Treatment of RA, AS, PsA and Ps", "interventions": ["Remsima IV", "Remsima SC"], "conditions": ["Rheumatoid Arthritis", "Ankylosing Spondylitis", "Psoriatic Arthritis"], "sponsor": "Celltrion", "startDate": "2023-01-13"}, {"nctId": "NCT06939595", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE3", "title": "A Study to Compare Effects and Safety of CT-P51 and Keytruda in Patients With Previously Untreated Metastatic Lung Cancer", "interventions": ["CT-P51", "EU-approved Keytruda"], "conditions": ["Non Squamous Non Small Cell Lung Cancer"], "sponsor": "Celltrion", "startDate": "2025-01-30"}, {"nctId": "NCT06952478", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE3", "title": "A Study to Compare Pharmacokinetics, Efficacy and Safety of Subcutaneous CT-P44 and Darzalex Faspro in Combination With Lenalidomide and Dexamethasone in Patients With Refractory or Relapsed Multiple Myeloma", "interventions": ["CT-P44(Daratumumab)", "Darzalex Faspro(Daratumumab)"], "conditions": ["Refractory or Relapsed Multiple Myeloma"], "sponsor": "Celltrion", "startDate": "2025-08-12"}, {"nctId": "NCT07425639", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "ROLL'YN-OMA: an Observational Study in Patients Treated by Omlyclo®, an Omalizumab Biosimilar", "interventions": ["Omalizumab"], "conditions": ["Chronic Spontaneous Urticaria (CSU)", "Allergic Asthma"], "sponsor": "Celltrion HealthCare France", "startDate": "2025-10-02"}, {"nctId": "NCT07200986", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE1", "title": "Study to Compare Pharmacokinetics and Safety of CT-P52 and US-licensed Taltz in Healthy Subjects", "interventions": ["Ixekizumab"], "conditions": ["Healthy Participants"], "sponsor": "Celltrion", "startDate": "2025-09-17"}, {"nctId": "NCT05906992", "status": "RECRUITING", "phase": "PHASE3", "title": "A Study to Compare Efficacy, Pharmacokinetics, Pharmacodynamics and Safety of CT-P53 and Ocrevus in Patients With Relapsing-remitting Multiple Sclerosis", "interventions": ["CT-P53", "US-Ocrevus", "EU-Ocrevus"], "conditions": ["Relapsing-remitting Multiple Sclerosis"], "sponsor": "Celltrion", "startDate": "2024-01-11"}, {"nctId": "NCT07093476", "status": "RECRUITING", "phase": "PHASE3", "title": "Efficacy and Safety of Add-On Therapy With Empagliflozin in Patients With Type 2 Diabetes on a Background of Alogliptin and Metformin", "interventions": ["Metformin", "Alogliptin", "empagliflozin"], "conditions": ["T2DM", "Diabete Type 2", "DM"], "sponsor": "Celltrion", "startDate": "2025-07-18"}]}, {"rank": 3, "krName": "유한양행", "enName": "Yuhan Corporation", "revenue": "2조 1,866억 원", "activeCount": 12, "counts": {"p1": 4, "p12": 3, "p2": 1, "p23": 0, "p3": 1, "p4": 1, "obs": 2}, "note": "1/2상 항암 표적·이중항체 3건(YH42946·YH32364·YH32367), 2상 두드러기 신약 레시게르셉트", "studies": [{"nctId": "NCT06517914", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE1", "title": "A First-in-Human, Single- and Multiple-Ascending Dose Study of YH35995 in Healthy Adult Male Participants", "interventions": ["YH35995", "Placebo"], "conditions": ["Healthy Participants"], "sponsor": "Yuhan Corporation", "startDate": "2024-07-29"}, {"nctId": "NCT06616766", "status": "RECRUITING", "phase": "PHASE1/PHASE2", "title": "A Phase 1/2, Open-label, Multicenter, FIH Study to Evaluate Safety, Tolerability, PK and Anti-tumor Activity of YH42946", "interventions": ["YH42946"], "conditions": ["NSCLC (Non-small Cell Lung Cancer)", "Solid Tumor"], "sponsor": "Yuhan Corporation", "startDate": "2024-10-02"}, {"nctId": "NCT06282549", "status": "ACTIVE_NOT_RECRUITING", "phase": "OBSERVATIONAL", "title": "Study to Evaluate the Efficacy and Safety of TEL/AML/CTD in Elderly Patients with Essential Hypertension", "interventions": ["Telmisartan/Amlodipine/Chlorthalidone(Truset)"], "conditions": ["Essential Hypertension"], "sponsor": "Yuhan Corporation", "startDate": "2022-06-08"}, {"nctId": "NCT07962097", "status": "NOT_YET_RECRUITING", "phase": "PHASE1", "title": "A Phase 1 Study of YH25724 in Healthy Participants and Participants With Overweight or Obesity and Hepatic Steatosis", "interventions": ["YH25724", "Placebo"], "conditions": ["Healthy Participants"], "sponsor": "Yuhan Corporation", "startDate": "2026-12-15"}, {"nctId": "NCT07912840", "status": "RECRUITING", "phase": "PHASE1", "title": "Bioequivalence Study Between YHP2508B and YHR2602 in Healthy Subjects", "interventions": ["YHP2508B", "YHR2602"], "conditions": ["Healthy Subjects (HS)"], "sponsor": "Yuhan Corporation", "startDate": "2026-10-16"}, {"nctId": "NCT07415551", "status": "RECRUITING", "phase": "PHASE2", "title": "Phase 2 Study of Lesigercept in Adult Patients With Chronic Spontaneous Urticaria Who Are Inadequately Controlled by H1-Antihistamines", "interventions": ["Lesigercept", "Placebo"], "conditions": ["Allergic Diseases", "Chronic Spontaneous Urticaria (CSU)"], "sponsor": "Yuhan Corporation", "startDate": "2026-03-26"}, {"nctId": "NCT06975410", "status": "RECRUITING", "phase": "PHASE1/PHASE2", "title": "Clinical Trial of YH32364 in Patients With Locally Advanced or Metastatic EGFR Overexpressing Solid Tumors", "interventions": ["YH32364"], "conditions": ["EGFR Overexpression", "Locally Advanced Solid Tumor", "Metastatic Solid Tumor"], "sponsor": "Yuhan Corporation", "startDate": "2025-06-12"}, {"nctId": "NCT07912827", "status": "RECRUITING", "phase": "PHASE1", "title": "Bioequivalence Study Between YHP2508A and YHR2601 in Healthy Subjects", "interventions": ["YHP2508A", "YHR2601"], "conditions": ["Healthy Subjects (HS)"], "sponsor": "Yuhan Corporation", "startDate": "2026-10-20"}, {"nctId": "NCT06625957", "status": "RECRUITING", "phase": "PHASE3", "title": "Clinical Trial to Evaluate the Safety and Efficacy of NTCB02-1 in Patients Who Require Parenteral Nutrition", "interventions": ["NTCB02-1", "NTCB-C"], "conditions": ["Parenteral Nutrition"], "sponsor": "Yuhan Corporation", "startDate": "2024-12-04"}, {"nctId": "NCT05523947", "status": "RECRUITING", "phase": "PHASE1/PHASE2", "title": "Clinical Trial of YH32367 in Patients With HER2 Positive Locally Advanced or Metastatic Solid Tumor", "interventions": ["YH32367"], "conditions": ["HER2-Positive Solid Tumor"], "sponsor": "Yuhan Corporation", "startDate": "2022-08-26"}, {"nctId": "NCT06247280", "status": "ACTIVE_NOT_RECRUITING", "phase": "OBSERVATIONAL", "title": "Korean Registry of Non-Small Cell Lung Cancer Patients with EGFR Mutation", "interventions": [], "conditions": ["NSCLC"], "sponsor": "Yuhan Corporation", "startDate": "2022-06-24"}, {"nctId": "NCT06041529", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE4", "title": "Study to Evaluate the Efficacy and Safety of TEL/AML/CTD in Elderly Patients With Essential Hypertension", "interventions": ["Telmisartan/Amlodipine/Chlorthalidone 40/5/12.5 mg", "Telmisartan/Amlodipine/Hydrochlorothiazide 40/5/25 mg"], "conditions": ["Essential Hypertension"], "sponsor": "Yuhan Corporation", "startDate": "2023-10-18"}]}, {"rank": 4, "krName": "GC녹십자", "enName": "GC Biopharma (Green Cross)", "revenue": "1조 9,913억 원", "activeCount": 11, "counts": {"p1": 3, "p12": 1, "p2": 2, "p23": 1, "p3": 3, "p4": 0, "obs": 1}, "note": "희귀질환(산필리포 A형·헌터증후군·파브리병)과 백신·혈액제제 3상 균형", "studies": [{"nctId": "NCT07883928", "status": "RECRUITING", "phase": "PHASE2/PHASE3", "title": "Clinical Trial to Evaluate the Immunogenicity and Safety of GC3114B in Adults Aged 65 Years or Older", "interventions": ["vaccination of GC3114B", "Vaccination of Efluelda"], "conditions": ["Influenza A, Influenza B", "Influenza Vaccination"], "sponsor": "GC Biopharma Corp", "startDate": "2026-10-12"}, {"nctId": "NCT06567769", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE1", "title": "Phase 1 Study of GC1130A in Patients With Sanfilippo Syndrome Type A (MPS IIIA)", "interventions": ["GC1130A"], "conditions": ["Sanfilippo Syndrome Type A"], "sponsor": "GC Biopharma Corp", "startDate": "2024-11-21"}, {"nctId": "NCT07054099", "status": "RECRUITING", "phase": "PHASE3", "title": "A Study to Evaluate Immunogenicity and Safety After the First and Second Doses of MG1111 (BARYCELA Inj.) in Healthy Children Aged 12 Months to 12 Years", "interventions": ["MG1111 (Barycela inj.)", "VARIVAX™"], "conditions": ["Varicella (Chickenpox)", "Chickenpox Vaccine"], "sponsor": "GC Biopharma Corp", "startDate": "2026-03-17"}, {"nctId": "NCT05422508", "status": "RECRUITING", "phase": "PHASE2", "title": "Evaluate the Safety and Immunogenicity After MG1111(BARICELA Inj.) as 2nd Vaccination in 4 ~ 6 Year Old Healthy Children With a History of 1st Varicella Vaccination", "interventions": ["MG1111 (BARICELA)", "VARIVAX", "Suduvax"], "conditions": ["Varicella"], "sponsor": "Green Cross Corporation", "startDate": "2022-07-05"}, {"nctId": "NCT04565015", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE3", "title": "Study of Immune Globulin Intravenous (Human) GC5107 in Pediatric Subjects With Primary Humoral Immunodeficiency", "interventions": ["GC5107"], "conditions": ["Primary Immune Deficiency"], "sponsor": "GC Biopharma Corp", "startDate": "2020-12-21"}, {"nctId": "NCT05686759", "status": "RECRUITING", "phase": "PHASE3", "title": "A Study to Investigate the Safety and Efficacy of Undiluted Intravenous Infusion of I.V.-Hepabig Inj.", "interventions": ["Undiluted I.V.-Hepabig inj(GC5103)", "Diluted I.V.-Hepabig inj(GC5103)"], "conditions": ["Hepatitis B"], "sponsor": "GC Biopharma Corp", "startDate": "2023-04-13"}, {"nctId": "NCT06858397", "status": "RECRUITING", "phase": "PHASE1/PHASE2", "title": "A proof-of Concept Study to Assess Safety and Tolerability of HM15421/GC1134A in Patients With Fabry Disease", "interventions": ["HM15421/GC1134A"], "conditions": ["Fabry Disesase"], "sponsor": "GC Biopharma Corp", "startDate": "2025-05-14"}, {"nctId": "NCT07936188", "status": "ENROLLING_BY_INVITATION", "phase": "PHASE2", "title": "Phase 2 Study of GC4006A in Healthy Adults", "interventions": ["GC4006A", "GC4006A", "COMIRNATY"], "conditions": ["Covid-19 Prevention"], "sponsor": "GC Biopharma Corp", "startDate": "2026-10-26"}, {"nctId": "NCT07728396", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE1", "title": "A Phase 1 Study to Evaluate the Safety and Immunogenicity of GC4006A in Healthy Adults", "interventions": ["GC4006A", "Normal Saline"], "conditions": ["COVID - 19"], "sponsor": "GC Biopharma Corp", "startDate": "2026-01-28"}, {"nctId": "NCT05422482", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE1", "title": "A Study to Evaluate the Safety, Tolerability, PK and PD of Intracerebroventricular GC1123 in Patients with MPS Ⅱ", "interventions": ["GC1123"], "conditions": ["Mucopolysaccharidosis II", "Hunter Syndrome"], "sponsor": "GC Biopharma Corp", "startDate": "2022-09-20"}, {"nctId": "NCT07084246", "status": "ACTIVE_NOT_RECRUITING", "phase": "OBSERVATIONAL", "title": "Evaluation of the Effectiveness and Safety of Rozetel Tablet in Patients After PCI: A Multi-Center Observational Study", "interventions": [], "conditions": ["Hypertension, Dyslipidemia"], "sponsor": "GC Biopharma Corp", "startDate": "2023-06-07"}]}, {"rank": 5, "krName": "종근당", "enName": "Chong Kun Dang Pharmaceutical", "revenue": "1조 6,924억 원", "activeCount": 12, "counts": {"p1": 4, "p12": 1, "p2": 0, "p23": 0, "p3": 3, "p4": 3, "obs": 1}, "note": "ADC·표적항암제(CKD-703·CKD-512), 바이오시밀러(CKD-706·CKD-704), 탈모치료제 CKD-843 3상", "studies": [{"nctId": "NCT05193565", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE4", "title": "Study to Compare the Efficacy and Safety After Conversion to RaparoBell® or My-Rept® in Kidney Transplant Patients", "interventions": ["Sirolimus", "Mycophenolate mofetil"], "conditions": ["Kidney Transplantation"], "sponsor": "Chong Kun Dang Pharmaceutical", "startDate": "2021-11-19"}, {"nctId": "NCT06643819", "status": "RECRUITING", "phase": "PHASE3", "title": "Phase 3 Trial to Evaluate the Efficacy and Safety of CKD-202A", "interventions": ["Sacubitril∙Valsartan(dose maintenance)", "Sacubitril∙Valsartan(dose increasing)", "Valsartan"], "conditions": ["Essential Hypertension"], "sponsor": "Chong Kun Dang Pharmaceutical", "startDate": "2024-10-14"}, {"nctId": "NCT06838286", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "Korean Study on Safety and Effectiveness of OAD Triple Therapy in Type 2 Diabetes", "interventions": ["SGLT2 inhibitor", "Thiazolidinedione", "DPP-4 inhibitor"], "conditions": ["Diabetes Mellitus, Type 2"], "sponsor": "Chong Kun Dang Pharmaceutical", "startDate": "2024-05-16"}, {"nctId": "NCT07358156", "status": "RECRUITING", "phase": "PHASE1", "title": "A Study to Compare the Pharmacokinetics, Pharmacodynamic, Immunogenicity, and Safety of CKD-706 With US-Dupixent®, and EU-Dupixent® in Healthy Adult Participants.", "interventions": ["CKD-706", "US-Dupixent", "EU-Dupixent"], "conditions": ["Atopic Dermatitis"], "sponsor": "Chong Kun Dang Pharmaceutical", "startDate": "2026-02-09"}, {"nctId": "NCT07959289", "status": "NOT_YET_RECRUITING", "phase": "PHASE3", "title": "Phase 3 Trial to Evaluate the Efficacy and Safety of D211 or D311 in Combination Therapy With D107", "interventions": ["D107, D211", "D107, D211, D311", "D107", "D408, D308"], "conditions": ["Essential Hypertension"], "sponsor": "Chong Kun Dang Pharmaceutical", "startDate": "2026-11-23"}, {"nctId": "NCT07532148", "status": "NOT_YET_RECRUITING", "phase": "PHASE1", "title": "Study of CKD-215 and D215 in Adults With BRCA-mutated Advanced Ovarian, Fallopian Tube, or Primary Peritoneal Cancer", "interventions": ["CKD-215", "D215"], "conditions": ["Ovarian Cancer"], "sponsor": "Chong Kun Dang Pharmaceutical", "startDate": "2026-06"}, {"nctId": "NCT07439094", "status": "RECRUITING", "phase": "PHASE1/PHASE2", "title": "A First-in-Human Study of CKD-703 in Advanced Solid Tumors and Non-Small Cell Lung Cancer", "interventions": ["CKD-703"], "conditions": ["Advanced Solid Tumors", "Non-Small Cell Lung Cancer"], "sponsor": "Chong Kun Dang Pharmaceutical", "startDate": "2026-04-16"}, {"nctId": "NCT07215637", "status": "RECRUITING", "phase": "PHASE1", "title": "Phase Ia/Ib Study of CKD-512 Alone and in Combination With Pembrolizumab in Subjects With Advanced or Metastatic Solid Tumors", "interventions": ["CKD-512", "Pembrolizumab"], "conditions": ["Advanced Solid Tumors", "Metastatic Solid Tumors"], "sponsor": "Chong Kun Dang Pharmaceutical", "startDate": "2025-10-16"}, {"nctId": "NCT07365358", "status": "NOT_YET_RECRUITING", "phase": "PHASE4", "title": "Evaluate the Efficacy and Safety of Empagliflozin or Glimepiride Combination Therapy in Type 2 Diabetes Mellitus Patients", "interventions": ["empagliflozin 10mg", "Glimepiride 1mg"], "conditions": ["Diabete Type 2"], "sponsor": "Chong Kun Dang Pharmaceutical", "startDate": "2026-03"}, {"nctId": "NCT07258745", "status": "RECRUITING", "phase": "PHASE1", "title": "Pharmacokinetic, Safety, Tolerability, and Immunogenicity Comparison of CKD-704 (Risankizumab Biosimilar), With EU-approved Skyrizi®, and US-licensed Skyrizi® in Healthy Adult Participants", "interventions": ["SKYRIZI", "SKYRIZI", "CKD-704"], "conditions": ["Psoriasis"], "sponsor": "Chong Kun Dang Pharmaceutical", "startDate": "2025-11-26"}, {"nctId": "NCT06916793", "status": "RECRUITING", "phase": "PHASE3", "title": "A Phase 3 Study to Evaluate the Safety and Efficacy of CKD-843 in Male Patients With Androgenetic Alopecia", "interventions": ["CKD-843 dose#1", "CKD-843 dose#2", "Placebo of CKD-843 dose", "Dutasteride Capsules", "Placebo of Dutasteride Capsule"], "conditions": ["Androgenetic Alopecia"], "sponsor": "Chong Kun Dang Pharmaceutical", "startDate": "2025-04-08"}, {"nctId": "NCT06942156", "status": "NOT_YET_RECRUITING", "phase": "PHASE4", "title": "Optimize Immunosuppressive Therapy Using Everolimus and Low-dose Calcineurin Inhibitors in Heart Transplant Patients in Korea", "interventions": ["Everolimus", "Mycophenolate mofetil Tablet/Capsule"], "conditions": ["Heart Transplant"], "sponsor": "Chong Kun Dang Pharmaceutical", "startDate": "2025-08-14"}]}, {"rank": 6, "krName": "광동제약", "enName": "Kwang Dong Pharmaceutical", "revenue": "1조 6,585억 원", "activeCount": 0, "counts": {"p1": 0, "p12": 0, "p2": 0, "p23": 0, "p3": 0, "p4": 0, "obs": 0}, "note": "현재 진행 중인 스폰서 임상 0건 (기존 등록 건 모두 완료·상태미상)", "studies": []}, {"rank": 7, "krName": "대웅제약", "enName": "Daewoong Pharmaceutical", "revenue": "1조 5,709억 원", "activeCount": 28, "counts": {"p1": 6, "p12": 0, "p2": 1, "p23": 0, "p3": 6, "p4": 1, "obs": 14}, "note": "진행 중 28건 최다. 2상 특발성 폐섬유증 신약 베르시포로신(DWN12088), 3상 펙수클루·엔블로·나보타", "studies": [{"nctId": "NCT05614765", "status": "ACTIVE_NOT_RECRUITING", "phase": "OBSERVATIONAL", "title": "Evaluation of Dyslipidemia Management After Statin and Ezetimibe Complex Treatment", "interventions": ["Statin+Ezetimibe compound"], "conditions": ["Dyslipidemias"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2022-07-08"}, {"nctId": "NCT07371104", "status": "RECRUITING", "phase": "PHASE1", "title": "Bioequivalence Study of DWZ2501 in Patients With Advanced BRCA-mutated High-grade Ovarian Cancer", "interventions": ["DWZ2501 (Olaparib 150mg)", "DWC202510 (Olaparib 150mg)"], "conditions": ["Cancer", "Ovarian Cancer"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2026-04-22"}, {"nctId": "NCT07144176", "status": "RECRUITING", "phase": "PHASE1", "title": "PK and Safety Comparison of DWJ1511 and DWC202501 in Healthy Volunteers", "interventions": ["DWJ1511", "DWC202501"], "conditions": ["Healthy Subjects"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2025-09"}, {"nctId": "NCT05889143", "status": "ACTIVE_NOT_RECRUITING", "phase": "OBSERVATIONAL", "title": "A Study to Evaluate the Efficacy and Safety of CREZET Tablet", "interventions": ["Ezetimibe/Rosuvastatin"], "conditions": ["Dyslipidemias"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2023-05-24"}, {"nctId": "NCT06427083", "status": "ACTIVE_NOT_RECRUITING", "phase": "OBSERVATIONAL", "title": "Registry Study to Determine the Effectiveness and Safety of Weight Loss With Enavogliflozin in Patients With Type 2 Diabetes Mellitus", "interventions": ["Envlo Tablet", "Envolomet SR Tablet"], "conditions": ["Type 2 Diabetes Mellitus"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2024-06-11"}, {"nctId": "NCT07783763", "status": "NOT_YET_RECRUITING", "phase": "PHASE3", "title": "Study of DWP450 in Japanese Subjects With Glabellar Lines", "interventions": ["DWP450 20 U", "0.9% Saline Solution 0.5 mL"], "conditions": ["Glabellar Lines"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2027-01"}, {"nctId": "NCT05411887", "status": "ACTIVE_NOT_RECRUITING", "phase": "OBSERVATIONAL", "title": "Study to Evaluate the Effect of Improving Systolic BP and LDL-C Compared to Conventional Treatments and the Convenience of Taking Medication of Olostar Tab", "interventions": ["Rosuvastatin, Olmesartan Medoxomil"], "conditions": ["Hyperlipidemias", "Hypertension"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2022-06-20"}, {"nctId": "NCT06419816", "status": "ACTIVE_NOT_RECRUITING", "phase": "OBSERVATIONAL", "title": "Effect of Linking Data Using Smartphone Application, 'Well Check', on Clinical Outcomes in Patients With Type 2 Diabetes Mellitus", "interventions": ["Physician-managed \"WellCheck\" use", "self-managed \"WellCheck\" use"], "conditions": ["Type 2 Diabetes"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2024-06-11"}, {"nctId": "NCT07515599", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "Observational Study to Evaluate the Efficacy of OLMETEC Tab on Nocturnal Blood Pressure Control in Patients With Stage Ⅰ Hypertension", "interventions": [], "conditions": ["Stage 1 Hypertension"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2025-09-17"}, {"nctId": "NCT05389215", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE2", "title": "Clinical Trial to Evaluate the Safety and Efficacy of DWN12088 in Patients With IPF", "interventions": ["DWN12088", "Placebo"], "conditions": ["Idiopathic Pulmonary Fibrosis"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2022-07-29"}, {"nctId": "NCT07539415", "status": "RECRUITING", "phase": "PHASE1", "title": "A Phase 1 Clinical Trial to Assess the Safety of DWRX5003 and Relative Bioavailability to DWC202502 and DWC202503 in Healthy Adult Volunteers", "interventions": ["DWRX5003", "DWC202502", "DWC202503", "DWRX5003P"], "conditions": ["Obesity & Overweight", "Type 2 Diabetes"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2026-05-06"}, {"nctId": "NCT07746518", "status": "NOT_YET_RECRUITING", "phase": "PHASE3", "title": "Efficacy and Safety of DWP14012 for Long-Term Maintenance Therapy in Patients With Healed Erosive Esophagitis", "interventions": ["DWP14012 20mg", "DWP14012 20 mg placebo", "DWC202517 15 mg", "DWC202517 15 mg placebo"], "conditions": ["Healed Erosive Esophagitis"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2026-09"}, {"nctId": "NCT07619833", "status": "NOT_YET_RECRUITING", "phase": "PHASE3", "title": "To Evaluate the Efficacy and Safety of Initial Combination Therapy With DWP16001 and DWC202518 Compared to DWP16001 Monotherapy and DWC202518 Monotherapy in Patients With Type 2 Diabetes Mellitus", "interventions": ["DWP16001", "DWC202518", "Placebo of DWP16001", "Placebo of DWC202518"], "conditions": ["T2DM (Type 2 Diabetes Mellitus)"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2026-06"}, {"nctId": "NCT06736587", "status": "RECRUITING", "phase": "PHASE1", "title": "Phase 1 Clinical Trial to Evaluate Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of DWP212525 in Healthy Volunteers", "interventions": ["DWP212525 XXmg", "DWP212525 placebo"], "conditions": ["Autoimmune Diseases"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2024-12-10"}, {"nctId": "NCT05926414", "status": "ACTIVE_NOT_RECRUITING", "phase": "OBSERVATIONAL", "title": "To Evaluate the Efficacy and Safety of Envlo Tablet or Envlomet SR Tablet in Patients With Type II Diabetes Mellitus", "interventions": ["Enavogliflozin", "Enavogliflozin"], "conditions": ["Diabetes Mellitus, Type 2"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2023-09-21"}, {"nctId": "NCT05660135", "status": "ACTIVE_NOT_RECRUITING", "phase": "OBSERVATIONAL", "title": "Reduction Efficacy of OLOMAX for Blood Pressure and Low-density Lipoprotein Cholesterol in Hypertensive Patients With Dyslipidemia", "interventions": ["Olmesartan Medoxomil/ Amlodipine Besylate/ Rosuvastatin Ca"], "conditions": ["Hypertension", "Dyslipidemias"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2022-06-20"}, {"nctId": "NCT07260851", "status": "RECRUITING", "phase": "PHASE1", "title": "Bioequivalence Study for the Safety and the Pharmacokinetics of DWJ1622, DWC202313, and DWC202314 in Healthy Volunteers Under Fasting Conditions", "interventions": ["DWJ1622", "DWC202313, DWC202314"], "conditions": ["Healthy Volunteers"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2025-11-05"}, {"nctId": "NCT07558707", "status": "NOT_YET_RECRUITING", "phase": "OBSERVATIONAL", "title": "Fexuclue for Prevention of NSAIDs-Induced Peptic Ulcer in Real-World Practice", "interventions": [], "conditions": ["Peptic Ulcer", "NSAID-Induced Peptic Ulcer"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2026-04-30"}, {"nctId": "NCT07516977", "status": "NOT_YET_RECRUITING", "phase": "NA", "title": "Noseguard for Prevention of Respiratory Infections in Real-World Use", "interventions": ["Noseguard and Noseguard Night"], "conditions": ["Respiratory Infection Virus", "COVID-19", "Influenza"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2026-04-20"}, {"nctId": "NCT06647888", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "Evaluation of Enavogliflozin's Efficacy and Safety in Type II Diabetes With Hypertension or Dyslipidemia", "interventions": ["Envlo Tablet", "Envlomet SR Tablet"], "conditions": ["Diabetes Mellitus, Type 2"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2024-12-03"}, {"nctId": "NCT07730138", "status": "NOT_YET_RECRUITING", "phase": "PHASE3", "title": "Phase 3 to Evaluate the Efficacy and Safety of DWP14012 in Patients With Gastric Ulcer", "interventions": ["DWP14012 40mg (Fexuprazan)", "Lansoprazole 30mg"], "conditions": ["Gastric Ulcer"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2026-10-15"}, {"nctId": "NCT07515560", "status": "NOT_YET_RECRUITING", "phase": "OBSERVATIONAL", "title": "Efficacy and Safety of Baroezet Tablet in Korean Patients With Dyslipidemia: A Prospective Observational Study", "interventions": [], "conditions": ["Dyslipidemia"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2026-04-30"}, {"nctId": "NCT07013279", "status": "NOT_YET_RECRUITING", "phase": "PHASE3", "title": "Evaluate the Efficacy and Safety of DWP712 With Moderate to Severe Glabellar Lines", "interventions": ["DWP712 inj.", "Botox® 100 Units"], "conditions": ["Glabellar Lines"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2025-07-15"}, {"nctId": "NCT07267221", "status": "RECRUITING", "phase": "PHASE1", "title": "Bioequivalence Study for the Safety and the Pharmacokinetics of DWC202313, DWC202314, and DWJ1622 in Healthy Volunteers Under Fed Condition.", "interventions": ["DWJ1622", "DWC202313, DWC202314"], "conditions": ["Healthy Volunteers"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2025-12-01"}, {"nctId": "NCT06948487", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "Efficacy and Safety of FEXUCLUE Tab. In Patients With Acute or Chronic Gastritis", "interventions": [], "conditions": ["Gastritis"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2025-06-17"}, {"nctId": "NCT07533266", "status": "NOT_YET_RECRUITING", "phase": "PHASE4", "title": "Study to Evaluate the Efficacy and Safety of Fexuprazan in Prevention of NSAIDs Induced Peptic Ulcer", "interventions": ["Fexuprazan 20mg", "Lansoprazole 15 mg placebo", "Lansoprazole 15 mg", "Fexuprazan 20mg placebo"], "conditions": ["NSAID (Non-Steroidal Anti-Inflammatory Drug)"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2026-04"}, {"nctId": "NCT07190391", "status": "NOT_YET_RECRUITING", "phase": "OBSERVATIONAL", "title": "Phase 4 Multicenter, Open-label Study on Efficacy and Safety of Apremilast in Moderate-to-severe Psoriasis", "interventions": [], "conditions": ["Psoriasis"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2025-09-30"}, {"nctId": "NCT06606093", "status": "NOT_YET_RECRUITING", "phase": "PHASE3", "title": "Evaluate the Efficacy and Safety of DWP16001 in Type 2 Diabetic Nephropathy with Moderate Renal Impairment Patients", "interventions": ["DWP16001 Placebo", "DWP16001 0.3mg"], "conditions": ["Type 2 Diabetic Nephropathy"], "sponsor": "Daewoong Pharmaceutical Co. LTD.", "startDate": "2024-09-23"}]}, {"rank": 8, "krName": "한미약품", "enName": "Hanmi Pharmaceutical", "revenue": "1조 5,475억 원", "activeCount": 15, "counts": {"p1": 6, "p12": 0, "p2": 5, "p23": 0, "p3": 3, "p4": 0, "obs": 1}, "note": "비만 삼중작용제(HM15275) 2상 2건, 희귀대사(HM15136·HM15912) 및 항암 파이프라인 포진", "studies": [{"nctId": "NCT07219589", "status": "RECRUITING", "phase": "PHASE1", "title": "A Single and Multiple Ascending Dose Study of HM17321 in Healthy and Obese Participants", "interventions": ["HM17321", "Placebo of HM17321"], "conditions": ["Obesity", "Obese"], "sponsor": "Hanmi Pharmaceutical Company Limited", "startDate": "2025-11-06"}, {"nctId": "NCT07660796", "status": "NOT_YET_RECRUITING", "phase": "PHASE3", "title": "A Study to Evaluate Efficacy and Safety of HCP1803-4 in Patients With Essential Hypertension", "interventions": ["HCP1803-3", "HCP1803-4", "RLD2001-1", "RLD2001-2"], "conditions": ["Hypertension"], "sponsor": "Hanmi Pharmaceutical Company Limited", "startDate": "2026-07-06"}, {"nctId": "NCT05598151", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE1", "title": "Dose Escalation and Expansion Study of HM97662 in Advanced or Metastatic Solid Tumors", "interventions": ["HM97662"], "conditions": ["Advanced or Metastatic Solid Tumors"], "sponsor": "Hanmi Pharmaceutical Company Limited", "startDate": "2023-01-11"}, {"nctId": "NCT07899073", "status": "RECRUITING", "phase": "PHASE3", "title": "A Study to Evaluate Efficacy and Safety of HIP2602 in Erectile Dysfunction Patients", "interventions": ["HIP2602 + HPP2602-2", "HPP2602-1 + HPP2602-2", "HGP1201 + HPP2602-1"], "conditions": ["Erectile Dysfunction"], "sponsor": "Hanmi Pharmaceutical Company Limited", "startDate": "2026-10"}, {"nctId": "NCT06234397", "status": "RECRUITING", "phase": "PHASE1", "title": "Dose Escalation and Expansion Study of BH3120 Alone or With Pembrolizuamb in Advanced or Metastatic Solid Tumors", "interventions": ["BH3120", "pembrolizumab"], "conditions": ["Advanced or Metastatic Solid Tumors"], "sponsor": "Hanmi Pharmaceutical Company Limited", "startDate": "2023-12-28"}, {"nctId": "NCT07939087", "status": "NOT_YET_RECRUITING", "phase": "PHASE1", "title": "A Study to Evaluate the Pharmacokinetics and Safety Between HIP2604 and RLD2606 in Healthy Volunteers", "interventions": ["RLD2606", "HIP2604 1", "HIP2604 2"], "conditions": ["Healty Volunteers"], "sponsor": "Hanmi Pharmaceutical Company Limited", "startDate": "2027-01-12"}, {"nctId": "NCT07379333", "status": "RECRUITING", "phase": "PHASE3", "title": "A Study to Evaluate Efficacy and Safety of HM11260C in Patients With Type 2 Diabetes Mellitus Inadequately Controlled With Metformin and Dapagliflozin", "interventions": ["HM11260C", "Placebo"], "conditions": ["Type 2 Diabetes"], "sponsor": "Hanmi Pharmaceutical Company Limited", "startDate": "2026-04-13"}, {"nctId": "NCT06724016", "status": "RECRUITING", "phase": "PHASE1", "title": "Dose Escalation and Expansion Study of HM16390 Alone or With Pembrolizumab in Advanced or Metastatic Solid Tumors", "interventions": ["HM16390", "pembrolizumab"], "conditions": ["Advanced or Metastatic Solid Tumors"], "sponsor": "Hanmi Pharmaceutical Company Limited", "startDate": "2024-12-11"}, {"nctId": "NCT04732416", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE2", "title": "HM15136 (Efpegerglucagon) Treatment for 8 Weeks in Subjects Aged ≥2 Years With Congenital Hyperinsulinism (CHI)", "interventions": ["HM15136"], "conditions": ["Congenital Hyperinsulinism"], "sponsor": "Hanmi Pharmaceutical Company Limited", "startDate": "2022-05-05"}, {"nctId": "NCT07784296", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "Effectiveness and Safety of Sequential Triple Combination Therapy (Amlodipine/Losartan/Chlorthalidone) in Korean Patients With Hypertension", "interventions": ["AMOPREL TAB 1.67/16.67/4.17mg"], "conditions": ["Hypertension"], "sponsor": "Hanmi Pharmaceutical Company Limited", "startDate": "2026-03-19"}, {"nctId": "NCT04775706", "status": "RECRUITING", "phase": "PHASE2", "title": "Phase 2 Study to Assess the Safety, PK, and PD of Sonefpeglutide (HM15912) in SBS-IF Subjects", "interventions": ["HM15912 Active", "Placebo"], "conditions": ["Short Bowel Syndrome"], "sponsor": "Hanmi Pharmaceutical Company Limited", "startDate": "2022-03-03"}, {"nctId": "NCT07449754", "status": "RECRUITING", "phase": "PHASE2", "title": "Belvarafenib in Combination With Cobimetinib in Patients With Locally Advanced or Metastatic NRAS-Mutant Melanoma", "interventions": ["Belvarafenib", "Cobimetinib"], "conditions": ["Advanced or Metastatic Melanoma"], "sponsor": "Hanmi Pharmaceutical Company Limited", "startDate": "2026-02-12"}, {"nctId": "NCT07205900", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE2", "title": "Study to Evaluate HM15275 in Obese or Overweight Subjects Without Diabetes Mellitus", "interventions": ["HM15275", "Placebo of HM15275"], "conditions": ["Obese", "Obesity"], "sponsor": "Hanmi Pharmaceutical Company Limited", "startDate": "2025-12-02"}, {"nctId": "NCT07527650", "status": "RECRUITING", "phase": "PHASE2", "title": "Study to Evaluate HM15275 in Subjects With Type 2 Diabetes Mellitus", "interventions": ["HM15275", "Placebo of HM15275"], "conditions": ["Type 2 Diabetes Mellitus", "T2DM"], "sponsor": "Hanmi Pharmaceutical Company Limited", "startDate": "2026-05-18"}, {"nctId": "NCT07297693", "status": "NOT_YET_RECRUITING", "phase": "PHASE1", "title": "A Study to Evaluate the Pharmacokinetics and Safety Between HIP2503 and HCP1306 in Healthy Volunteers", "interventions": ["HIP2503", "HCP1306"], "conditions": ["Healthy"], "sponsor": "Hanmi Pharmaceutical Company Limited", "startDate": "2025-12-19"}]}, {"rank": 9, "krName": "HK이노엔", "enName": "HK inno.N", "revenue": "1조 632억 원", "activeCount": 15, "counts": {"p1": 3, "p12": 0, "p2": 2, "p23": 0, "p3": 2, "p4": 1, "obs": 7}, "note": "케이캡(Tegoprazan) 시판 후 관찰·4상 다수, 2상 아토피(IN-115314)·근감소증(IN-207907)", "studies": [{"nctId": "NCT06389552", "status": "ACTIVE_NOT_RECRUITING", "phase": "OBSERVATIONAL", "title": "Long-term Observational Study to Evaluate the DFS and OS of Adjuvant FOLFIRINOX Regimen in Pancreatic Cancer Patients", "interventions": [], "conditions": ["Adjuvant Chemotherapy"], "sponsor": "HK inno.N Corporation", "startDate": "2023-09-25"}, {"nctId": "NCT07826455", "status": "NOT_YET_RECRUITING", "phase": "PHASE4", "title": "A Study to Evaluate Tegoprazan as a Diagnostic Tool for GERD", "interventions": ["Tegoprazan 50 mg", "Placebo"], "conditions": ["GERD (Gastroesophageal Reflux Disease)"], "sponsor": "HK inno.N Corporation", "startDate": "2026-09-01"}, {"nctId": "NCT07930169", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "Observational Study to Evaluate the Safety and Efficacy of Kremezin IDT/Fine Gran in Progressive Chronic Kidney Disease Patients.", "interventions": [], "conditions": ["Chronic Kidney Disease"], "sponsor": "HK inno.N Corporation", "startDate": "2023-07-18"}, {"nctId": "NCT07678177", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "An Observational Study to Evaluate the Efficacy and Safety of K-CAB Tab./K-CAB ODT(Tegoprazan) in GERD Patients", "interventions": [], "conditions": ["GERD (Gastroesophageal Reflux Disease)"], "sponsor": "HK inno.N Corporation", "startDate": "2023-03-07"}, {"nctId": "NCT07073677", "status": "RECRUITING", "phase": "PHASE2", "title": "A Study to Evaluate the Efficacy and Safety of IN-115314 Ointment in Mild to Moderate Atopic Dermatitis Adult Patients", "interventions": ["IN-115314 Ointment 1%", "IN-115314 Ointment 3%", "IN-115314 Ointment placebo"], "conditions": ["Mild to Moderate Atopic Dermatitis"], "sponsor": "HK inno.N Corporation", "startDate": "2025-08-12"}, {"nctId": "NCT07311811", "status": "NOT_YET_RECRUITING", "phase": "PHASE1", "title": "A Study to Evaluate the Pharmacokinetics and Safety of IN-M00007 and IN-R00007 in Healthy Adult Volunteers", "interventions": ["IN-R00007", "IN-M00007"], "conditions": ["Healthy Volunteers"], "sponsor": "HK inno.N Corporation", "startDate": "2026-01"}, {"nctId": "NCT07308184", "status": "NOT_YET_RECRUITING", "phase": "PHASE3", "title": "Bridge Study to Evaluate the Efficacy and Safety of IN-B00009 Injection in Patients With T2DM Inadequately Controlled by Diet and Exercise Alone", "interventions": ["IN-B00009", "Placebo"], "conditions": ["Diabetes (DM)", "Diabetes Mellitus Type 2"], "sponsor": "HK inno.N Corporation", "startDate": "2025-12"}, {"nctId": "NCT07853248", "status": "NOT_YET_RECRUITING", "phase": "PHASE1", "title": "Tegoprazan-Aspirin Drug Interaction in Healthy Adult Male Volunteers", "interventions": ["Aspirin", "Tegoprazan", "Tegoprazan + Aspirin"], "conditions": ["Healthy Adult Male"], "sponsor": "HK inno.N Corporation", "startDate": "2026-10-14"}, {"nctId": "NCT07668180", "status": "NOT_YET_RECRUITING", "phase": "PHASE2", "title": "A Study to Evaluate the Efficacy and Safety of IN-207907 Injection in Elderly Patients With Sarcopenia", "interventions": ["IN-207907 120 mg", "IN-207907 240 mg", "IN-207907 360 mg", "Placebo"], "conditions": ["Sarcopenia in Elderly"], "sponsor": "HK inno.N Corporation", "startDate": "2026-09"}, {"nctId": "NCT07924345", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "Observational Study to Evaluate Achieving LDL-cholesterol Target Level to Treat With Rovazet Tab. With Dyslipidemia Patients", "interventions": [], "conditions": ["Dyslipidemia"], "sponsor": "HK inno.N Corporation", "startDate": "2024-05-22"}, {"nctId": "NCT07930247", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "Blood Pressure Control and Safety of Ex-one or Ex-one Plus in Essential Hypertension", "interventions": [], "conditions": ["Essential Hypertension"], "sponsor": "HK inno.N Corporation", "startDate": "2026-05-21"}, {"nctId": "NCT07192263", "status": "NOT_YET_RECRUITING", "phase": "PHASE3", "title": "Study to Evaluate the Efficacy and Safety of IN-B00009 Injection in Adults With Obesity or Overweight Without Diabetes Mellitus", "interventions": ["IN-B00009", "Placebo"], "conditions": ["Obesity &Amp; Overweight"], "sponsor": "HK inno.N Corporation", "startDate": "2025-09-22"}, {"nctId": "NCT07930260", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "Efficacy and Safety of Kabalin Cap.(Pregabalin) in Patients With Neuropathic Pain", "interventions": [], "conditions": ["Peripheral or Central Neuropathic Pain"], "sponsor": "HK inno.N Corporation", "startDate": "2025-02-27"}, {"nctId": "NCT07920679", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "Efficacy and Safety of K-CAB(Tegoprazan) 25 mg as Maintenance Therapy Following the Treatment of GERD", "interventions": [], "conditions": ["Maintenance Therapy Following Treatment for Gastroesophageal Reflux Disease(GERD)"], "sponsor": "HK inno.N Corporation", "startDate": "2025-08-14"}, {"nctId": "NCT07277712", "status": "NOT_YET_RECRUITING", "phase": "PHASE1", "title": "A Study to Evaluate the Pharmacokinetics and Food-effect of IN-M00002 Tablet in Healthy Adult Volunteers", "interventions": ["Tegoprazan", "Naproxen", "IN-M00002", "IN-M00002"], "conditions": ["Healthy Volunteer"], "sponsor": "HK inno.N Corporation", "startDate": "2025-12-27"}]}, {"rank": 10, "krName": "보령", "enName": "Boryung", "revenue": "1조 174억 원", "activeCount": 24, "counts": {"p1": 8, "p12": 0, "p2": 3, "p23": 0, "p3": 1, "p4": 1, "obs": 11}, "note": "관찰연구 11건·1상 8건. 2상 말초 T세포 림프종 신약 보스몰리십(BR101801) 등 진행", "studies": [{"nctId": "NCT07083401", "status": "RECRUITING", "phase": "PHASE1", "title": "A Study to Evaluate the Pharmacokinetics and Safety Between \"BR3006\" and Co-administration of \"BR3006A\", \"BR3006B\", and \"BR3006C\" in Healthy Adult Volunteers (Fed)", "interventions": ["Dapagliflozin 10 mg/Pioglitazone 30 mg/Metformin HCl 1000 mg", "Dapagliflozin 10 mg", "Pioglitazone 30 mg", "Metformin HCl 1000 mg"], "conditions": ["Diabete Mellitus"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2025-07-05"}, {"nctId": "NCT06537752", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "A Study to Evaluate Ethanol-induced Symptoms and Safety in Breast Cancer Patients", "interventions": [], "conditions": ["Breast Cancer"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2024-07-15"}, {"nctId": "NCT07685054", "status": "NOT_YET_RECRUITING", "phase": "OBSERVATIONAL", "title": "To Evaluate the Renal Protective Effects and Safety of 'Fimasartan and Atorvastatin' or 'Fimasartan, Atorvastatin and Ezetimibe'.", "interventions": [], "conditions": ["Essential Hypertension", "Primary Hypercholesterolemia"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2026-08-01"}, {"nctId": "NCT07180771", "status": "NOT_YET_RECRUITING", "phase": "PHASE2", "title": "A Study of Bosmolisib (BR101801) in Participants With R/R PTCL.", "interventions": ["BR101801"], "conditions": ["Peripheral T Cell Lymphoma"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2026-02"}, {"nctId": "NCT06867497", "status": "RECRUITING", "phase": "PHASE1", "title": "A Study to Compare and Evaluate the Pharmacokinetic Characteristics and the Safety Between Administration of BR2021 and BR2021-1", "interventions": ["BR2021", "BR2021-1"], "conditions": ["Metastatic Adenocarcinoma of the Pancreas"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2025-02-24"}, {"nctId": "NCT06021483", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "Observational Study to Evaluate the Safety and Efficacy of Zepzelca™ Injection", "interventions": [], "conditions": ["SCLC"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2023-08-16"}, {"nctId": "NCT06821945", "status": "RECRUITING", "phase": "PHASE2", "title": "A Clinical Trial to Evaluate the Safety and Efficacy of Olanzapine Titration Schedule in Patients With Schizophrenia", "interventions": ["BR5402A", "BR5402A-1", "BR5402B", "BR5402B-1", "BR5402C"], "conditions": ["Schizophrenia"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2025-05-30"}, {"nctId": "NCT05413057", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "An OS to Evaluate Effectiveness and Safety of Fixed-dose Combinations of FMS/AML or FMS/AML/HCTZ", "interventions": [], "conditions": ["Hypertension,Essential"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2022-06-23"}, {"nctId": "NCT07421414", "status": "NOT_YET_RECRUITING", "phase": "PHASE1", "title": "A Study to Evaluate the Pharmacokinetics and the Safety After Administration of BR1015-A and Co-administration of BR1015-3 and BR1015-2 Under Fed Conditions", "interventions": ["BR1015-A", "BR1015-3", "BR1015-2"], "conditions": ["Essential Hypertension"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2026-04-19"}, {"nctId": "NCT07421388", "status": "NOT_YET_RECRUITING", "phase": "PHASE1", "title": "A Study to Evaluate the Pharmacokinetics and the Safety After Administration of BR1015-A and Co-administration of BR1015-1 and BR1015-2 Under Fed Conditions", "interventions": ["BR1015-A", "BR1015-1", "BR1015-2"], "conditions": ["Essential Hypertension"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2026-04-09"}, {"nctId": "NCT07421375", "status": "NOT_YET_RECRUITING", "phase": "PHASE1", "title": "A Study to Evaluate the Pharmacokinetics and the Safety After Administration of BR1015-A and Co-administration of BR1015-1 and BR1015-2 Under Fasting Conditions", "interventions": ["BR1015-A", "BR1015-1", "BR1015-2"], "conditions": ["Essential Hypertension"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2026-04-02"}, {"nctId": "NCT07373613", "status": "NOT_YET_RECRUITING", "phase": "PHASE2", "title": "A Study of BR1400-1, BR1400-2, BR1400-3, BR1400-4, and BR1400-5 in Patients With Essential Hypertension", "interventions": ["BR1400-1", "BR1400-2", "BR1400-3", "BR1400-4", "BR1400-5"], "conditions": ["Essential Hypertension"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2026-03-01"}, {"nctId": "NCT04416490", "status": "ACTIVE_NOT_RECRUITING", "phase": "OBSERVATIONAL", "title": "Oxaliplatin Adjuvant Chemotherapy After Curative Resection of Primary Colon Cancer", "interventions": [], "conditions": ["Stage II Colon Cancer", "Stage III Colon Cancer"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2020-03-25"}, {"nctId": "NCT06220773", "status": "RECRUITING", "phase": "PHASE3", "title": "A Study to Evaluate the Efficacy and Safety of BR1019A and BR1019B Combination Therapy", "interventions": ["BR1019A", "BR1019B", "BR1019C", "BR1019A-1", "BR1019B-1"], "conditions": ["Essential Hypertension", "Type 2 Diabetes Mellitus"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2024-05-21"}, {"nctId": "NCT07421401", "status": "NOT_YET_RECRUITING", "phase": "PHASE1", "title": "A Study to Evaluate the Pharmacokinetics and the Safety After Administration of BR1015-A and Co-administration of BR1015-3 and BR1015-2 Under Fasting Conditions", "interventions": ["BR1015-A", "BR1015-3", "BR1015-2"], "conditions": ["Essential Hypertension"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2026-04-13"}, {"nctId": "NCT07263191", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "A Study of Olanzapine in Participants With Bipolar Disorder.", "interventions": ["Olanzapine"], "conditions": ["Bipolar Disorder"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2025-10-30"}, {"nctId": "NCT06126016", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "A Observational Study to Evaluate the Efficacy and Safety of Pacitol Inj.", "interventions": [], "conditions": ["Chronic Kidney Disease 5D", "Secondary Hyperparathyroidism"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2023-10-19"}, {"nctId": "NCT06972732", "status": "RECRUITING", "phase": "PHASE4", "title": "A Phase IV Clinical Trial to Compare the Efficacy and Safety of Metformin+Sodium-Glucose Cotransporter 2 Inhibitor(SGLT2-i)+Thiazolidinedione (TZD) in Patients With Type 2 Diabetes", "interventions": ["Metformin", "Dapagliflozin/Pioglitazone", "Dapagliflozin/Sitagliptin"], "conditions": ["Type 2 Diabetes"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2025-06-11"}, {"nctId": "NCT05970237", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "A Study to Evaluate the Efficacy and Safety of Dapagliflozin in Patient With Type 2 Diabetes Mellitus and Hypertension", "interventions": [], "conditions": ["Diabetes Mellitus", "Hypertension"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2023-07-26"}, {"nctId": "NCT06649162", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "A Study to Identify the Risk of Non-alcoholic Fatty Liver Disease (NAFLD) in Patients With Type 2 Diabetes in Clinical Practice and to Evaluate the Clinical Usefulness of Dapagliflozin/Pioglitazone Combination Therapy", "interventions": [], "conditions": ["Type 2 Diabetes"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2024-09-30"}, {"nctId": "NCT07083388", "status": "RECRUITING", "phase": "PHASE1", "title": "A Study to Evaluate the Pharmacokinetics and Safety Between \"BR3006\" and Co-administration of \"BR3006A\", \"BR3006B\", and \"BR3006C\" in Healthy Adult Volunteers (Fasting)", "interventions": ["Dapagliflozin 10 mg/Pioglitazone 30 mg/Metformin HCl 1000 mg", "Dapagliflozin 10 mg", "Pioglitazone 30 mg", "Metformin HCl 1000 mg"], "conditions": ["Diabetes Mellitus"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2025-07-03"}, {"nctId": "NCT06314919", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "A Study to Evaluate the Efficacy and Safety of Fixed-Dose Combination of Pitavastatin/Ezetimib", "interventions": [], "conditions": ["Primary Hypercholesterolemia", "Mixed Dyslipidemia"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2024-03-15"}, {"nctId": "NCT07069335", "status": "RECRUITING", "phase": "PHASE1", "title": "A Bioequivalence Study to Evaluate Pharmacokinetics and Safety of BR2022 and BR2022-1 in Patients With Deleterious or Suspected Deleterious Germline BRCA-Mutated Advanced Ovarian Cancer", "interventions": ["Olaparib 150 MG"], "conditions": ["Ovarian Cancer"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2025-06-17"}, {"nctId": "NCT07263178", "status": "RECRUITING", "phase": "OBSERVATIONAL", "title": "A Study of Second- and Later-line Palliative Chemotherapy in Patients With Metastatic Colorectal Cancer.", "interventions": ["Second and later-line palliative chemotherapy"], "conditions": ["Metastatic Colorectal Cancer"], "sponsor": "Boryung Pharmaceutical Co., Ltd", "startDate": "2025-11-07"}]}];
+
+    const PHASE_GROUP_MAP = {
+      P1: ["PHASE1", "EARLY_PHASE1", "PHASE1/PHASE2"],
+      P2: ["PHASE2", "PHASE2/PHASE3"],
+      P3: ["PHASE3"],
+      P4: ["PHASE4"],
+      OBS: ["OBSERVATIONAL", "NA", "OTHER"]
+    };
+
+    const PHASE_TABS = [
+      { id: "ALL", label: "전체" },
+      { id: "P1", label: "1상·1/2상" },
+      { id: "P2", label: "2상·2/3상" },
+      { id: "P3", label: "3상" },
+      { id: "P4", label: "4상" },
+      { id: "OBS", label: "관찰·기타" }
+    ];
+
+    const STATUS_LABELS = {
+      RECRUITING: { text: "Recruiting", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+      ACTIVE_NOT_RECRUITING: { text: "Active, not recruiting", cls: "bg-sky-50 text-sky-700 border-sky-200" },
+      NOT_YET_RECRUITING: { text: "Not yet recruiting", cls: "bg-amber-50 text-amber-700 border-amber-200" },
+      ENROLLING_BY_INVITATION: { text: "Enrolling by invitation", cls: "bg-violet-50 text-violet-700 border-violet-200" }
+    };
+
+    const PHASE_LABELS = {
+      PHASE1: "1상",
+      EARLY_PHASE1: "초기 1상",
+      "PHASE1/PHASE2": "1/2상",
+      PHASE2: "2상",
+      "PHASE2/PHASE3": "2/3상",
+      PHASE3: "3상",
+      PHASE4: "4상",
+      OBSERVATIONAL: "관찰연구",
+      NA: "기타(NA)",
+      OTHER: "기타"
+    };
+
+    const state = {
+      selectedRank: 7, // Default open Daewoong (rank 7) so user immediately sees rich detail!
+      phaseGroup: "ALL",
+      statusFilter: "ALL",
+      searchQuery: ""
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function selectFilter(rank, phaseGroup, shouldScroll = false) {
+      state.selectedRank = rank;
+      state.phaseGroup = phaseGroup;
+      document.getElementById("companySelect").value = rank === null ? "ALL" : String(rank);
+      renderAll();
+      if (shouldScroll) {
+        document.getElementById("detailPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("matrixBody");
+      const tfoot = document.getElementById("matrixFoot");
+      let totals = { p1: 0, p12: 0, p2: 0, p23: 0, p3: 0, p4: 0, obs: 0, all: 0 };
+
+      const rows = DATA.map((c) => {
+        const ct = c.counts;
+        totals.p1 += ct.p1; totals.p12 += ct.p12;
+        totals.p2 += ct.p2; totals.p23 += ct.p23;
+        totals.p3 += ct.p3; totals.p4 += ct.p4;
+        totals.obs += ct.obs; totals.all += c.activeCount;
+
+        const isRowActive = state.selectedRank === c.rank;
+        const rowCls = isRowActive ? "bg-teal-50/50" : "hover:bg-slate-50/80";
+
+        function cellBtn(val, sub, groupKey, colorCls) {
+          const totalInGroup = val + (sub || 0);
+          if (totalInGroup === 0) {
+            return `<td class="py-3 px-2 text-center text-slate-300 font-mono text-xs">0</td>`;
+          }
+          const isSelected = state.selectedRank === c.rank && state.phaseGroup === groupKey;
+          const activeRing = isSelected
+            ? "ring-2 ring-teal-600 bg-teal-600 text-white"
+            : `${colorCls} hover:ring-2 hover:ring-teal-400`;
+          const subHtml = sub > 0 ? `<span class="opacity-75 text-[11px]">(+${sub})</span>` : "";
+          return `
+            <td class="py-2.5 px-2 text-center">
+              <button type="button" data-rank="${c.rank}" data-group="${groupKey}"
+                class="cnt-btn inline-flex items-center justify-center gap-0.5 min-w-[2.25rem] px-2 py-1 rounded-md text-xs font-semibold font-mono cursor-pointer ${activeRing}">
+                ${val}${subHtml}
+              </button>
+            </td>
+          `;
+        }
+
+        const totalBtnCls = c.activeCount > 0
+          ? (state.selectedRank === c.rank && state.phaseGroup === "ALL"
+              ? "bg-slate-900 text-white ring-2 ring-slate-900"
+              : "bg-slate-100 text-slate-900 hover:bg-slate-900 hover:text-white")
+          : "text-slate-300 cursor-default";
+
+        const totalHtml = c.activeCount > 0
+          ? `<button type="button" data-rank="${c.rank}" data-group="ALL" class="cnt-btn inline-flex items-center justify-center min-w-[2.5rem] px-2.5 py-1 rounded-md text-xs font-bold font-mono cursor-pointer ${totalBtnCls}">${c.activeCount}</button>`
+          : `<span class="text-slate-300 font-mono text-xs">0</span>`;
+
+        return `
+          <tr class="${rowCls}">
+            <td class="py-3 px-3 text-center font-mono text-xs text-slate-500">${c.rank}</td>
+            <td class="py-3 px-3">
+              <div class="font-bold text-slate-900">${escapeHtml(c.krName)}</div>
+              <div class="text-xs text-slate-500">${escapeHtml(c.enName)} · ${escapeHtml(c.revenue)}</div>
+            </td>
+            ${cellBtn(ct.p1, ct.p12, "P1", "bg-teal-50 text-teal-800 border border-teal-200")}
+            ${cellBtn(ct.p2, ct.p23, "P2", "bg-sky-50 text-sky-800 border border-sky-200")}
+            ${cellBtn(ct.p3, 0, "P3", "bg-blue-50 text-blue-900 border border-blue-200")}
+            ${cellBtn(ct.p4, 0, "P4", "bg-violet-50 text-violet-800 border border-violet-200")}
+            ${cellBtn(ct.obs, 0, "OBS", "bg-slate-100 text-slate-700 border border-slate-200")}
+            <td class="py-2.5 px-2 text-center">${totalHtml}</td>
+            <td class="py-3 px-3 text-xs text-slate-600 leading-relaxed">${escapeHtml(c.note)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.innerHTML = rows;
+
+      tfoot.innerHTML = `
+        <tr>
+          <td class="py-3 px-3 text-center font-mono text-xs">—</td>
+          <td class="py-3 px-3 text-xs">합계 (10개사 진행 중 임상)</td>
+          <td class="py-3 px-2 text-center font-mono text-xs">${totals.p1} <span class="font-normal text-slate-500">(+${totals.p12})</span></td>
+          <td class="py-3 px-2 text-center font-mono text-xs">${totals.p2} <span class="font-normal text-slate-500">(+${totals.p23})</span></td>
+          <td class="py-3 px-2 text-center font-mono text-xs">${totals.p3}</td>
+          <td class="py-3 px-2 text-center font-mono text-xs">${totals.p4}</td>
+          <td class="py-3 px-2 text-center font-mono text-xs">${totals.obs}</td>
+          <td class="py-3 px-2 text-center font-mono text-xs text-teal-700">${totals.all}</td>
+          <td class="py-3 px-3 text-xs font-normal text-slate-500">완료·중단·철회 제외</td>
+        </tr>
+      `;
+    }
+
+    function renderPhaseTabs() {
+      const container = document.getElementById("phaseTabs");
+      container.innerHTML = PHASE_TABS.map((t) => {
+        const active = state.phaseGroup === t.id;
+        const cls = active
+          ? "bg-teal-700 text-white border-teal-700"
+          : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100";
+        return `<button type="button" data-tab="${t.id}" class="px-3 py-1 text-xs font-semibold rounded-full border transition ${cls}">${t.label}</button>`;
+      }).join("");
+    }
+
+    function renderDetailList() {
+      const listEl = document.getElementById("detailList");
+      const badgeEl = document.getElementById("detailBadge");
+      const titleEl = document.getElementById("detailTitle");
+      const subEl = document.getElementById("detailSubtitle");
+
+      let studies = [];
+      let companyLabel = "전체 10개사";
+      if (state.selectedRank === null) {
+        DATA.forEach((c) => {
+          c.studies.forEach((s) => studies.push({ ...s, krName: c.krName, rank: c.rank }));
+        });
+      } else {
+        const comp = DATA.find((c) => c.rank === state.selectedRank);
+        if (comp) {
+          companyLabel = `${comp.krName} (${comp.enName})`;
+          studies = comp.studies.map((s) => ({ ...s, krName: comp.krName, rank: comp.rank }));
+        }
+      }
+
+      if (state.phaseGroup !== "ALL") {
+        const allowed = PHASE_GROUP_MAP[state.phaseGroup] || [];
+        studies = studies.filter((s) => allowed.includes(s.phase));
+      }
+      if (state.statusFilter !== "ALL") {
+        studies = studies.filter((s) => s.status === state.statusFilter);
+      }
+      if (state.searchQuery.trim() !== "") {
+        const q = state.searchQuery.trim().toLowerCase();
+        studies = studies.filter((s) => {
+          const hay = [
+            s.nctId,
+            s.title,
+            s.krName,
+            ...(s.interventions || []),
+            ...(s.conditions || [])
+          ].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      const tabObj = PHASE_TABS.find((t) => t.id === state.phaseGroup);
+      badgeEl.textContent = companyLabel;
+      titleEl.textContent = `${tabObj ? tabObj.label : "전체"} 세부 임상시험 (${studies.length}건)`;
+      subEl.textContent = studies.length > 0
+        ? "NCT 번호를 클릭하면 ClinicalTrials.gov 상세 페이지로 이동합니다."
+        : "선택한 조건에 해당하는 진행 중인 임상시험이 없습니다.";
+
+      if (studies.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-10 text-center text-slate-500 text-sm">
+            해당 조건의 진행 중인 임상시험이 없습니다. 필터를 변경하거나 다른 기업·단계를 선택해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = studies.map((s) => {
+        const stInfo = STATUS_LABELS[s.status] || { text: s.status, cls: "bg-slate-100 text-slate-700 border-slate-200" };
+        const phLabel = PHASE_LABELS[s.phase] || s.phase;
+        const ivText = (s.interventions && s.interventions.length) ? s.interventions.join(", ") : "표기 없음";
+        const cdText = (s.conditions && s.conditions.length) ? s.conditions.join(", ") : "표기 없음";
+        const url = `https://clinicaltrials.gov/study/${encodeURIComponent(s.nctId)}`;
+
+        return `
+          <div class="p-4 sm:px-5 hover:bg-slate-50/70 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-slate-900 text-white">${escapeHtml(s.krName)}</span>
+                <span class="px-2 py-0.5 text-xs font-semibold rounded bg-teal-50 text-teal-800 border border-teal-200">${escapeHtml(phLabel)}</span>
+                <span class="px-2 py-0.5 text-xs font-medium rounded border ${stInfo.cls}">${escapeHtml(stInfo.text)}</span>
+              </div>
+              <a href="${url}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-xs font-mono font-semibold text-sky-700 hover:text-sky-900 underline underline-offset-2">
+                ${escapeHtml(s.nctId)}
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+            <h3 class="text-sm font-semibold text-slate-900 leading-snug mb-2">${escapeHtml(s.title)}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-600">
+              <div><span class="font-semibold text-slate-700">중재/약물:</span> ${escapeHtml(ivText)}</div>
+              <div><span class="font-semibold text-slate-700">대상 질환:</span> ${escapeHtml(cdText)}</div>
+              <div><span class="font-semibold text-slate-700">시작일:</span> ${escapeHtml(s.startDate || "미표기")}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderTable();
+      renderPhaseTabs();
+      renderDetailList();
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function initChart() {
+      const ctx = document.getElementById("phaseChart").getContext("2d");
+      const labels = DATA.map((c) => `${c.rank}. ${c.krName}`);
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            { label: "1상·1/2상", data: DATA.map((c) => c.counts.p1 + c.counts.p12), backgroundColor: "#0f766e" },
+            { label: "2상·2/3상", data: DATA.map((c) => c.counts.p2 + c.counts.p23), backgroundColor: "#0284c7" },
+            { label: "3상", data: DATA.map((c) => c.counts.p3), backgroundColor: "#1e3a8a" },
+            { label: "4상", data: DATA.map((c) => c.counts.p4), backgroundColor: "#7c3aed" },
+            { label: "관찰·기타", data: DATA.map((c) => c.counts.obs), backgroundColor: "#94a3b8" }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (event, elements) => {
+            if (elements && elements.length > 0) {
+              const idx = elements[0].index;
+              const dsIdx = elements[0].datasetIndex;
+              const groupMap = ["P1", "P2", "P3", "P4", "OBS"];
+              const comp = DATA[idx];
+              if (comp) {
+                selectFilter(comp.rank, groupMap[dsIdx] || "ALL", true);
+              }
+            }
+          },
+          scales: {
+            x: { stacked: true, beginAtZero: true, grid: { color: "#e2e8f0" }, ticks: { stepSize: 5 } },
+            y: { stacked: true, grid: { display: false } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: { mode: "index", intersect: false }
+          }
+        }
+      });
+    }
+
+    // Populate company dropdown & bind events
+    function initEvents() {
+      const select = document.getElementById("companySelect");
+      DATA.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = String(c.rank);
+        opt.textContent = `${c.rank}. ${c.krName} (${c.activeCount}건)`;
+        select.appendChild(opt);
+      });
+
+      select.addEventListener("change", (e) => {
+        const val = e.target.value;
+        state.selectedRank = val === "ALL" ? null : Number(val);
+        renderAll();
+      });
+
+      document.getElementById("statusSelect").addEventListener("change", (e) => {
+        state.statusFilter = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderDetailList();
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById("matrixBody").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-rank]");
+        if (!btn) return;
+        const rank = Number(btn.dataset.rank);
+        const group = btn.dataset.group || "ALL";
+        selectFilter(rank, group, true);
+      });
+
+      document.getElementById("phaseTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-tab]");
+        if (!btn) return;
+        state.phaseGroup = btn.dataset.tab;
+        renderAll();
+      });
+
+      document.getElementById("btnViewAll").addEventListener("click", () => {
+        state.statusFilter = "ALL";
+        state.searchQuery = "";
+        document.getElementById("statusSelect").value = "ALL";
+        document.getElementById("searchInput").value = "";
+        selectFilter(null, "ALL", true);
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        state.statusFilter = "ALL";
+        state.searchQuery = "";
+        document.getElementById("statusSelect").value = "ALL";
+        document.getElementById("searchInput").value = "";
+        selectFilter(null, "ALL", false);
+      });
+
+      document.getElementById("kpiAll").addEventListener("click", () => selectFilter(null, "ALL", true));
+      document.getElementById("kpiTopCompany").addEventListener("click", () => selectFilter(7, "ALL", true));
+      document.getElementById("kpiPhase3").addEventListener("click", () => selectFilter(null, "P3", true));
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initEvents();
+      initChart();
+      selectFilter(7, "ALL", false);
+    });
+  </script>
+</body>
+</html>
