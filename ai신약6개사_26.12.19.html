@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>국내 AI 신약 6개사 분석 리포트 (2026년 12월 기준)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-sans: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    }
+    body {
+      font-family: var(--font-sans);
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+
+    <!-- Header -->
+    <header class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-900 text-white">
+          국내 AI 신약 6개사 비교
+        </span>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
+          기준: 2026년 12월 18일(금) 장 마감 및 최신 공시
+        </span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        국내 AI 신약 6개사 종합 분석 리포트
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed max-w-4xl">
+        첨부된 국내 AI 신약 6개사 자료와 2026년 12월 기준 최신 공시·시장 데이터를 종합해
+        주 사업·판매 상품, 최근 3년(2024~2026년 3분기) 실적 및 영업이익률, 일봉·주봉 기술적 지표(MACD·RSI)를 정리했습니다.
+      </p>
+
+      <!-- Company Color Legend Pills -->
+      <div class="flex flex-wrap gap-2 mt-5 pt-5 border-t border-slate-100">
+        <a href="#chart-311690" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition">
+          <span class="w-2 h-2 rounded-full bg-sky-600"></span>CJ바이오사이언스 (311690)
+        </a>
+        <a href="#chart-226330" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-violet-50 text-violet-800 border border-violet-200 hover:bg-violet-100 transition">
+          <span class="w-2 h-2 rounded-full bg-violet-600"></span>신테카바이오 (226330)
+        </a>
+        <a href="#chart-468530" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition">
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>프로티나 (468530)
+        </a>
+        <a href="#chart-382150" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>온코크로스 (382150)
+        </a>
+        <a href="#chart-388870" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition">
+          <span class="w-2 h-2 rounded-full bg-rose-600"></span>파로스아이바이오 (388870)
+        </a>
+        <a href="#chart-310210" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
+          <span class="w-2 h-2 rounded-full bg-indigo-600"></span>보로노이 (310210)
+        </a>
+      </div>
+    </header>
+
+    <!-- Section 1: Business & Core Products (Company-colored pastel cards) -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm print-break">
+      <div class="flex items-center gap-2.5 mb-5">
+        <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-slate-900 text-white text-sm font-bold">1</span>
+        <h2 class="text-xl font-bold text-slate-900">주 사업 분야 및 판매 상품(서비스)</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- CJ바이오사이언스 -->
+        <article class="bg-sky-50/85 border border-sky-200 rounded-xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">CJ바이오사이언스</h3>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-700 text-white tabular-nums">311690</span>
+          </div>
+          <div class="text-xs font-semibold text-sky-900 bg-white/75 rounded-lg px-2.5 py-1.5 border border-sky-100">
+            마이크로바이옴 기반 분석·데이터 서비스 및 치료제 개발 (EzBioCloud, Ez-Mx)
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            미생물 생명정보 분석 서비스, 헬스케어·감염진단 솔루션; 신약 후보 CJRB101(1상 후 조기 종료 결정), CJRB201(전임상 IND 준비)
+          </p>
+        </article>
+
+        <!-- 신테카바이오 -->
+        <article class="bg-violet-50/80 border border-violet-200 rounded-xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">신테카바이오</h3>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-violet-700 text-white tabular-nums">226330</span>
+          </div>
+          <div class="text-xs font-semibold text-violet-900 bg-white/75 rounded-lg px-2.5 py-1.5 border border-violet-100">
+            AI 신약 후보물질 발굴 플랫폼 및 IDC 서비스 (DeepMatcher, Ab-ARS)
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            매출 비중(26Q2 기준): AI신약개발플랫폼 56%, IDC서비스 33%, 기술이전 11%; 후보 STB-C017, Pragma·파노로스 계약
+          </p>
+        </article>
+
+        <!-- 프로티나 -->
+        <article class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">프로티나</h3>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-700 text-white tabular-nums">468530</span>
+          </div>
+          <div class="text-xs font-semibold text-emerald-900 bg-white/75 rounded-lg px-2.5 py-1.5 border border-emerald-100">
+            단백질 상호작용(PPI) 분석·검증 플랫폼 및 자체 장비·칩 사업
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            PPI 분석 서비스, 자체 측정 장비·칩 판매, 임상검체 분석; 미국 A사(85만달러), 삼성바이오에피스(26.07 공동개발·이전 옵션), Twist(26.08 MOU)
+          </p>
+        </article>
+
+        <!-- 온코크로스 -->
+        <article class="bg-amber-50/80 border border-amber-200 rounded-xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">온코크로스</h3>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-600 text-white tabular-nums">382150</span>
+          </div>
+          <div class="text-xs font-semibold text-amber-900 bg-white/75 rounded-lg px-2.5 py-1.5 border border-amber-100">
+            AI 기반 약물 재창출 및 오믹스(적응증 확장) 분석 서비스 (RAPTOR AI)
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            약물-질환 연결·적응증 확장 분석 용역; 파이프라인 OC514(근감소증, 호주 1상 완료), 앱티스 ADC 공동연구(26.09)
+          </p>
+        </article>
+
+        <!-- 파로스아이바이오 -->
+        <article class="bg-rose-50/80 border border-rose-200 rounded-xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">파로스아이바이오</h3>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-600 text-white tabular-nums">388870</span>
+          </div>
+          <div class="text-xs font-semibold text-rose-900 bg-white/75 rounded-lg px-2.5 py-1.5 border border-rose-100">
+            AI 기반 희귀·난치성 항암제 자체 발굴 및 기술이전 (Chemiverse)
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            기술이전·마일스톤 기반 모델(상업화 매출 아직 초기); 라스모티닙(PHI-101, AML 1상 완료·난소암 1상), PHI-501(고형암 1상)
+          </p>
+        </article>
+
+        <!-- 보로노이 -->
+        <article class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">보로노이</h3>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-700 text-white tabular-nums">310210</span>
+          </div>
+          <div class="text-xs font-semibold text-indigo-900 bg-white/75 rounded-lg px-2.5 py-1.5 border border-indigo-100">
+            AI 구조 설계 기반 정밀 표적 항암제 개발 및 기술이전 (VORONOMICS)
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            뇌투과율 높은 저분자 신약 라이선스아웃; VRN11(EGFR, 글로벌 1b/2상), VRN10(HER2, 1상), VRN07(ORIC 파트너, 1b상)
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Financials & Interactive Charts -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-8">
+      <div>
+        <div class="flex items-center gap-2.5 mb-3">
+          <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-slate-900 text-white text-sm font-bold">2</span>
+          <h2 class="text-xl font-bold text-slate-900">최근 3년간(2024~2026Q3) 실적 및 영업이익률</h2>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          6개사 모두 R&D 및 고정비 부담으로 전 구간 영업적자 상태이며, 기술이전·용역 계약 시점에 따라 분기 매출 변동성이 매우 큽니다.
+          <span class="text-slate-500">(단위: 억 원 / 2026년 11월 중순 공시된 3분기 보고서 및 첨부 자료 기준)</span>
+        </p>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 print-break">
+        <!-- 26Q3 Revenue -->
+        <div class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-50/40">
+          <div class="mb-3">
+            <h3 class="text-sm font-bold text-slate-900">2026년 3분기 매출액 비교</h3>
+            <p class="text-xs text-slate-500 mt-0.5">6개사 공시 기준 (단위: 억 원)</p>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="q3RevenueChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 26Q3 OPM -->
+        <div class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-50/40">
+          <div class="mb-3">
+            <h3 class="text-sm font-bold text-slate-900">2026년 3분기 영업이익률(OPM) 비교</h3>
+            <p class="text-xs text-slate-500 mt-0.5">수치 확인된 4개사 기준 (단위: %)</p>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="q3OpmChart"></canvas>
+          </div>
+          <p class="mt-2 text-[11px] text-slate-500">
+            *프로티나(26Q3 별도 영업손실 약 -40억) 및 보로노이(매출 0원으로 산출 불가) 제외
+          </p>
+        </div>
+      </div>
+
+      <!-- Chart Row 2: Interactive Multi-view -->
+      <div class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-50/40 print-break">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900" id="detailChartTitle">2026년 3분기 영업이익(손실) 비교</h3>
+            <p class="text-xs text-slate-500 mt-0.5" id="detailChartDesc">단위: 억 원 (6개사 전 구간 영업적자)</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 no-print" id="chartTabGroup">
+            <button type="button" data-tab="q3Profit" class="chart-tab px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white transition">
+              26Q3 영업이익
+            </button>
+            <button type="button" data-tab="annualProfit" class="chart-tab px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition">
+              24·25년 영업손실
+            </button>
+            <button type="button" data-tab="h1Rev" class="chart-tab px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition">
+              26상반기 매출
+            </button>
+            <button type="button" data-tab="voronoi25" class="chart-tab px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition">
+              보로노이 25Q1~Q3
+            </button>
+            <button type="button" data-tab="proteinaOpm" class="chart-tab px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition">
+              프로티나 연간 OPM
+            </button>
+          </div>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="detailChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Financials Table with pastel rows per company -->
+      <div class="overflow-x-auto border border-slate-200 rounded-xl print-break">
+        <table class="w-full text-sm text-left border-collapse min-w-[920px]">
+          <thead class="bg-slate-100 text-slate-700 text-xs font-semibold border-b border-slate-200">
+            <tr>
+              <th class="px-4 py-3 w-36">기업명</th>
+              <th class="px-4 py-3">2024년 연간<br><span class="font-normal text-slate-500">(매출 / 영업이익)</span></th>
+              <th class="px-4 py-3">2025년 연간<br><span class="font-normal text-slate-500">(매출 / 영업이익)</span></th>
+              <th class="px-4 py-3">2026년 상반기<br><span class="font-normal text-slate-500">(매출 / 영업이익)</span></th>
+              <th class="px-4 py-3">2026년 3분기<br><span class="font-normal text-slate-500">(매출 / 영업이익)</span></th>
+              <th class="px-4 py-3">영업이익률 추이 / 비고</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200/70 tabular-nums text-[13px]">
+            <tr class="bg-sky-50/75 hover:bg-sky-100/60 transition">
+              <td class="px-4 py-3.5 font-bold text-sky-900">CJ바이오사이언스</td>
+              <td class="px-4 py-3.5 text-slate-700">연결 영업손실 -342.41억<br><span class="text-xs text-slate-500">(매출 미확인)</span></td>
+              <td class="px-4 py-3.5 text-slate-700">연결 영업손실 -247.86억<br><span class="text-xs text-slate-500">(매출 미확인)</span></td>
+              <td class="px-4 py-3.5 text-slate-800">16.81억 / -117.41억</td>
+              <td class="px-4 py-3.5 font-medium text-slate-900">8.63억 / -49.27억</td>
+              <td class="px-4 py-3.5 text-xs text-slate-700">26Q3 기준 약 -570.9% (순손실 -47.65억)</td>
+            </tr>
+            <tr class="bg-violet-50/70 hover:bg-violet-100/60 transition">
+              <td class="px-4 py-3.5 font-bold text-violet-900">신테카바이오</td>
+              <td class="px-4 py-3.5 text-slate-800">1억 / -143억</td>
+              <td class="px-4 py-3.5 text-slate-800">34억 / -108억<br><span class="text-xs text-slate-500">(25Q4: 17.59억 / -24.9억)</span></td>
+              <td class="px-4 py-3.5 text-slate-800">8.72억 / -57.29억</td>
+              <td class="px-4 py-3.5 font-medium text-slate-900">6.89억 / -36.70억</td>
+              <td class="px-4 py-3.5 text-xs text-slate-700">26Q3 기준 -532.4% (전년 동기 대비 적자 확대)</td>
+            </tr>
+            <tr class="bg-emerald-50/70 hover:bg-emerald-100/60 transition">
+              <td class="px-4 py-3.5 font-bold text-emerald-900">프로티나</td>
+              <td class="px-4 py-3.5 text-slate-800">23억 / -91억</td>
+              <td class="px-4 py-3.5 text-slate-800">30억 / -114억</td>
+              <td class="px-4 py-3.5 text-slate-800">5.18억 / -86.68억<br><span class="text-xs text-slate-500">(26Q2: 3.49억 / -39.56억)</span></td>
+              <td class="px-4 py-3.5 font-medium text-slate-900">1.87억 / 약 -40억 (별도)</td>
+              <td class="px-4 py-3.5 text-xs text-slate-700">연간 영업이익률: 24년 -396.5% → 25년 -385.2%</td>
+            </tr>
+            <tr class="bg-amber-50/70 hover:bg-amber-100/60 transition">
+              <td class="px-4 py-3.5 font-bold text-amber-900">온코크로스</td>
+              <td class="px-4 py-3.5 text-slate-700">매출 미확인 / -69.65억</td>
+              <td class="px-4 py-3.5 text-slate-800">3.70억 / -88.28억<br><span class="text-xs text-slate-500">(25Q4: 1.41억 / -22.08억)</span></td>
+              <td class="px-4 py-3.5 text-slate-800">2.25억 / -52.12억<br><span class="text-xs text-slate-500">(1Q -25.14억, 2Q -26.98억)</span></td>
+              <td class="px-4 py-3.5 font-medium text-slate-900">0.90억 / -28.71억</td>
+              <td class="px-4 py-3.5 text-xs text-slate-700">26Q3 기준 약 -3,186% (연결 누적 매출 3.16억 / 영업손실 -80.84억)</td>
+            </tr>
+            <tr class="bg-rose-50/70 hover:bg-rose-100/60 transition">
+              <td class="px-4 py-3.5 font-bold text-rose-900">파로스아이바이오</td>
+              <td class="px-4 py-3.5 text-slate-800">0억 / -126억</td>
+              <td class="px-4 py-3.5 text-slate-800">0억 / -115억</td>
+              <td class="px-4 py-3.5 text-slate-800">0억 / -46.47억<br><span class="text-xs text-slate-500">(26Q1 영업손실 -24억)</span></td>
+              <td class="px-4 py-3.5 font-medium text-slate-900">1.19억 / -19.86억</td>
+              <td class="px-4 py-3.5 text-xs text-slate-700">26Q3 소규모 매출 발생, 영업이익률 약 -1,669%</td>
+            </tr>
+            <tr class="bg-indigo-50/70 hover:bg-indigo-100/60 transition">
+              <td class="px-4 py-3.5 font-bold text-indigo-900">보로노이</td>
+              <td class="px-4 py-3.5 text-slate-800">0억 / -363억<br><span class="text-xs text-slate-500">(3Q -95억, 4Q -106억)</span></td>
+              <td class="px-4 py-3.5 text-slate-800">75억 / -544억<br><span class="text-xs text-slate-500">(1Q 0/-145억, 2Q 34/-102억, 3Q 41/-136억)</span></td>
+              <td class="px-4 py-3.5 text-slate-800">0억 / -512.99억</td>
+              <td class="px-4 py-3.5 font-medium text-slate-900">0억 / -291.64억</td>
+              <td class="px-4 py-3.5 text-xs text-slate-700">매출 0원 구간 지속, 26년 3분기 누적 영업손실 -805억</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-500 -mt-5">
+        ※ 단위: 억 원 / 2026년 11월 중순 공시된 3분기 보고서 및 첨부 HTML 2026년 상반기 자료 기준. 매출 0원 분기는 영업이익률 산출 불가.
+      </p>
+    </section>
+
+    <!-- Section 3: Stock Price & Technicals -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 print-break">
+      <div>
+        <div class="flex items-center gap-2.5 mb-3">
+          <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-slate-900 text-white text-sm font-bold">3</span>
+          <h2 class="text-xl font-bold text-slate-900">주가 흐름 및 기술적 지표 (일봉 / 주봉 MACD·RSI)</h2>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          2026년 12월 18일(금) 장 마감 기준 최근 주가와 검색으로 확인된 일봉 기술적 지표 요약입니다.
+          실시간 주봉(Weekly) MACD·RSI 정확한 수치는 주요 금융 포털의 정적 검색 결과에 노출되지 않아 확인이 제한되며,
+          정확한 주봉 차트 수치는 HTS/MTS 또는 트레이딩뷰에서 직접 조회하셔야 합니다.
+        </p>
+      </div>
+
+      <!-- Technical Cards per company with distinct pastel backgrounds -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-sky-50/85 border border-sky-200 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-sky-950">CJ바이오사이언스</h3>
+            <span class="text-xs font-bold text-sky-900 tabular-nums">약 2,935~2,960원</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            12월 11일 기준 RSI 반등·MACD 골든크로스 신호 포착; 일부 글로벌 데이터 스니펫 기준 RSI 43.72(매도), MACD -16.04(매도)로 혼조
+          </p>
+          <div class="text-[11px] font-medium text-slate-500 pt-1 border-t border-sky-200/70">주봉(Weekly): 정확 수치 확인 불가</div>
+        </div>
+
+        <div class="bg-violet-50/80 border border-violet-200 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-violet-950">신테카바이오</h3>
+            <span class="text-xs font-medium text-violet-800">확인 불가 (변동 큼)</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            이동평균선(MA5~MA200) 적극 매도 구간(매수 0, 매도 12). MACD는 시점별 스니펫 간 편차가 커 실시간 재확인 필요
+          </p>
+          <div class="text-[11px] font-medium text-slate-500 pt-1 border-t border-violet-200/70">주봉(Weekly): 정확 수치 확인 불가</div>
+        </div>
+
+        <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-emerald-950">프로티나</h3>
+            <span class="text-xs font-bold text-red-600 tabular-nums">82,900원 (+6.15%)</span>
+          </div>
+          <div class="text-[11px] text-emerald-800 font-medium tabular-nums">12/18 종가 · 시총 8,673억</div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            RSI(14) 64.32 (매수), MACD(12,26) 1,985.49 (매수)로 강한 상승 모멘텀 유지
+          </p>
+          <div class="text-[11px] font-medium text-slate-500 pt-1 border-t border-emerald-200/70">주봉(Weekly): 정확 수치 확인 불가</div>
+        </div>
+
+        <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-amber-950">온코크로스</h3>
+            <span class="text-xs font-bold text-red-600 tabular-nums">3,660원 (+8.61%)</span>
+          </div>
+          <div class="text-[11px] text-amber-900 font-medium tabular-nums">12/18 종가 · 시총 439억</div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            12/18 거래량 급증하며 반등 마감했으나, 정확한 실시간 일봉 RSI·MACD 수치는 검색 결과에서 확인 불가
+          </p>
+          <div class="text-[11px] font-medium text-slate-500 pt-1 border-t border-amber-200/70">주봉(Weekly): 정확 수치 확인 불가</div>
+        </div>
+
+        <div class="bg-rose-50/80 border border-rose-200 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-rose-950">파로스아이바이오</h3>
+            <span class="text-xs font-bold text-rose-900 tabular-nums">약 7,840~7,930원</span>
+          </div>
+          <div class="text-[11px] text-rose-800 font-medium">12/18 장중 기준</div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            이동평균선 적극 매수 우세(매수 10, 매도 2), MACD 41.57 (매수) 신호 확인(일부 해외 미러 구버전: RSI 50.43 중립·MACD -32.02 매도로 상이)
+          </p>
+          <div class="text-[11px] font-medium text-slate-500 pt-1 border-t border-rose-200/70">주봉(Weekly): 정확 수치 확인 불가</div>
+        </div>
+
+        <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-indigo-950">보로노이</h3>
+            <span class="text-xs font-bold text-indigo-900 tabular-nums">약 189,100원</span>
+          </div>
+          <div class="text-[11px] text-indigo-800 font-medium tabular-nums">52주 90,000~375,500원</div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            12/18 상대강도 RS 89(상위 11%, 초강세) 신호; 일부 지표 기준 RSI(14) 47.00 (중립), MACD는 기준 시점에 따라 매수/매도 혼재
+          </p>
+          <div class="text-[11px] font-medium text-slate-500 pt-1 border-t border-indigo-200/70">주봉(Weekly): 정확 수치 확인 불가</div>
+        </div>
+      </div>
+
+      <!-- Checkpoints -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
+        <h3 class="text-sm font-bold text-slate-900">핵심 투자 체크포인트</h3>
+        <ul class="space-y-2 text-sm text-slate-700 leading-relaxed list-disc pl-5">
+          <li>
+            <strong class="font-semibold text-slate-900">실적 vs. 주가 괴리:</strong>
+            6개사 중 프로티나(시총 8,673억)와 보로노이는 적자 폭이 크거나 매출 공백이 있음에도 임상·글로벌 파트너십 기대감으로 강한 주가 흐름을 보이고 있습니다.
+          </li>
+          <li>
+            <strong class="font-semibold text-slate-900">재무 리스크 점검:</strong>
+            신테카바이오의 반기 검토의견 이슈(대여거래) 후속 조치, 온코크로스·파로스아이바이오의 유료 수주 및 기술이전 계약 가시화 여부가 주가 방향성의 핵심 변수입니다.
+          </li>
+          <li>
+            <strong class="font-semibold text-slate-900">참고 자료:</strong>
+            보로노이 2026년 3분기 재무분석 영상은 보로노이의 2026년 3분기 매출 공백과 연구개발비 확대에 따른 영업손실 및 현금흐름 변화를 상세히 다루고 있어 함께 참고하시면 유용합니다.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 4: Naver Securities Weekly Charts (6 companies) -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+      <div>
+        <div class="flex items-center gap-2.5 mb-2">
+          <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-600 text-white text-sm font-bold">4</span>
+          <h2 class="text-xl font-bold text-slate-900">네이버증권 주봉 차트 (6개사)</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500">
+          각 차트를 클릭하면 네이버증권 해당 종목 페이지로 이동합니다. 외부 이미지 미리보기가 제한된 환경에서는 하단 링크 버튼으로 실시간 차트를 확인하실 수 있습니다.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- CJ바이오사이언스 311690 -->
+        <div id="chart-311690" class="bg-sky-50/85 border border-sky-200 rounded-xl p-4 space-y-3 print-break">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span>
+              <h3 class="text-sm font-bold text-slate-900">CJ바이오사이언스 (311690)</h3>
+            </div>
+            <a href="https://finance.naver.com/item/fchart.naver?code=311690" target="_blank" rel="noopener noreferrer"
+               class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-sky-700 text-white hover:bg-sky-800 transition no-print">
+              차트 열기 →
+            </a>
+          </div>
+          <a href="https://finance.naver.com/item/main.naver?code=311690" target="_blank" rel="noopener noreferrer"
+             class="block bg-white border border-sky-100 rounded-lg p-2 hover:border-sky-300 transition">
+            <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/311690.png" alt="CJ바이오사이언스(311690) 네이버증권 주봉 차트" class="naver-chart w-full h-auto rounded">
+            <div class="chart-fallback hidden py-8 px-3 text-center text-xs text-slate-500">
+              차트 이미지를 직접 표시하지 못했습니다. 클릭해 네이버증권에서 실시간 주봉 차트를 확인하세요.
+            </div>
+          </a>
+        </div>
+
+        <!-- 신테카바이오 226330 -->
+        <div id="chart-226330" class="bg-violet-50/80 border border-violet-200 rounded-xl p-4 space-y-3 print-break">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span>
+              <h3 class="text-sm font-bold text-slate-900">신테카바이오 (226330)</h3>
+            </div>
+            <a href="https://finance.naver.com/item/fchart.naver?code=226330" target="_blank" rel="noopener noreferrer"
+               class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-violet-700 text-white hover:bg-violet-800 transition no-print">
+              차트 열기 →
+            </a>
+          </div>
+          <a href="https://finance.naver.com/item/main.naver?code=226330" target="_blank" rel="noopener noreferrer"
+             class="block bg-white border border-violet-100 rounded-lg p-2 hover:border-violet-300 transition">
+            <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/226330.png" alt="신테카바이오(226330) 네이버증권 주봉 차트" class="naver-chart w-full h-auto rounded">
+            <div class="chart-fallback hidden py-8 px-3 text-center text-xs text-slate-500">
+              차트 이미지를 직접 표시하지 못했습니다. 클릭해 네이버증권에서 실시간 주봉 차트를 확인하세요.
+            </div>
+          </a>
+        </div>
+
+        <!-- 프로티나 468530 -->
+        <div id="chart-468530" class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 space-y-3 print-break">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              <h3 class="text-sm font-bold text-slate-900">프로티나 (468530)</h3>
+            </div>
+            <a href="https://finance.naver.com/item/fchart.naver?code=468530" target="_blank" rel="noopener noreferrer"
+               class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-emerald-700 text-white hover:bg-emerald-800 transition no-print">
+              차트 열기 →
+            </a>
+          </div>
+          <a href="https://finance.naver.com/item/main.naver?code=468530" target="_blank" rel="noopener noreferrer"
+             class="block bg-white border border-emerald-100 rounded-lg p-2 hover:border-emerald-300 transition">
+            <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/468530.png" alt="프로티나(468530) 네이버증권 주봉 차트" class="naver-chart w-full h-auto rounded">
+            <div class="chart-fallback hidden py-8 px-3 text-center text-xs text-slate-500">
+              차트 이미지를 직접 표시하지 못했습니다. 클릭해 네이버증권에서 실시간 주봉 차트를 확인하세요.
+            </div>
+          </a>
+        </div>
+
+        <!-- 온코크로스 382150 -->
+        <div id="chart-382150" class="bg-amber-50/80 border border-amber-200 rounded-xl p-4 space-y-3 print-break">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <h3 class="text-sm font-bold text-slate-900">온코크로스 (382150)</h3>
+            </div>
+            <a href="https://finance.naver.com/item/fchart.naver?code=382150" target="_blank" rel="noopener noreferrer"
+               class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-amber-600 text-white hover:bg-amber-700 transition no-print">
+              차트 열기 →
+            </a>
+          </div>
+          <a href="https://finance.naver.com/item/main.naver?code=382150" target="_blank" rel="noopener noreferrer"
+             class="block bg-white border border-amber-100 rounded-lg p-2 hover:border-amber-300 transition">
+            <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/382150.png" alt="온코크로스(382150) 네이버증권 주봉 차트" class="naver-chart w-full h-auto rounded">
+            <div class="chart-fallback hidden py-8 px-3 text-center text-xs text-slate-500">
+              차트 이미지를 직접 표시하지 못했습니다. 클릭해 네이버증권에서 실시간 주봉 차트를 확인하세요.
+            </div>
+          </a>
+        </div>
+
+        <!-- 파로스아이바이오 388870 -->
+        <div id="chart-388870" class="bg-rose-50/80 border border-rose-200 rounded-xl p-4 space-y-3 print-break">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+              <h3 class="text-sm font-bold text-slate-900">파로스아이바이오 (388870)</h3>
+            </div>
+            <a href="https://finance.naver.com/item/fchart.naver?code=388870" target="_blank" rel="noopener noreferrer"
+               class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-rose-600 text-white hover:bg-rose-700 transition no-print">
+              차트 열기 →
+            </a>
+          </div>
+          <a href="https://finance.naver.com/item/main.naver?code=388870" target="_blank" rel="noopener noreferrer"
+             class="block bg-white border border-rose-100 rounded-lg p-2 hover:border-rose-300 transition">
+            <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/388870.png" alt="파로스아이바이오(388870) 네이버증권 주봉 차트" class="naver-chart w-full h-auto rounded">
+            <div class="chart-fallback hidden py-8 px-3 text-center text-xs text-slate-500">
+              차트 이미지를 직접 표시하지 못했습니다. 클릭해 네이버증권에서 실시간 주봉 차트를 확인하세요.
+            </div>
+          </a>
+        </div>
+
+        <!-- 보로노이 310210 -->
+        <div id="chart-310210" class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-4 space-y-3 print-break">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+              <h3 class="text-sm font-bold text-slate-900">보로노이 (310210)</h3>
+            </div>
+            <a href="https://finance.naver.com/item/fchart.naver?code=310210" target="_blank" rel="noopener noreferrer"
+               class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-indigo-700 text-white hover:bg-indigo-800 transition no-print">
+              차트 열기 →
+            </a>
+          </div>
+          <a href="https://finance.naver.com/item/main.naver?code=310210" target="_blank" rel="noopener noreferrer"
+             class="block bg-white border border-indigo-100 rounded-lg p-2 hover:border-indigo-300 transition">
+            <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/310210.png" alt="보로노이(310210) 네이버증권 주봉 차트" class="naver-chart w-full h-auto rounded">
+            <div class="chart-fallback hidden py-8 px-3 text-center text-xs text-slate-500">
+              차트 이미지를 직접 표시하지 못했습니다. 클릭해 네이버증권에서 실시간 주봉 차트를 확인하세요.
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 pb-4">
+      본 HTML 리포트는 제공된 자료(2026년 12월 18일 기준)를 바탕으로 정리되었으며, 투자 판단의 최종 책임은 투자자 본인에게 있습니다.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Fallback for blocked Naver Securities chart images
+      document.querySelectorAll('.naver-chart').forEach(function (img) {
+        img.addEventListener('error', function () {
+          img.classList.add('hidden');
+          const fb = img.parentElement.querySelector('.chart-fallback');
+          if (fb) fb.classList.remove('hidden');
+        });
+      });
+
+      Chart.defaults.font.family = "'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif";
+      Chart.defaults.color = '#64748b';
+
+      const labels6 = [
+        'CJ바이오사이언스',
+        '신테카바이오',
+        '프로티나',
+        '온코크로스',
+        '파로스아이바이오',
+        '보로노이'
+      ];
+      const colors6 = [
+        '#0284c7', // sky
+        '#7c3aed', // violet
+        '#059669', // emerald
+        '#d97706', // amber
+        '#e11d48', // rose
+        '#4f46e5'  // indigo
+      ];
+      const softColors6 = [
+        'rgba(2, 132, 199, 0.25)',
+        'rgba(124, 58, 237, 0.25)',
+        'rgba(5, 150, 105, 0.25)',
+        'rgba(217, 119, 6, 0.25)',
+        'rgba(225, 29, 72, 0.25)',
+        'rgba(79, 70, 229, 0.25)'
+      ];
+
+      // 1) 2026 Q3 Revenue
+      new Chart(document.getElementById('q3RevenueChart'), {
+        type: 'bar',
+        data: {
+          labels: labels6,
+          datasets: [{
+            label: '26Q3 매출액 (억 원)',
+            data: [8.63, 6.89, 1.87, 0.90, 1.19, 0],
+            backgroundColor: colors6,
+            borderRadius: 6,
+            barPercentage: 0.6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(15, 23, 42, 0.92)',
+              callbacks: {
+                label: function (ctx) { return ' 매출액: ' + ctx.parsed.y.toFixed(2) + '억 원'; }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 11 }, color: '#334155', maxRotation: 25, minRotation: 0 }
+            },
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: '억 원', font: { size: 11 } },
+              grid: { color: 'rgba(226, 232, 240, 0.8)' }
+            }
+          }
+        }
+      });
+
+      // 2) 2026 Q3 OPM (4 companies with explicit OPM)
+      new Chart(document.getElementById('q3OpmChart'), {
+        type: 'bar',
+        data: {
+          labels: ['신테카바이오', 'CJ바이오사이언스', '파로스아이바이오', '온코크로스'],
+          datasets: [{
+            label: '26Q3 영업이익률 (%)',
+            data: [-532.4, -570.9, -1669, -3186],
+            backgroundColor: ['#7c3aed', '#0284c7', '#e11d48', '#d97706'],
+            borderRadius: 6,
+            barPercentage: 0.55
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(15, 23, 42, 0.92)',
+              callbacks: {
+                label: function (ctx) { return ' OPM: ' + ctx.parsed.x.toLocaleString() + '%'; }
+              }
+            }
+          },
+          scales: {
+            x: {
+              suggestedMax: 0,
+              grid: { color: 'rgba(226, 232, 240, 0.8)' },
+              ticks: {
+                font: { size: 11 },
+                callback: function (v) { return v.toLocaleString() + '%'; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { size: 11, weight: '500' }, color: '#334155' }
+            }
+          }
+        }
+      });
+
+      // 3) Interactive Detail Chart
+      const detailCtx = document.getElementById('detailChart');
+      const detailTitle = document.getElementById('detailChartTitle');
+      const detailDesc = document.getElementById('detailChartDesc');
+      let detailChart = null;
+
+      const tabConfigs = {
+        q3Profit: {
+          title: '2026년 3분기 영업이익(손실) 비교',
+          desc: '단위: 억 원 (6개사 전 구간 영업적자, 프로티나는 별도 약 -40억)',
+          config: {
+            type: 'bar',
+            data: {
+              labels: labels6,
+              datasets: [{
+                label: '26Q3 영업이익 (억 원)',
+                data: [-49.27, -36.70, -40.00, -28.71, -19.86, -291.64],
+                backgroundColor: colors6,
+                borderRadius: 6,
+                barPercentage: 0.58
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                  callbacks: {
+                    label: function (ctx) { return ' 영업이익: ' + ctx.parsed.y.toFixed(2) + '억 원'; }
+                  }
+                }
+              },
+              scales: {
+                x: { grid: { display: false }, ticks: { color: '#334155', font: { size: 11 } } },
+                y: {
+                  suggestedMax: 0,
+                  title: { display: true, text: '억 원', font: { size: 11 } },
+                  grid: { color: 'rgba(226, 232, 240, 0.8)' }
+                }
+              }
+            }
+          }
+        },
+        annualProfit: {
+          title: '2024년 vs 2025년 연간 영업이익(손실) 비교',
+          desc: '단위: 억 원 (CJ바이오사이언스는 연결 영업손실 기준)',
+          config: {
+            type: 'bar',
+            data: {
+              labels: labels6,
+              datasets: [
+                {
+                  label: '2024년 연간',
+                  data: [-342.41, -143, -91, -69.65, -126, -363],
+                  backgroundColor: softColors6,
+                  borderColor: colors6,
+                  borderWidth: 1.5,
+                  borderRadius: 5
+                },
+                {
+                  label: '2025년 연간',
+                  data: [-247.86, -108, -114, -88.28, -115, -544],
+                  backgroundColor: colors6,
+                  borderRadius: 5
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
+                tooltip: {
+                  backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                  callbacks: {
+                    label: function (ctx) { return ' ' + ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2) + '억 원'; }
+                  }
+                }
+              },
+              scales: {
+                x: { grid: { display: false }, ticks: { color: '#334155', font: { size: 11 } } },
+                y: {
+                  suggestedMax: 0,
+                  title: { display: true, text: '억 원', font: { size: 11 } },
+                  grid: { color: 'rgba(226, 232, 240, 0.8)' }
+                }
+              }
+            }
+          }
+        },
+        h1Rev: {
+          title: '2026년 상반기 매출액 비교',
+          desc: '단위: 억 원 (파로스아이바이오·보로노이는 26년 상반기 매출 0원)',
+          config: {
+            type: 'bar',
+            data: {
+              labels: labels6,
+              datasets: [{
+                label: '26H1 매출액 (억 원)',
+                data: [16.81, 8.72, 5.18, 2.25, 0, 0],
+                backgroundColor: colors6,
+                borderRadius: 6,
+                barPercentage: 0.58
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                  callbacks: {
+                    label: function (ctx) { return ' 매출액: ' + ctx.parsed.y.toFixed(2) + '억 원'; }
+                  }
+                }
+              },
+              scales: {
+                x: { grid: { display: false }, ticks: { color: '#334155', font: { size: 11 } } },
+                y: {
+                  beginAtZero: true,
+                  title: { display: true, text: '억 원', font: { size: 11 } },
+                  grid: { color: 'rgba(226, 232, 240, 0.8)' }
+                }
+              }
+            }
+          }
+        },
+        voronoi25: {
+          title: '보로노이 2025년 분기별 매출·영업이익 추이',
+          desc: '25Q1 ~ 25Q3 공시 수치 기준 (단위: 억 원)',
+          config: {
+            type: 'bar',
+            data: {
+              labels: ['2025년 1Q', '2025년 2Q', '2025년 3Q'],
+              datasets: [
+                {
+                  label: '매출액 (억 원)',
+                  data: [0, 34, 41],
+                  backgroundColor: '#4f46e5',
+                  borderRadius: 6
+                },
+                {
+                  label: '영업이익 (억 원)',
+                  data: [-145, -102, -136],
+                  backgroundColor: 'rgba(225, 29, 72, 0.78)',
+                  borderRadius: 6
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
+                tooltip: {
+                  backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                  callbacks: {
+                    label: function (ctx) { return ' ' + ctx.dataset.label + ': ' + ctx.parsed.y + '억 원'; }
+                  }
+                }
+              },
+              scales: {
+                x: { grid: { display: false }, ticks: { color: '#334155' } },
+                y: {
+                  title: { display: true, text: '억 원', font: { size: 11 } },
+                  grid: { color: 'rgba(226, 232, 240, 0.8)' }
+                }
+              }
+            }
+          }
+        },
+        proteinaOpm: {
+          title: '프로티나 연간 매출액 및 영업이익률(OPM) 추이',
+          desc: '2024년 -396.5% → 2025년 -385.2% (소폭 개선)',
+          config: {
+            data: {
+              labels: ['2024년 연간', '2025년 연간'],
+              datasets: [
+                {
+                  type: 'bar',
+                  label: '매출액 (억 원)',
+                  data: [23, 30],
+                  backgroundColor: '#059669',
+                  borderRadius: 6,
+                  barPercentage: 0.4,
+                  yAxisID: 'y'
+                },
+                {
+                  type: 'line',
+                  label: '영업이익률 OPM (%)',
+                  data: [-396.5, -385.2],
+                  borderColor: '#dc2626',
+                  backgroundColor: '#dc2626',
+                  borderWidth: 2.5,
+                  pointRadius: 5,
+                  pointBackgroundColor: '#ffffff',
+                  pointBorderWidth: 2,
+                  yAxisID: 'y1'
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
+                tooltip: {
+                  backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                  callbacks: {
+                    label: function (ctx) {
+                      return ctx.dataset.yAxisID === 'y1'
+                        ? ' OPM: ' + ctx.parsed.y.toFixed(1) + '%'
+                        : ' 매출액: ' + ctx.parsed.y + '억 원';
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: { grid: { display: false }, ticks: { color: '#334155' } },
+                y: {
+                  type: 'linear',
+                  position: 'left',
+                  beginAtZero: true,
+                  title: { display: true, text: '매출액 (억 원)', font: { size: 11 } },
+                  grid: { color: 'rgba(226, 232, 240, 0.8)' }
+                },
+                y1: {
+                  type: 'linear',
+                  position: 'right',
+                  suggestedMax: -360,
+                  suggestedMin: -420,
+                  title: { display: true, text: 'OPM (%)', font: { size: 11 } },
+                  grid: { drawOnChartArea: false },
+                  ticks: { callback: function (v) { return v + '%'; } }
+                }
+              }
+            }
+          }
+        }
+      };
+
+      function renderDetailTab(key) {
+        const item = tabConfigs[key];
+        if (!item || !detailCtx) return;
+        if (detailChart) detailChart.destroy();
+        detailChart = new Chart(detailCtx, item.config);
+        detailTitle.textContent = item.title;
+        detailDesc.textContent = item.desc;
+
+        document.querySelectorAll('.chart-tab').forEach(function (btn) {
+          if (btn.dataset.tab === key) {
+            btn.className = 'chart-tab px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white transition';
+          } else {
+            btn.className = 'chart-tab px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition';
+          }
+        });
+      }
+
+      document.querySelectorAll('.chart-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderDetailTab(btn.dataset.tab);
+        });
+      });
+
+      renderDetailTab('q3Profit');
+    })();
+  </script>
+</body>
+</html>
