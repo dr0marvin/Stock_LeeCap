@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[동향보고] 이반장(이종혁) 오프라인 주식 강의 핵심 보고서 (2026.12.19)</title>
+<meta name="description" content="2026년 12월 19일 이반장(이종혁) 오프라인 강의 1~3교시 및 투자 실행 루트(PPTX 연계)를 정부·공공기관 보고서 양식으로 정리한 4면 A4 HTML 보고서">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B2E59;
+    --navy-mid: #1B3F6E;
+    --navy-ppt: #1B365D;
+    --slate-bg: #F1F5F9;
+    --blue-tint: #EDF3F9;
+    --blue-border: #B8CBE0;
+    --teal: #1A4E4F;
+    --teal-bg: #DCECE9;
+    --teal-line: #8CB2AF;
+    --red: #9B2C2C;
+    --red-bg: #FDF2F2;
+    --red-border: #E8BABA;
+    --amber: #92400E;
+    --amber-bg: #FFFBEB;
+    --amber-border: #E7D099;
+    --ink: #1A202C;
+    --muted: #4A5568;
+    --line: #CBD5E1;
+    --bg-viewer: #DFE5EC;
+    --font-sans: "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    --font-serif: "Noto Serif KR", "Noto Serif CJK KR", "Batang", Georgia, serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background-color: var(--bg-viewer);
+    font-size: 8.9pt;
+    line-height: 1.42;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+
+  /* Screen-only Top Toolbar */
+  .viewer-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    flex-wrap: wrap;
+  }
+
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .toolbar-badge {
+    background: #FFFFFF;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+
+  .toolbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-btn {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+
+  .toolbar-btn:hover {
+    background: rgba(255, 255, 255, 0.26);
+  }
+
+  .toolbar-btn.print-btn {
+    background: #2563EB;
+    border-color: #60A5FA;
+    font-weight: 700;
+  }
+
+  .toolbar-btn.print-btn:hover {
+    background: #1D4ED8;
+  }
+
+  /* Report Container */
+  .report-container {
+    padding: 22px 0 38px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* Exact A4 Sheet */
+  .a4-page {
+    width: 210mm;
+    height: 297mm;
+    background: #FFFFFF;
+    padding: 11.5mm 13.5mm 10.5mm 13.5mm;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.16);
+    border: 1px solid #CBD5E1;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .a4-page:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .page-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2.8mm;
+    min-height: 0;
+  }
+
+  .page-body.p1-body { gap: 2.6mm; }
+  .page-body.p2-body { gap: 2.0mm; }
+  .page-body.p3-body { gap: 2.0mm; }
+  .page-body.p4-body { gap: 3.2mm; }
+
+  /* Official Top Document Bar (Page 1) */
+  .gov-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.2mm;
+    gap: 8mm;
+  }
+
+  .gov-meta-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4mm;
+    padding-top: 0.4mm;
+  }
+
+  .doc-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 8.3pt;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .kicker-pill {
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 1px 6.5px;
+    font-size: 7.4pt;
+    letter-spacing: 0.05em;
+    border-radius: 1px;
+  }
+
+  .doc-serial {
+    font-size: 7.45pt;
+    color: var(--muted);
+  }
+
+  /* Approval Stamp Table (결재란) */
+  .approval-box {
+    border-collapse: collapse;
+    font-size: 6.9pt;
+    text-align: center;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+
+  .approval-box th,
+  .approval-box td {
+    border: 0.7pt solid #64748B;
+  }
+
+  .approval-box .appr-vertical {
+    width: 6mm;
+    background: var(--slate-bg);
+    font-weight: 700;
+    line-height: 1.25;
+    padding: 1px 2px;
+    color: var(--navy);
+  }
+
+  .approval-box th.appr-role {
+    width: 15mm;
+    height: 4.5mm;
+    background: var(--slate-bg);
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .approval-box td.appr-sign {
+    width: 15mm;
+    height: 8.4mm;
+    color: #94A3B8;
+    font-size: 6.3pt;
+    vertical-align: bottom;
+    padding-bottom: 0.8mm;
+  }
+
+  /* Main Title Banner (Page 1) */
+  .title-block {
+    border-top: 2.6pt solid var(--navy);
+    border-bottom: 1.4pt solid var(--navy);
+    background: linear-gradient(180deg, #F4F8FC 0%, #FFFFFF 100%);
+    padding: 3mm 4mm 2.6mm 4mm;
+    text-align: center;
+    margin-bottom: 0.8mm;
+  }
+
+  .title-main {
+    font-family: var(--font-serif);
+    font-size: 16pt;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    line-height: 1.24;
+  }
+
+  .title-sub {
+    margin-top: 1mm;
+    font-size: 8.6pt;
+    font-weight: 500;
+    color: #334155;
+    letter-spacing: -0.01em;
+  }
+
+  /* Metadata Grid (Page 1) */
+  .meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.55pt;
+    margin-bottom: 0.6mm;
+  }
+
+  .meta-table th {
+    background: var(--blue-tint);
+    color: var(--navy);
+    font-weight: 700;
+    border: 0.6pt solid var(--blue-border);
+    padding: 1mm 2mm;
+    width: 13%;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .meta-table td {
+    border: 0.6pt solid var(--blue-border);
+    padding: 1mm 2.4mm;
+    color: var(--ink);
+    width: 37%;
+  }
+
+  /* Executive Summary 3-Col Strip */
+  .exec-summary {
+    display: table;
+    width: calc(100% + 4mm);
+    margin: 0 -2mm;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 2mm 0;
+  }
+
+  .exec-card {
+    display: table-cell;
+    vertical-align: top;
+    border: 0.6pt solid var(--blue-border);
+    border-top: 2pt solid var(--navy-mid);
+    background: #F8FAFC;
+    padding: 1.6mm 2.3mm;
+  }
+
+  .exec-card.teal-top { border-top-color: var(--teal); }
+
+  .exec-card-label {
+    font-size: 7.15pt;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 0.5mm;
+  }
+
+  .exec-card.teal-top .exec-card-label { color: var(--teal); }
+
+  .exec-card-text {
+    font-size: 7.35pt;
+    line-height: 1.34;
+    color: #334155;
+  }
+
+  /* Running Header (Pages 2~4) */
+  .running-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.4pt solid var(--navy);
+    padding-bottom: 1.3mm;
+    margin-bottom: 1.2mm;
+    font-size: 7.5pt;
+    color: var(--muted);
+  }
+
+  .rh-left { font-weight: 700; color: var(--navy); }
+  .rh-right { font-size: 7.25pt; color: #475569; }
+
+  /* Major Section Banner (Ⅰ, Ⅱ, Ⅲ, 붙임 1) */
+  .major-heading {
+    display: flex;
+    align-items: center;
+    gap: 2.5mm;
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 1.65mm 3mm;
+    border-radius: 1px;
+  }
+
+  .major-heading.attach-heading { background: #163A5F; }
+
+  .mh-num {
+    font-family: var(--font-serif);
+    font-size: 10.8pt;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 0.2mm 2.2mm;
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+
+  .mh-title {
+    font-size: 10.4pt;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    flex: 1;
+  }
+
+  .mh-time {
+    font-size: 7.2pt;
+    font-weight: 400;
+    color: #DBEAFE;
+    white-space: nowrap;
+  }
+
+  /* Sub-heading: □ */
+  .sub-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9mm;
+  }
+
+  .h-square {
+    font-size: 9pt;
+    font-weight: 800;
+    color: var(--navy);
+    border-bottom: 0.85pt solid #94A3B8;
+    padding-bottom: 0.65mm;
+    display: flex;
+    align-items: center;
+    gap: 1.5mm;
+    letter-spacing: -0.015em;
+  }
+
+  .sq-mark { color: var(--navy); font-size: 8.5pt; }
+
+  /* Official 개조식 List Hierarchy */
+  .gov-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85mm;
+    padding-left: 0.4mm;
+  }
+
+  .gov-list > li {
+    font-size: 8.05pt;
+    line-height: 1.42;
+    padding-left: 3.5mm;
+    text-indent: -3.5mm;
+    color: var(--ink);
+  }
+
+  .gov-list > li strong { color: #0F172A; font-weight: 700; }
+
+  /* Two-Column Grid Layout */
+  .two-col {
+    display: table;
+    width: calc(100% + 3.2mm);
+    margin: 0 -1.6mm;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 3.2mm 0;
+  }
+
+  .two-col > .col {
+    display: table-cell;
+    vertical-align: top;
+  }
+
+  /* KPI Strip (Page 3) */
+  .kpi-strip {
+    display: table;
+    width: calc(100% + 2.8mm);
+    margin: 0 -1.4mm;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 2.8mm 0;
+  }
+
+  .kpi-cell {
+    display: table-cell;
+    background: #F4F8FC;
+    border: 0.6pt solid var(--blue-border);
+    border-top: 1.9pt solid var(--navy-mid);
+    padding: 1.2mm 1.8mm;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .kpi-cell.teal-kpi {
+    background: #F0F8F7;
+    border-color: #9BC4BF;
+    border-top-color: var(--teal);
+  }
+
+  .kpi-label { font-size: 6.9pt; font-weight: 700; color: #475569; margin-bottom: 0.4mm; }
+  .kpi-val { font-size: 10.6pt; font-weight: 800; color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; }
+  .kpi-cell.teal-kpi .kpi-val { color: var(--teal); }
+  .kpi-sub { font-size: 6.6pt; color: #64748B; margin-top: 0.4mm; }
+
+  /* Structured Public Institution Data Tables */
+  .gov-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.7pt;
+    line-height: 1.38;
+  }
+
+  .gov-table thead th {
+    background: #1B3F6E;
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 1.15mm 1.8mm;
+    border: 0.6pt solid #1B3F6E;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .gov-table thead th.teal-th {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+
+  .gov-table tbody th {
+    background: var(--blue-tint);
+    color: var(--navy);
+    font-weight: 700;
+    padding: 1.1mm 1.8mm;
+    border: 0.6pt solid var(--line);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .gov-table tbody td {
+    padding: 1.1mm 2mm;
+    border: 0.6pt solid var(--line);
+    vertical-align: middle;
+    color: var(--ink);
+  }
+
+  .gov-table tbody tr:nth-child(even) td { background: #F8FAFC; }
+
+  .gov-table.compact td,
+  .gov-table.compact th {
+    padding: 1.1mm 1.8mm;
+    font-size: 7.45pt;
+    line-height: 1.35;
+  }
+
+  .gov-table.roomy td,
+  .gov-table.roomy th {
+    padding: 1.15mm 2.0mm;
+    font-size: 7.5pt;
+    line-height: 1.33;
+  }
+
+  /* Callout / Notice Box */
+  .callout-box {
+    border: 0.6pt solid var(--blue-border);
+    border-left: 2.8pt solid var(--navy-mid);
+    background: var(--blue-tint);
+    padding: 1.45mm 2.4mm;
+    font-size: 7.45pt;
+    line-height: 1.36;
+    color: #1E293B;
+  }
+
+  .callout-box.warn { border-color: var(--red-border); border-left-color: var(--red); background: var(--red-bg); }
+  .callout-box.amber { border-color: var(--amber-border); border-left-color: var(--amber); background: var(--amber-bg); }
+  .callout-box.note {
+    border-color: #CBD5E1;
+    border-left-color: #475569;
+    background: #F8FAFC;
+    font-size: 7.2pt;
+    line-height: 1.36;
+    color: #334155;
+    padding: 1.4mm 2.4mm;
+  }
+
+  .callout-title { font-weight: 800; color: var(--navy); margin-bottom: 0.55mm; font-size: 7.8pt; }
+  .callout-box.warn .callout-title { color: var(--red); }
+  .callout-box.amber .callout-title { color: var(--amber); }
+
+  /* ======== PURE HTML/CSS DIAGRAM SYSTEM (100% crisp in Browser & PDF!) ======== */
+  .diagram-box {
+    border: 0.6pt solid var(--blue-border);
+    background: #FFFFFF;
+    padding: 1.5mm 2.2mm 1.6mm 2.2mm;
+    margin-top: 0.5mm;
+  }
+
+  .diagram-caption {
+    font-size: 7.3pt;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 1.4mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 0.5pt solid #E2E8F0;
+    padding-bottom: 0.8mm;
+  }
+
+  .diagram-caption span.cap-sub {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 6.8pt;
+  }
+
+  .diag-panel-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 2.5mm 0;
+    margin: 0 -2.5mm;
+    width: calc(100% + 5mm);
+    table-layout: fixed;
+  }
+
+  .diag-subpanel {
+    border: 0.6pt solid #CBD5E1;
+    background: #F8FAFC;
+    border-radius: 1.2mm;
+    padding: 2mm 2.2mm;
+    vertical-align: top;
+  }
+
+  .diag-sub-title {
+    font-size: 7.3pt;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 1.6mm;
+  }
+
+  /* Flow Nodes Table */
+  .flow-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .flow-node {
+    border: 0.7pt solid #94A3B8;
+    border-radius: 1.2mm;
+    padding: 1.6mm 1.2mm;
+    text-align: center;
+    vertical-align: middle;
+    background: #FFFFFF;
+  }
+
+  .flow-node.gray { background: #E2E8F0; border-color: #94A3B8; }
+  .flow-node.amber { background: #FEF3C7; border-color: #D97706; }
+  .flow-node.blue { background: #DBEAFE; border-color: #1B3F6E; border-width: 0.9pt; }
+  .flow-node.teal { background: #1A4E4F; border-color: #1A4E4F; color: #FFFFFF; }
+  .flow-node.red { background: #FDF2F2; border-color: #DC2626; }
+  .flow-node.slate { background: #F1F5F9; border-color: #475569; }
+  .flow-node.navy { background: #0B2E59; border-color: #0B2E59; color: #FFFFFF; }
+  .flow-node.softblue { background: #EDF3F9; border-color: #1B3F6E; }
+  .flow-node.softteal { background: #DCECE9; border-color: #1A4E4F; }
+
+  .flow-arrow {
+    width: 4.5mm;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 9pt;
+    font-weight: 800;
+    color: #1B3F6E;
+    padding: 0;
+  }
+
+  .flow-arrow.red-arr { color: #9B2C2C; }
+  .flow-arrow.teal-arr { color: #1A4E4F; }
+
+  .fn-kicker { font-size: 6.5pt; font-weight: 700; color: #475569; line-height: 1.15; }
+  .fn-main { font-size: 7.9pt; font-weight: 800; color: #0F172A; margin: 0.5mm 0; line-height: 1.2; }
+  .fn-sub { font-size: 6.2pt; color: #475569; line-height: 1.25; }
+
+  .flow-node.amber .fn-kicker, .flow-node.amber .fn-sub { color: #92400E; }
+  .flow-node.amber .fn-main { color: #78350F; }
+  .flow-node.blue .fn-kicker, .flow-node.blue .fn-main { color: #0B2E59; }
+  .flow-node.blue .fn-sub { color: #1E40AF; }
+  .flow-node.red .fn-main { color: #991B1B; }
+  .flow-node.softblue .fn-main { color: #0B2E59; }
+  .flow-node.softteal .fn-main { color: #1A4E4F; }
+  .flow-node.teal .fn-kicker, .flow-node.navy .fn-kicker { color: #CCFBF1; }
+  .flow-node.navy .fn-kicker { color: #DBEAFE; }
+  .flow-node.teal .fn-main, .flow-node.navy .fn-main { color: #FFFFFF; }
+  .flow-node.teal .fn-sub { color: #A7F3D0; }
+  .flow-node.navy .fn-sub { color: #BFDBFE; }
+
+  /* Stacked Bar Chart (Zero-sum Seat Allocation) */
+  .seat-bar-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.2mm;
+    height: 10.5mm;
+  }
+
+  .seat-bar-table td {
+    text-align: center;
+    vertical-align: middle;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 7.4pt;
+    border-right: 0.8pt solid #FFFFFF;
+    line-height: 1.18;
+    padding: 0.8mm 0.4mm;
+  }
+
+  .seat-note {
+    margin-top: 1.8mm;
+    font-size: 6.55pt;
+    color: #475569;
+    line-height: 1.3;
+  }
+
+  /* Horizontal Comparison Bar (Page 3 Nasdaq vs KOSDAQ) */
+  .hbar-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 2mm;
+  }
+
+  .hbar-label {
+    width: 18mm;
+    font-size: 7.3pt;
+    font-weight: 700;
+    color: #1E293B;
+    vertical-align: middle;
+  }
+
+  .hbar-track {
+    vertical-align: middle;
+    padding-right: 1mm;
+  }
+
+  .hbar-fill-navy {
+    background: #1B3F6E;
+    height: 4.8mm;
+    border-radius: 0.8mm;
+    width: 82%;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .hbar-fill-teal {
+    background: #1A4E4F;
+    height: 4.8mm;
+    border-radius: 0.8mm;
+    width: 4%;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .hbar-val {
+    font-size: 7.2pt;
+    font-weight: 800;
+    color: #0B2E59;
+    margin-left: 1.5mm;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  .hbar-val.teal-txt { color: #1A4E4F; font-size: 6.8pt; }
+
+  /* 3-Column Principle Cards (Page 1) */
+  .principle-grid {
+    display: table;
+    width: calc(100% + 2.6mm);
+    margin: 0 -1.3mm;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 2.6mm 0;
+  }
+
+  .principle-card {
+    display: table-cell;
+    vertical-align: top;
+    border: 0.6pt solid var(--blue-border);
+    border-top: 2.1pt solid var(--navy);
+    background: #F8FAFC;
+    padding: 1.8mm 2.2mm;
+  }
+
+  .p-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 6.7pt;
+    font-weight: 700;
+    padding: 0.25mm 1.5mm;
+    border-radius: 1px;
+    margin-bottom: 0.75mm;
+  }
+
+  .p-title {
+    font-size: 7.95pt;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 0.65mm;
+    line-height: 1.26;
+  }
+
+  .p-desc {
+    font-size: 7.3pt;
+    line-height: 1.37;
+    color: #334155;
+  }
+
+  /* 6-Step Matrix Grid (Page 3) */
+  .step-grid {
+    width: calc(100% + 4.4mm);
+    margin: -1.1mm -2.2mm;
+    border-collapse: separate;
+    border-spacing: 2.2mm 1.2mm;
+    table-layout: fixed;
+  }
+
+  .step-cell {
+    border: 0.6pt solid var(--blue-border);
+    border-top: 1.8pt solid var(--navy-mid);
+    background: #F8FAFC;
+    padding: 1.35mm 2.1mm;
+    vertical-align: top;
+  }
+
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 1.6mm;
+    margin-bottom: 0.85mm;
+  }
+
+  .step-num-pill {
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 6.7pt;
+    font-weight: 800;
+    padding: 0.3mm 1.5mm;
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+
+  .step-name { font-size: 8.1pt; font-weight: 800; color: var(--navy); }
+  .step-body { font-size: 7.5pt; line-height: 1.39; color: #334155; }
+  .step-check {
+    margin-top: 0.6mm;
+    padding-top: 0.5mm;
+    border-top: 0.5pt dashed #CBD5E1;
+    font-size: 6.7pt;
+    color: #1B3F6E;
+    font-weight: 600;
+  }
+
+  /* Status Tag Pills */
+  .tag {
+    display: inline-block;
+    font-size: 6.75pt;
+    font-weight: 700;
+    padding: 0.2mm 1.5mm;
+    border-radius: 1px;
+    white-space: nowrap;
+  }
+
+  .tag-red { background: #FEE2E2; color: #991B1B; border: 0.5pt solid #FCA5A5; }
+  .tag-amber { background: #FEF3C7; color: #92400E; border: 0.5pt solid #FCD34D; }
+  .tag-navy { background: #DBEAFE; color: #1E3A8A; border: 0.5pt solid #93C5FD; }
+
+  /* Cross-reference strip (Page 3) */
+  .xref-strip {
+    background: #EFF6FF;
+    border: 0.75pt dashed #2563EB;
+    padding: 1.6mm 2.8mm;
+    font-size: 7.5pt;
+    color: #1E3A8A;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* PPTX Recreated Panels (Page 4 - Attachment 1) */
+  .ppt-panel {
+    background: #F5F7FA;
+    border: 0.9pt solid #CBD5E1;
+    border-radius: 2mm;
+    padding: 5.5mm 6mm 5.2mm 6mm;
+    display: flex;
+    flex-direction: column;
+    gap: 3.4mm;
+    min-height: 98.5mm;
+    justify-content: space-between;
+  }
+
+  .ppt-panel.navy-theme { border-top: 3pt solid var(--navy-ppt); }
+  .ppt-panel.teal-theme { border-top: 3pt solid var(--teal); }
+
+  .ppt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 0.7pt solid #CBD5E1;
+    padding-bottom: 2.2mm;
+  }
+
+  .ppt-title { font-size: 15.2pt; font-weight: 800; color: #141923; letter-spacing: -0.025em; line-height: 1.15; }
+  .ppt-subtitle { margin-top: 1.2mm; font-size: 8.6pt; color: #465262; font-weight: 500; }
+
+  .ppt-source-badge { font-size: 7pt; font-weight: 700; padding: 0.8mm 2.4mm; border-radius: 1mm; white-space: nowrap; }
+  .navy-theme .ppt-source-badge { background: #DCE6F2; color: var(--navy-ppt); }
+  .teal-theme .ppt-source-badge { background: var(--teal-bg); color: var(--teal); }
+
+  .ppt-body { display: table; width: 100%; table-layout: fixed; flex: 1; }
+  .ppt-flow-col { display: table-cell; width: 65.5%; vertical-align: middle; padding-right: 5mm; position: relative; }
+
+  .ppt-steps-wrap { position: relative; display: flex; flex-direction: column; gap: 3.7mm; }
+  .ppt-steps-wrap::before {
+    content: "";
+    position: absolute;
+    left: 5.25mm;
+    top: 4mm;
+    bottom: 4mm;
+    width: 0.8mm;
+    z-index: 0;
+  }
+  .navy-theme .ppt-steps-wrap::before { background: #96AAC3; }
+  .teal-theme .ppt-steps-wrap::before { background: var(--teal-line); }
+
+  .ppt-step { display: table; width: 100%; position: relative; z-index: 1; }
+  .ppt-badge-cell { display: table-cell; width: 11.4mm; vertical-align: middle; }
+  .ppt-badge {
+    width: 11.2mm;
+    height: 8.6mm;
+    line-height: 8.6mm;
+    text-align: center;
+    border-radius: 1.4mm;
+    color: #FFFFFF;
+    font-size: 9.4pt;
+    font-weight: 800;
+  }
+  .navy-theme .ppt-badge { background: var(--navy-ppt); }
+  .teal-theme .ppt-badge { background: var(--teal); }
+
+  .ppt-text-cell { display: table-cell; vertical-align: middle; padding-left: 3mm; }
+  .ppt-step-title { font-size: 10.2pt; font-weight: 800; color: #141C28; line-height: 1.22; }
+  .ppt-step-desc { font-size: 7.95pt; color: #414C5C; line-height: 1.32; margin-top: 0.5mm; }
+
+  .ppt-callout-col { display: table-cell; width: 34.5%; vertical-align: stretch; }
+  .ppt-callout {
+    height: 100%;
+    padding: 4.8mm 3.8mm 4.4mm 4.8mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3.4mm;
+  }
+  .navy-theme .ppt-callout { background: #DCE6F2; border-left: 2mm solid var(--navy-ppt); }
+  .teal-theme .ppt-callout { background: var(--teal-bg); border-left: 2mm solid var(--teal); }
+
+  .ppt-callout-title {
+    font-size: 10.8pt;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    padding-bottom: 1.2mm;
+    border-bottom: 0.5pt solid rgba(0, 0, 0, 0.12);
+  }
+  .navy-theme .ppt-callout-title { color: var(--navy-ppt); }
+  .teal-theme .ppt-callout-title { color: var(--teal); }
+
+  .ppt-callout-item { display: flex; flex-direction: column; gap: 0.7mm; }
+  .ppt-ci-head { font-size: 8.85pt; font-weight: 800; color: #192332; }
+  .ppt-ci-body { font-size: 7.85pt; line-height: 1.44; color: #374454; }
+  .ppt-ci-body u { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 0.75pt; }
+
+  /* Attachment Bottom Summary */
+  .ppt-compare-bar { border: 0.7pt solid var(--line); background: #FFFFFF; padding: 2.2mm 3mm; }
+  .compare-bar-table { width: 100%; border-collapse: collapse; font-size: 7.5pt; margin-top: 1.2mm; }
+  .compare-bar-table th {
+    background: var(--slate-bg);
+    color: var(--navy);
+    border: 0.5pt solid var(--line);
+    padding: 1.2mm 1.8mm;
+    text-align: center;
+    font-weight: 700;
+  }
+  .compare-bar-table td { border: 0.5pt solid var(--line); padding: 1.2mm 2.2mm; color: var(--ink); line-height: 1.38; }
+
+  .end-mark {
+    text-align: center;
+    font-size: 7.4pt;
+    font-weight: 700;
+    color: #475569;
+    letter-spacing: 0.25em;
+    margin-top: 0.4mm;
+  }
+
+  /* Page Footer */
+  .page-footer {
+    border-top: 0.75pt solid #94A3B8;
+    padding-top: 1.5mm;
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.2pt;
+    color: #475569;
+    flex-shrink: 0;
+  }
+
+  .pf-center { font-weight: 700; color: var(--navy); letter-spacing: 0.08em; }
+
+  /* Responsive adjustments for mobile screens */
+  @media screen and (max-width: 820px) {
+    .report-container { padding: 12px 8px 24px 8px; gap: 14px; }
+    .a4-page { width: 100%; max-width: 210mm; height: auto; min-height: 0; padding: 14px 12px; overflow: visible; }
+    .two-col, .principle-grid, .exec-summary, .kpi-strip, .diag-panel-table { display: block; width: 100%; margin: 0; }
+    .two-col > .col, .principle-card, .exec-card, .kpi-cell, .diag-subpanel { display: block; width: 100%; margin-bottom: 8px; }
+    .ppt-panel { min-height: 0; padding: 16px 14px; }
+    .ppt-body, .ppt-flow-col, .ppt-callout-col { display: block; width: 100%; padding-right: 0; }
+    .ppt-callout-col { margin-top: 12px; }
+    .gov-topbar { flex-direction: column; gap: 8px; }
+    .step-grid { display: block; width: 100%; margin: 0; }
+    .step-grid tr, .step-grid td { display: block; width: 100%; margin-bottom: 6px; }
+    .gov-table { font-size: 11px; }
+    .title-main { font-size: 14.5pt; }
+  }
+
+  /* Print Styles: Exact 4-Page A4 Output */
+  @page { size: A4 portrait; margin: 0; }
+
+  @media print {
+    html, body {
+      background: #FFFFFF;
+      width: 210mm;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .viewer-toolbar { display: none !important; }
+    .report-container { padding: 0; gap: 0; display: block; }
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0;
+      border: none;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;
+    }
+    .a4-page:last-of-type { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Screen-only Navigation Toolbar -->
+<header class="viewer-toolbar">
+  <div class="toolbar-left">
+    <span class="toolbar-badge">동향보고</span>
+    <span>이반장(이종혁) 오프라인 주식 강의 핵심 보고서 (2026.12.19) · 총 4면</span>
+  </div>
+  <nav class="toolbar-nav">
+    <a href="#page1" class="toolbar-btn">1면 · 개요/1교시</a>
+    <a href="#page2" class="toolbar-btn">2면 · 2교시</a>
+    <a href="#page3" class="toolbar-btn">3면 · 3교시</a>
+    <a href="#page4" class="toolbar-btn">4면 · 붙임(투자루트)</a>
+    <button type="button" class="toolbar-btn print-btn" onclick="window.print()">인쇄 / PDF 저장</button>
+  </nav>
+</header>
+
+<main class="report-container">
+
+  <!-- ==================== PAGE 1: 개요 및 1교시 ==================== -->
+  <section class="a4-page" id="page1">
+    <div class="page-body p1-body">
+
+      <!-- Official Header & Approval Stamp -->
+      <div class="gov-topbar">
+        <div class="gov-meta-left">
+          <div class="doc-kicker">
+            <span class="kicker-pill">동향보고</span>
+            <span>금융·투자 시장 현안 강의 결과 요약 보고</span>
+          </div>
+          <div class="doc-serial">문서번호: 금융동향 제2026-12-19호 &nbsp;|&nbsp; 보고일자: 2026. 12. 19.(토) &nbsp;|&nbsp; 공개구분: 대외 참고용</div>
+        </div>
+        <table class="approval-box" aria-label="결재란">
+          <thead>
+            <tr>
+              <th rowspan="2" class="appr-vertical">결<br>재</th>
+              <th class="appr-role">담당</th>
+              <th class="appr-role">검토</th>
+              <th class="appr-role">결재</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="appr-sign">(서명)</td>
+              <td class="appr-sign">(서명)</td>
+              <td class="appr-sign">(서명)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Main Report Title Block -->
+      <div class="title-block">
+        <h1 class="title-main">「이반장(이종혁) 오프라인 주식 강의」 핵심 내용 보고서</h1>
+        <p class="title-sub">— 개인 투자자 실패 원인과 돈의 원리, 대형주(코스피) 경고 및 코스닥(개별주) 대응 전략 —</p>
+      </div>
+
+      <!-- Metadata Table -->
+      <table class="meta-table">
+        <tr>
+          <th>일시·시간</th>
+          <td>2026. 12. 19.(토) 12:59 ~ 16:30 (총 3시간 20분, 1~3교시)</td>
+          <th>강&nbsp;&nbsp;&nbsp;&nbsp;사</th>
+          <td>이종혁 (유튜브 채널 ‘이반장tv’ 운영)</td>
+        </tr>
+        <tr>
+          <th>강의 구성</th>
+          <td>1교시(78분) · 2교시(68분) · 3교시(54분) 녹취록 기반</td>
+          <th>보고 분량</th>
+          <td>총 4면 (1교시당 1면 + 붙임: 투자 실행 루트 도식 1면)</td>
+        </tr>
+      </table>
+
+      <!-- Executive Overview 3-Column Strip -->
+      <div class="exec-summary">
+        <div class="exec-card">
+          <div class="exec-card-label">Ⅰ. 1교시 | 실패 진단·돈의 원리</div>
+          <div class="exec-card-text">개인 투자자 인지 편향·저PER 착시를 진단하고, 자산 순환·제로섬·금액 가중의 덫 등 ‘돈의 3가지 원리’를 제시</div>
+        </div>
+        <div class="exec-card">
+          <div class="exec-card-label">Ⅱ. 2교시 | 대형주 경고·실전 학습</div>
+          <div class="exec-card-text">탐방·IR 기반 멘토링 체계를 설명하고, 대형주·코스피 성숙기 진입, 외국인 매도 및 미국 유동성 한계 비관론 전개</div>
+        </div>
+        <div class="exec-card teal-top">
+          <div class="exec-card-label">Ⅲ. 3교시 | 코스닥 기회·대응 전략</div>
+          <div class="exec-card-text">30년 주기 코스닥 시장·국민성장펀드(150→200조) 동력을 짚고, 대응 6단계와 일반·멘티 루트(붙임) 제시</div>
+        </div>
+      </div>
+
+      <!-- Section Ⅰ Header -->
+      <div class="major-heading">
+        <span class="mh-num">Ⅰ</span>
+        <span class="mh-title">1교시: 개인 투자자 실패의 원인과 ‘돈의 3가지 원리’</span>
+        <span class="mh-time">12:59 ~ 14:17 (78분 13초)</span>
+      </div>
+
+      <!-- □ 1 -->
+      <div class="sub-section">
+        <h2 class="h-square"><span class="sq-mark">□</span> 1. 강사의 운영 원칙 및 개인 투자자 실패 진단</h2>
+        <ul class="gov-list">
+          <li>○ <strong>비영리 원칙과 고충:</strong> 유튜브 수익 전액을 사회에 환원하고 사비로 강의장을 대관함. 지난 5~6월 삼성전자 고점 경고 이후 원망성 문자를 수신하며 방송 중단을 고민한 바 있음을 언급함.</li>
+          <li>○ <strong>실패의 본질적 원인:</strong> 개인 투자자의 가장 큰 문제는 <strong>실력 부족을 인정하지 않는 고집과 남 탓(시장·전문가 전가)</strong>이며, 위암 말기 환자에게 소화제만 주는 돌팔이식 장밋빛 전망에 의존하는 행태로 진단함.</li>
+          <li>○ <strong>지양할 매매 습관:</strong> 손실 종목을 ‘배당 수취’로 합리화하거나 본전 심리에 갇혀 물타기·신용을 쓰는 습관을 버려야 함.</li>
+        </ul>
+      </div>
+
+      <!-- □ 2 & 3 Side by Side -->
+      <div class="two-col">
+        <div class="col">
+          <div class="sub-section">
+            <h2 class="h-square"><span class="sq-mark">□</span> 2. 시장 원리 판독법 (청중 표정·반대 매매)</h2>
+            <ul class="gov-list">
+              <li>○ <strong>현장 심리 판독:</strong> 5월 서울 강북, 9월 수원, 11월 부산 강의 참석자들의 표정에서 공포가 아닌 <strong>‘역전 기대와 희망’</strong>을 확인했기에 아직 바닥이 아님을 판단함.</li>
+              <li>○ <strong>역발상 바닥 신호:</strong> 대중이 모두 공포에 질려 시장을 포기할 때가 실질적인 반등 시점으로 작동함.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col">
+          <div class="sub-section">
+            <h2 class="h-square"><span class="sq-mark">□</span> 3. 저PER·저PBR 밸류에이션 착시</h2>
+            <ul class="gov-list">
+              <li>○ <strong>기존 공식의 붕괴:</strong> 코로나19 이후 기존 평가 틀이 흔들리며 억지 신조어(PDR 등)가 등장함.</li>
+              <li>○ <strong>고평가 착시 경고:</strong> 이익 전망 하향 또는 ROE 하락 구간에서 저PER·저PBR은 저평가가 아닌 <strong>‘고평가 착시’</strong>일 수 있음(과거 코스피 선행 PER 4 수준 하락, 은행주 사례).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- □ 4. 돈의 3가지 핵심 원리 -->
+      <div class="sub-section">
+        <h2 class="h-square"><span class="sq-mark">□</span> 4. 주식 시장을 지배하는 ‘돈의 3가지 핵심 원리’</h2>
+        <div class="principle-grid">
+          <div class="principle-card">
+            <span class="p-badge">원리 ① · 자산 순환</span>
+            <div class="p-title">자산은 한 곳에 오래<br>머물지 않는다</div>
+            <div class="p-desc">연도별 수익률 1위 자산은 이동함(<strong>’24 비트코인 → ’25 금·은 → ’26 코스피</strong>). 대중이 몰려 환호하면 곧 하락 전환함.</div>
+          </div>
+          <div class="principle-card">
+            <span class="p-badge">원리 ② · 제로섬 게임</span>
+            <div class="p-title">수익 좌석은 제한된<br>제로섬 구조이다</div>
+            <div class="p-desc">수익 비행기 좌석은 <strong>외국인 → 기관 → 극소수 개인</strong> 순 배정. 대중이 공감하는 종목(삼성전자·하이닉스 등)엔 수익 자리가 없음.</div>
+          </div>
+          <div class="principle-card">
+            <span class="p-badge">원리 ③ · 금액 가중의 덫</span>
+            <div class="p-title">도박 심리로 고점에<br>큰 자금을 투입한다</div>
+            <div class="p-desc">초기 소액 수익 후 자신감이 커져 고점에 큰돈을 투입하고, 하락 시 <strong>물타기·신용</strong>까지 동원해 막대한 손실을 입음.</div>
+          </div>
+        </div>
+
+        <!-- Pure HTML/CSS Visual Diagram 1 -->
+        <div class="diagram-box">
+          <div class="diagram-caption">
+            <span>[그림 1] 연도별 주도 자산 순환 흐름 및 제로섬 수익 좌석 배분 구조 (강의 개념 도식화)</span>
+            <span class="cap-sub">출처: 강의 녹취록(1교시) 기반 재구성</span>
+          </div>
+          <table class="diag-panel-table">
+            <tr>
+              <td class="diag-subpanel" style="width: 59%;">
+                <div class="diag-sub-title">① 수익률 1위 자산 이동 (대중 과열 시 조정)</div>
+                <table class="flow-table">
+                  <tr>
+                    <td class="flow-node gray">
+                      <div class="fn-kicker">2024년</div>
+                      <div class="fn-main">비트코인</div>
+                      <div class="fn-sub">과열 후 정체</div>
+                    </td>
+                    <td class="flow-arrow">▸</td>
+                    <td class="flow-node amber">
+                      <div class="fn-kicker">2025년</div>
+                      <div class="fn-main">금 · 은</div>
+                      <div class="fn-sub">금~60%·은~130%</div>
+                    </td>
+                    <td class="flow-arrow">▸</td>
+                    <td class="flow-node blue">
+                      <div class="fn-kicker">2026년</div>
+                      <div class="fn-main">코스피</div>
+                      <div class="fn-sub">세계 1위 수익률</div>
+                    </td>
+                    <td class="flow-arrow">▸</td>
+                    <td class="flow-node teal">
+                      <div class="fn-kicker">차기 순환</div>
+                      <div class="fn-main">소외 자산</div>
+                      <div class="fn-sub">무관심 구간</div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+              <td class="diag-subpanel" style="width: 41%;">
+                <div class="diag-sub-title">② 제로섬 수익 좌석 배분 (비행기 좌석 비유)</div>
+                <table class="seat-bar-table">
+                  <tr>
+                    <td style="width: 56%; background: #0B2E59;">외국인 (우선 배정)</td>
+                    <td style="width: 28%; background: #3B6E9C;">기관</td>
+                    <td style="width: 16%; background: #9B2C2C; border-right: none; font-size: 6.3pt;">극소수<br>개인</td>
+                  </tr>
+                </table>
+                <div class="seat-note">※ 개인 다수가 동일 종목·전망에 쏠릴수록 수익 가능 좌석 소멸</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- □ 5. 알고리즘의 덫과 권위 효과 경계 -->
+      <div class="sub-section">
+        <h2 class="h-square"><span class="sq-mark">□</span> 5. 알고리즘의 덫과 권위 효과(맹신) 경계</h2>
+        <table class="gov-table compact">
+          <thead>
+            <tr>
+              <th style="width: 19%;">경계 요인</th>
+              <th style="width: 49%;">작동 메커니즘 및 주요 사례</th>
+              <th style="width: 32%;">투자자 대응 원칙</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>알고리즘의 덫<br><span style="font-weight:400; color:#475569;">(확증편향 강화)</span></th>
+              <td>유튜브와 증권사 리포트는 투자자가 <strong>듣고 싶어 하는 희망적 정보만 반복 노출</strong>함. 증권사 전망은 <strong>’25년 초 ‘3,000피 난망’ → 급등 후 ‘1만피’ → 하락 후 ‘5,000피’</strong>로 선회한 사례를 보임.</td>
+              <td>희망적 정보 편향 경계, 반대 시각과 객관적 수치의 교차 검증</td>
+            </tr>
+            <tr>
+              <th>권위 효과 경계<br><span style="font-weight:400; color:#475569;">(무비판적 맹신)</span></th>
+              <td>유명 전문가·애널리스트는 물론 <strong>강사 본인의 말 역시 언제든 틀릴 수 있음</strong>. 타인의 발언을 맹신한 매매의 결과 책임은 본인에게 귀속됨.</td>
+              <td>강사 의견도 참고 가설로만 활용, 스스로 검증·판단하는 독립성 확보</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Reference Note -->
+      <div class="callout-box note">
+        <strong>※ 참고 (보고서 작성 기준):</strong> 본 보고서는 2026년 12월 19일 오프라인 강의 녹취록에 수록된 강사의 시장 진단·사례·주장을 객관적으로 요약·구조화한 문서임. 강의 중 제시된 지수·종목 전망은 실제 결과와 다를 수 있으며, 어떠한 경우에도 투자 권유를 구성하지 않음.
+      </div>
+
+    </div><!-- /page-body -->
+
+    <footer class="page-footer">
+      <span>이반장(이종혁) 오프라인 주식 강의 보고서 | 2026. 12. 19.</span>
+      <span class="pf-center">- 1 -</span>
+      <span>1교시 · 실패 원인과 돈의 원리</span>
+    </footer>
+  </section>
+
+
+  <!-- ==================== PAGE 2: 2교시 ==================== -->
+  <section class="a4-page" id="page2">
+    <div class="page-body p2-body">
+
+      <!-- Running Header -->
+      <div class="running-header">
+        <span class="rh-left">[동향보고] 이반장(이종혁) 오프라인 주식 강의 핵심 보고서</span>
+        <span class="rh-right">문서번호: 금융동향 제2026-12-19호 &nbsp;|&nbsp; Ⅱ. 2교시</span>
+      </div>
+
+      <!-- Section Ⅱ Header -->
+      <div class="major-heading">
+        <span class="mh-num">Ⅱ</span>
+        <span class="mh-title">2교시: 대형주(코스피) 경고 및 실전 학습 방법론</span>
+        <span class="mh-time">14:23 ~ 15:31 (68분 02초)</span>
+      </div>
+
+      <!-- □ 1. 멘토·멘티 시스템 소개 -->
+      <div class="sub-section">
+        <h2 class="h-square"><span class="sq-mark">□</span> 1. 멘토·멘티 실전 학습 시스템 (전문가·리딩방과 명확히 구분)</h2>
+        <ul class="gov-list">
+          <li>○ <strong>운영 취지:</strong> 강사가 직접 <strong>주 2~3회 기업 탐방·IR</strong>을 수행하며, 종목 추천·리딩이나 보유 종목 상담이 아닌 개인이 스스로 시장을 읽는 <strong>‘살아있는 주식 공부’</strong> 체계 제공을 목적으로 함(책으로 익힌 경직된 ‘죽은 지식’과 대비).</li>
+        </ul>
+
+        <table class="gov-table">
+          <thead>
+            <tr>
+              <th style="width: 11%;">구분</th>
+              <th style="width: 24%;">제공 자료</th>
+              <th style="width: 22%;">발송·운영 주기</th>
+              <th style="width: 43%;">주요 내용 및 학습 목적</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>자료 1</th>
+              <td style="text-align:center; font-weight:700; color:#0B2E59;">아침 시장 판단 글</td>
+              <td style="text-align:center;">매일 08:15<br>(문자 발송)</td>
+              <td>A4 약 2장 분량. 시장·경제의 큰 흐름과 진입/관망 판단 기준 훈련(1년 이상 누적 시 독자적 중심 형성)</td>
+            </tr>
+            <tr>
+              <th>자료 2</th>
+              <td style="text-align:center; font-weight:700; color:#0B2E59;">기업 탐방·IR 리포트</td>
+              <td style="text-align:center;">격주 금요일<br>(A4 약 4면)</td>
+              <td>직접 탐방·IR한 공부/투자 후보 기업 분석 공유<br><span style="color:#475569; font-size:7.1pt;">※ 제시 사례: 삼천당제약, 비츠로셀, SPG, 엑시콘, 파두 등</span></td>
+            </tr>
+            <tr>
+              <th>자료 3</th>
+              <td style="text-align:center; font-weight:700; color:#0B2E59;">리포트 해설 강의<br>(주식 과외)</td>
+              <td style="text-align:center;">차주 수요일 12:00 ~<br>목요일 12:00</td>
+              <td>리포트 작성자가 직접 핵심 투자 포인트를 해설하는 영상 강의. <strong>24시간 한시 공개 후 삭제</strong>(보안·집중 학습 유도)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Pure HTML/CSS Visual Diagram 2 -->
+        <div class="diagram-box">
+          <div class="diagram-caption">
+            <span>[그림 2] 멘티 선발 절차 및 핵심 수련 조건 (뇌동매매 교정 프로세스)</span>
+            <span class="cap-sub">비용: 인턴 3개월 105만 원(월 35만 원, 실비용 수준)</span>
+          </div>
+          <table class="flow-table">
+            <tr>
+              <td class="flow-node softblue" style="width: 17.5%;">
+                <div class="fn-main">① 지원·인터뷰</div>
+                <div class="fn-sub">강사 직접 유선 심사<br>(기본 학습 자세 검증)</div>
+              </td>
+              <td class="flow-arrow teal-arr">▸</td>
+              <td class="flow-node softblue" style="width: 19%;">
+                <div class="fn-main">② 인턴 멘티 (3개월)</div>
+                <div class="fn-sub">월 35만 / 총 105만 원<br>(실비용·적합성 관찰)</div>
+              </td>
+              <td class="flow-arrow teal-arr">▸</td>
+              <td class="flow-node amber" style="width: 24%;">
+                <div class="fn-main">③ 핵심 수련 (6~12개월)</div>
+                <div class="fn-sub"><strong>리포트 50개·매수 금지</strong><br>(엔터키 뇌동매매 교정)</div>
+              </td>
+              <td class="flow-arrow teal-arr">▸</td>
+              <td class="flow-node softblue" style="width: 15.5%;">
+                <div class="fn-main">④ 재심사</div>
+                <div class="fn-sub">3개월 후 재인터뷰<br>(부적합 시 종료)</div>
+              </td>
+              <td class="flow-arrow teal-arr">▸</td>
+              <td class="flow-node teal" style="width: 14%;">
+                <div class="fn-main">⑤ 정식 멘티</div>
+                <div class="fn-sub">3~5년 장기 과정<br>(고생 감수 필수)</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <ul class="gov-list" style="margin-top: 0.4mm;">
+          <li>○ <strong>장기 투자 태도 사례:</strong> 강사 본인은 지난 10년간 6개 종목 수준으로 압축 매매했다고 언급하며, 빈번한 매수 엔터키 습관 탈피와 기업 이해 기반의 인내를 강조함.</li>
+        </ul>
+      </div>
+
+      <!-- □ 2. 개별주의 양면성 -->
+      <div class="sub-section">
+        <h2 class="h-square"><span class="sq-mark">□</span> 2. 개별주 투자의 양면성 (돌발 리스크 인지 및 경고)</h2>
+        <div class="callout-box warn">
+          <div class="callout-title">▲ 핵심 경고: 실력·분석 없는 무분별한 개별주 진입 금지</div>
+          개별주 시장은 높은 수익 잠재력만큼 예측 불가능한 돌발 악재 위험에 상시 노출되어 있음. 따라서 기업 구조·업황 리스크를 사전에 학습하고 감내할 능력이 부족한 투자자는 접근하지 말 것을 강하게 권고함.
+        </div>
+        <table class="gov-table compact">
+          <thead>
+            <tr>
+              <th style="width: 18%;">위험 사례 유형</th>
+              <th style="width: 50%;">주요 리스크 요인 (강의 언급 사례)</th>
+              <th style="width: 32%;">시사점</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>상장·공시 이슈<br><span class="tag tag-red">돌발 악재</span></th>
+              <td><strong>파두(Fadu):</strong> ’24.1월 리포트에서 유망하게 분석했으나, 상장 당시 공모가 부풀리기 이슈 등으로 거래정지 및 상장적격성 실질심사를 겪음</td>
+              <td>탐방·분석을 거친 기업도 예기치 않은 제도·심사 변수로 급락 및 거래정지 가능</td>
+            </tr>
+            <tr>
+              <th>임상·허가 변수<br><span class="tag tag-amber">고위험</span></th>
+              <td><strong>신약 개발 기업:</strong> 임상 시험 실패 또는 규제 기관 심사 지연 가능성을 상시 내포하며, 강사 역시 기도하는 심정으로 리스크를 감수한다고 언급</td>
+              <td>기대감 위주 몰빵 투자 지양, 리스크 허용 범위 및 분산·검증 원칙 준수 필수</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- □ 3. 대형주·코스피·미국 시장 비관론 -->
+      <div class="sub-section">
+        <h2 class="h-square"><span class="sq-mark">□</span> 3. 대형주 · 코스피 · 미국 시장 비관론 (4대 핵심 근거)</h2>
+        <table class="gov-table">
+          <thead>
+            <tr>
+              <th style="width: 19%;">점검 영역</th>
+              <th style="width: 14%;">강사 진단</th>
+              <th style="width: 47%;">핵심 근거 및 데이터·사례</th>
+              <th style="width: 20%;">향후 시사점</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>대형주<br>월봉 패턴</th>
+              <td style="text-align:center;"><span class="tag tag-red">장기 정체</span></td>
+              <td>LG전자 등 대형주는 <strong>10~20년 주기로 한 차례 급등 후 수년간 긴 침체</strong>를 겪는 전형적 월봉 패턴을 보임. 삼성전자·하이닉스·조방원(조선·방산·원전) 역시 기 호재가 선반영됨</td>
+              <td>향후 1~2년 이상<br>휴식·횡보 구간 예상</td>
+            </tr>
+            <tr>
+              <th>코스피<br>성숙기 진입</th>
+              <td style="text-align:center;"><span class="tag tag-red">상승 둔화</span></td>
+              <td>과거 전 세계 93개 주요 시장 중 꼴찌 2위였던 코스피가 최상위 수익률 시장으로 급등함. <strong>아르헨티나 증시</strong>(’23~’25년 약 9~10배 급등 후 3~4년 정체)처럼 성장기 이후 성숙기로 전환</td>
+              <td>’27년 이후에도<br>지수 탄력 약화 우려</td>
+            </tr>
+            <tr>
+              <th>외국인<br>수급 신호</th>
+              <td style="text-align:center;"><span class="tag tag-amber">이탈 경계</span></td>
+              <td>외국인은 <strong>폭락 전 93조 원을 대규모 매도</strong>했으며, <strong>연말 확정 배당(12.30 기준)</strong>을 앞둔 시점에도 매도를 지속함. 이는 배당 수취 이익보다 주가 하락 폭을 더 크게 본다는 신호로 해석</td>
+              <td>배당 플레이보다<br>하락 방어 우선 필요</td>
+            </tr>
+            <tr>
+              <th>미국 시장<br>유동성 한계</th>
+              <td style="text-align:center;"><span class="tag tag-red">추세 위험</span></td>
+              <td>2008년 리먼 사태 이전 미국 증시는 횡보성 시장이었으나, 이후 <strong>지속적 통화 공급(돈 풀기)</strong>에 힘입어 우상향함. 현재는 추가 금리 인하·유동성 공급이 어려운 한계 구간에 도달</td>
+              <td>추세 붕괴 시<br>대형주 동반 충격 위험</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Pure HTML/CSS Visual Diagram 3 -->
+        <div class="diagram-box">
+          <div class="diagram-caption">
+            <span>[그림 3] 글로벌 유동성·수급·사이클 측면의 대형주(코스피) 비관 메커니즘 요약</span>
+            <span class="cap-sub">출처: 강의 녹취록(2교시) 논리 구조 도식화</span>
+          </div>
+          <table class="flow-table">
+            <tr>
+              <td class="flow-node red" style="width: 22.5%;">
+                <div class="fn-main">미국 통화정책 한계</div>
+                <div class="fn-sub">’08년 이후 돈 풀기 한계<br>우상향 공식 균열 우려</div>
+              </td>
+              <td class="flow-arrow red-arr">▸</td>
+              <td class="flow-node amber" style="width: 23.5%;">
+                <div class="fn-main">외국인 매도·배당 회피</div>
+                <div class="fn-sub">폭락 전 93조 매도 실행<br>배당 &lt; 주가 하락 우려</div>
+              </td>
+              <td class="flow-arrow red-arr">▸</td>
+              <td class="flow-node slate" style="width: 24%;">
+                <div class="fn-main">코스피·대형주 성숙기</div>
+                <div class="fn-sub">급등 완료(아르헨티나 유사)<br>삼전·하이닉스·조방원 과열</div>
+              </td>
+              <td class="flow-arrow red-arr">▸</td>
+              <td class="flow-node navy" style="width: 21%;">
+                <div class="fn-main">전략적 결론</div>
+                <div class="fn-sub">대형주 1~2년 휴식 대비<br><strong>소외 시장(3교시) 전환</strong></div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Key Takeaway Callout -->
+      <div class="callout-box">
+        <div class="callout-title">※ 2교시 핵심 요약 및 유의사항</div>
+        ○ 강사는 “실력이 부족한 상태에서 대형주 급락장 및 추세 붕괴를 맞이할 경우 회복이 어려울 수 있다”며, <strong>대형주 관망·리스크 관리</strong>와 함께 차기 시장(코스닥 개별주)을 준비하기 위한 <strong>체계적 학습 및 매매 습관 교정</strong>을 선행 조건으로 제시함.<br>
+        ○ 멘티 프로그램 비용(3개월 105만 원) 및 운영 조건은 강의 당시 강사의 안내 사항을 그대로 정리한 것이며, 본 보고서는 프로그램 가입을 권유하지 않음.
+      </div>
+
+    </div><!-- /page-body -->
+
+    <footer class="page-footer">
+      <span>이반장(이종혁) 오프라인 주식 강의 보고서 | 2026. 12. 19.</span>
+      <span class="pf-center">- 2 -</span>
+      <span>2교시 · 대형주 경고 및 실전 공부법</span>
+    </footer>
+  </section>
+
+
+  <!-- ==================== PAGE 3: 3교시 ==================== -->
+  <section class="a4-page" id="page3">
+    <div class="page-body p3-body">
+
+      <!-- Running Header -->
+      <div class="running-header">
+        <span class="rh-left">[동향보고] 이반장(이종혁) 오프라인 주식 강의 핵심 보고서</span>
+        <span class="rh-right">문서번호: 금융동향 제2026-12-19호 &nbsp;|&nbsp; Ⅲ. 3교시</span>
+      </div>
+
+      <!-- Section Ⅲ Header -->
+      <div class="major-heading">
+        <span class="mh-num">Ⅲ</span>
+        <span class="mh-title">3교시: 향후 도래할 ‘코스닥(개별주)’ 기회와 대응 전략</span>
+        <span class="mh-time">15:36 ~ 16:30 (53분 41초)</span>
+      </div>
+
+      <!-- 4-Cell Key Metrics Strip -->
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <div class="kpi-label">선행 전제 조건</div>
+          <div class="kpi-val">5,000~10,000</div>
+          <div class="kpi-sub">코스피 급등 구간 충족</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">’97년 이후 누적 격차</div>
+          <div class="kpi-val">24배 vs ~1배</div>
+          <div class="kpi-sub">미국 나스닥 vs 한국 코스닥</div>
+        </div>
+        <div class="kpi-cell teal-kpi">
+          <div class="kpi-label">정책 자금 확대 추진</div>
+          <div class="kpi-val">150 → 200조</div>
+          <div class="kpi-sub">국민성장펀드 (국회 계류)</div>
+        </div>
+        <div class="kpi-cell teal-kpi">
+          <div class="kpi-label">코스닥 종목 압축 목표</div>
+          <div class="kpi-val">1,900 → 3개</div>
+          <div class="kpi-sub">개별주 최대 3종목 집중</div>
+        </div>
+      </div>
+
+      <!-- □ 1. 코스닥 30년 주기 및 상승 동력 -->
+      <div class="sub-section">
+        <h2 class="h-square"><span class="sq-mark">□</span> 1. 다음 큰 기회: 코스닥 시장의 30년 주기와 정책 유동성 동력</h2>
+        <ul class="gov-list">
+          <li>○ <strong>시장 순환의 전제 조건:</strong> 코스피가 <strong>5,000~10,000 구간</strong>이라는 선행 급등 조건을 채움에 따라, 과거 전 세계 93개 주요 시장 중 최하위(꼴찌)였던 <strong>코스닥 시장</strong>이 움직일 30년 주기가 개시될 것으로 전망함.</li>
+          <li>○ <strong>장기 소외 및 대시세 사례:</strong> 1997년 이후 미국 나스닥이 약 <strong>24배 상승</strong>하는 동안 코스닥은 사실상 제자리에 머무름. 1999~2000년 IT 버블 당시 새롬기술이 5개월 만에 약 150배(1,900원→28만 원, 상한가 13% 시대) 급등한 선례를 언급하며, 일부 구간만 반영되어도 높은 탄력이 가능함을 시사함.</li>
+          <li>○ <strong>상승 동력 (국민성장펀드):</strong> 정부가 지지율 회복을 위해 주가 부양을 시도할 유인이 크나, 외국인이 주인인 거대 시장 코스피(‘코끼리’)는 움직이기 어려움. 반면 작은 시장인 코스닥(‘개미집 앞 비스킷’)은 <strong>150조 원→200조 원으로 확대 추진 중인 국민성장펀드</strong>와 매스컴 홍보가 맞물리면 강력하게 움직일 수 있음.</li>
+        </ul>
+
+        <!-- Pure HTML/CSS Visual Diagram 4 -->
+        <div class="diagram-box">
+          <div class="diagram-caption">
+            <span>[그림 4] ’97년 이후 누적 수익 배율 비교 및 정책자금(국민성장펀드) 시장별 파급력</span>
+            <span class="cap-sub">출처: 강의 녹취록(3교시) 수치·비유 기반 도식화</span>
+          </div>
+          <table class="diag-panel-table">
+            <tr>
+              <td class="diag-subpanel" style="width: 49%;">
+                <div class="diag-sub-title">① 1997년 대비 누적 성과 비교 (강의 제시)</div>
+                <table class="hbar-table">
+                  <tr>
+                    <td class="hbar-label">미국 나스닥</td>
+                    <td class="hbar-track"><span class="hbar-fill-navy"></span><span class="hbar-val">24배</span></td>
+                  </tr>
+                  <tr>
+                    <td class="hbar-label">한국 코스닥</td>
+                    <td class="hbar-track"><span class="hbar-fill-teal"></span><span class="hbar-val teal-txt">~1배 (사실상 제자리 · 최하위권)</span></td>
+                  </tr>
+                </table>
+                <div class="seat-note">※ 참고: IT버블(’99.10~’00.03) 새롬기술 5개월간 약 150배 급등 사례</div>
+              </td>
+              <td class="diag-subpanel" style="width: 51%;">
+                <div class="diag-sub-title">② 국민성장펀드(150→200조) 파급력 비교</div>
+                <table class="flow-table" style="border-collapse: separate; border-spacing: 2mm 0; margin: 0 -2mm; width: calc(100% + 4mm);">
+                  <tr>
+                    <td class="flow-node gray" style="padding: 1.4mm 1.3mm;">
+                      <div class="fn-main">코스피 (‘코끼리’)</div>
+                      <div class="fn-sub">외국인 주도 · 시총 거대<br><strong style="color:#9B2C2C;">→ 견인 효과 제한적</strong></div>
+                    </td>
+                    <td class="flow-node softteal" style="padding: 1.4mm 1.3mm;">
+                      <div class="fn-main">코스닥 (‘비스킷’)</div>
+                      <div class="fn-sub">소규모 개별주 · 약 1,900개<br><strong style="color:#0F766E;">→ 홍보 결합 시 고탄력</strong></div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- □ 2. 향후 실전 대응 6단계 -->
+      <div class="sub-section">
+        <h2 class="h-square"><span class="sq-mark">□</span> 2. 향후 실전 대응 6단계 로드맵</h2>
+        <table class="step-grid" role="presentation">
+          <tr>
+            <td class="step-cell">
+              <div class="step-head"><span class="step-num-pill">STEP 01</span><span class="step-name">결단 (참여 vs 이탈)</span></div>
+              <div class="step-body">주식에 올인해 정공법으로 제대로 배울 것인지, 아니면 미련 없이 시장을 떠날 것인지 먼저 명확히 결정</div>
+              <div class="step-check">점검: 애매한 방치·기적 기대 배제</div>
+            </td>
+            <td class="step-cell">
+              <div class="step-head"><span class="step-num-pill">STEP 02</span><span class="step-name">조용한 곳 옥석 가리기</span></div>
+              <div class="step-body">시끄러운 대형주·조방원에는 답이 없음. 단, 조용하다고 다 좋은 것은 아니므로(예: 더본코리아 경계) 진짜 기회 선별</div>
+              <div class="step-check">점검: ‘조용함’ = 필요조건일 뿐</div>
+            </td>
+            <td class="step-cell">
+              <div class="step-head"><span class="step-num-pill">STEP 03</span><span class="step-name">과거 대시세 종목 학습</span></div>
+              <div class="step-body">과거 크게 상승했던 종목들이 본격 출발 직전에 보였던 공통점과 신호 패턴을 사전에 집중 연구</div>
+              <div class="step-check">점검: 상승 전 바닥·수급 구조 확인</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="step-cell">
+              <div class="step-head"><span class="step-num-pill">STEP 04</span><span class="step-name">현금 확보 (군살 정리)</span></div>
+              <div class="step-body">회복 가망 없는 종목과 본전 미련을 과감히 버리고, 실제 기회가 도래했을 때 투입할 현금을 쥐고 대기</div>
+              <div class="step-check">점검: 신규 자금 없으면 정리 필수</div>
+            </td>
+            <td class="step-cell">
+              <div class="step-head"><span class="step-num-pill">STEP 05</span><span class="step-name">무릎 아래 선취매·인내</span></div>
+              <div class="step-body">출발 후 2배 이상 오르면 추격 곤란. 과거 IT 버블식 동반 상승이 아닌 <strong>선별 상승</strong>이므로 흔들리지 않을 종목 선점</div>
+              <div class="step-check">점검: 궤도 수정 시간 부족 유의</div>
+            </td>
+            <td class="step-cell">
+              <div class="step-head"><span class="step-num-pill">STEP 06</span><span class="step-name">멘토 및 기준점 설정</span></div>
+              <div class="step-body">개인 독자 역량만으로 시장과 맞서기 어려우므로, 스스로 검증하고 신뢰할 수 있는 판단 기준점·멘토 구축</div>
+              <div class="step-check">점검: 권위 효과(맹신) 동시 경계</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- □ 3. 투자 실행 원칙 비교 (일반 시청자 vs 멘티) -->
+      <div class="sub-section">
+        <h2 class="h-square"><span class="sq-mark">□</span> 3. 투자 실행 원칙 비교: 일반 시청자 vs 멘티 루트 (요약)</h2>
+        <table class="gov-table roomy">
+          <thead>
+            <tr>
+              <th style="width: 17%;">비교 항목</th>
+              <th style="width: 41.5%;">일반 시청자 루트 (이반장 TV 활용법)</th>
+              <th class="teal-th" style="width: 41.5%;">멘티 루트 (멘토 지원·교육 결합)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>정보 출발점</th>
+              <td>방송 언급 종목을 <strong>‘마중물’</strong>로만 활용(즉시 매수 금지)</td>
+              <td>매일 아침글로 시장 상황 판단 및 큰 기준 정리</td>
+            </tr>
+            <tr>
+              <th>종목 압축·검증</th>
+              <td>독립적 정보 탐색·검증으로 <strong>최대 3종목 이내</strong> 집중</td>
+              <td>탐방 리포트·주식과외로 약 <strong>1,900개 코스닥 종목 압축</strong></td>
+            </tr>
+            <tr>
+              <th>매수 기준</th>
+              <td>충분히 분석해 <strong>‘무릎 아래’</strong>라고 판단될 때만 진입</td>
+              <td>배운 기준으로 <strong>‘무릎 아래’</strong> 검토 후 점진적 분할 매수</td>
+            </tr>
+            <tr>
+              <th>보유 · 기다림</th>
+              <td>자기만의 시간표(조급함) 탈피 및 인내 유지</td>
+              <td>투자 근거를 지속 점검하며 목표 지점까지 대기</td>
+            </tr>
+            <tr>
+              <th>목표가 · 매도</th>
+              <td>목표가(예: 2~3배) 도달 시 <strong>50% 이상 분할 매도</strong></td>
+              <td>사전 설정한 목표 지점 도달 시 원칙적 분할 매도</td>
+            </tr>
+            <tr>
+              <th>주요 유의·위험</th>
+              <td>혼자 검증하는 완성도 한계, 심리적 흔들림·큰 손실 위험</td>
+              <td><strong>신규 상장 패턴</strong> 등 함정 유의(일반 투자자 특히 주의)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="xref-strip">
+          <span><strong>▶ 붙임 연계 안내:</strong> 일반 시청자·멘티별 6단계 실행 흐름 및 부담·지원 비교 도식은 별도 제작 PPTX(2슬라이드)를 반영한 <strong>[붙임 1](제4면)</strong> 수록</span>
+          <span class="tag tag-navy">p.4 참조</span>
+        </div>
+      </div>
+
+      <!-- Callout: Closing Emphasized Points -->
+      <div class="callout-box amber">
+        <div class="callout-title">※ 3교시 핵심 유의사항 및 마무리 발언 요지</div>
+        ○ <strong>과도한 분산·신규 상장 추종 경계:</strong> 개인 투자자가 5~10종목 이상 보유하면 집중 분석이 불가능하므로 최대 3종목 이내 압축을 원칙으로 제시하며, 강사가 고안한 ‘신규 상장 패턴’은 숨은 함정이 커 일반 투자자는 각별히 주의(가급적 회피)할 것을 당부함.<br>
+        ○ <strong>대형주 기회비용 및 장기 시각:</strong> 워런 버핏이 만 65세 이후 자산의 대부분(강의 중 약 90% 언급)을 형성한 사례처럼 늦은 나이에도 철저한 준비가 중요함을 강조하면서도, 대형주에 묶여 시간을 소모할 경우 향후 기회를 놓칠 수 있다고 진단함.
+      </div>
+
+    </div><!-- /page-body -->
+
+    <footer class="page-footer">
+      <span>이반장(이종혁) 오프라인 주식 강의 보고서 | 2026. 12. 19.</span>
+      <span class="pf-center">- 3 -</span>
+      <span>3교시 · 코스닥 기회 및 대응 전략</span>
+    </footer>
+  </section>
+
+
+  <!-- ==================== PAGE 4: [붙임 1] PPTX 투자 실행 루트 도식 ==================== -->
+  <section class="a4-page" id="page4">
+    <div class="page-body p4-body">
+
+      <!-- Running Header -->
+      <div class="running-header">
+        <span class="rh-left">[동향보고] 이반장(이종혁) 오프라인 주식 강의 핵심 보고서</span>
+        <span class="rh-right">문서번호: 금융동향 제2026-12-19호 &nbsp;|&nbsp; [붙임 1] 투자 실행 루트 도식</span>
+      </div>
+
+      <!-- Attachment Heading -->
+      <div class="major-heading attach-heading">
+        <span class="mh-num">붙임 1</span>
+        <span class="mh-title">투자 실행 루트 비교 도식 (일반 시청자 vs 멘티)</span>
+        <span class="mh-time">연계자료: 편집용 PPTX (2슬라이드)</span>
+      </div>
+
+      <p style="font-size: 7.55pt; color: #475569; padding-left: 0.4mm; margin-top: -0.6mm;">
+        ※ 본 붙임 자료는 제3교시 강의 내용을 구체화하여 별도 제작한 발표자료(<em>LeeCap_Investment_Route_Editable.pptx</em>, 1~2번 슬라이드)의 단계별 흐름·우측 강조박스 및 밑줄 표시를 공공기관 보고서 인쇄 규격(A4)에 맞춰 벡터 형태로 재구성한 것임.
+      </p>
+
+      <!-- PPTX Slide 1 Recreation -->
+      <div class="ppt-panel navy-theme">
+        <div class="ppt-header">
+          <div>
+            <div class="ppt-title">1. 일반 시청자의 투자 루트</div>
+            <div class="ppt-subtitle">유튜브를 출발점으로 삼고, 분석과 판단을 스스로 수행하는 과정</div>
+          </div>
+          <span class="ppt-source-badge">PPTX Slide 01</span>
+        </div>
+
+        <div class="ppt-body">
+          <div class="ppt-flow-col">
+            <div class="ppt-steps-wrap">
+              <div class="ppt-step">
+                <div class="ppt-badge-cell"><div class="ppt-badge">01</div></div>
+                <div class="ppt-text-cell">
+                  <div class="ppt-step-title">이반장 TV 시청</div>
+                  <div class="ppt-step-desc">관심 있는 내용을 발견해 분석의 마중물로 활용</div>
+                </div>
+              </div>
+              <div class="ppt-step">
+                <div class="ppt-badge-cell"><div class="ppt-badge">02</div></div>
+                <div class="ppt-text-cell">
+                  <div class="ppt-step-title">독립적으로 조사</div>
+                  <div class="ppt-step-desc">시청 직후 바로 투자하지 않고 스스로 정보를 탐색</div>
+                </div>
+              </div>
+              <div class="ppt-step">
+                <div class="ppt-badge-cell"><div class="ppt-badge">03</div></div>
+                <div class="ppt-text-cell">
+                  <div class="ppt-step-title">분석 및 판단</div>
+                  <div class="ppt-step-desc">정보를 검증하고 종목과 실행 계획을 결정</div>
+                </div>
+              </div>
+              <div class="ppt-step">
+                <div class="ppt-badge-cell"><div class="ppt-badge">04</div></div>
+                <div class="ppt-text-cell">
+                  <div class="ppt-step-title">투자 실행</div>
+                  <div class="ppt-step-desc">결정한 계획을 실행하되 근거 없는 번복에 유의</div>
+                </div>
+              </div>
+              <div class="ppt-step">
+                <div class="ppt-badge-cell"><div class="ppt-badge">05</div></div>
+                <div class="ppt-text-cell">
+                  <div class="ppt-step-title">기다림</div>
+                  <div class="ppt-step-desc">확신이 부족하면 의심과 판단 혼란이 생길 수 있음</div>
+                </div>
+              </div>
+              <div class="ppt-step">
+                <div class="ppt-badge-cell"><div class="ppt-badge">06</div></div>
+                <div class="ppt-text-cell">
+                  <div class="ppt-step-title">목표 도달 후 분할매도</div>
+                  <div class="ppt-step-desc">과도한 욕심을 경계하고 매도 계획에 따라 진행</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ppt-callout-col">
+            <div class="ppt-callout">
+              <div class="ppt-callout-title">혼자 판단하는 부담</div>
+              <div class="ppt-callout-item">
+                <div class="ppt-ci-head">분석 완성도</div>
+                <div class="ppt-ci-body">혼자 모든 정보를 찾고<br>검증하는 데 한계가 있음</div>
+              </div>
+              <div class="ppt-callout-item">
+                <div class="ppt-ci-head">심리적 부담</div>
+                <div class="ppt-ci-body">기다리는 동안 의심과<br>판단 혼란이 발생할 수 있음</div>
+              </div>
+              <div class="ppt-callout-item">
+                <div class="ppt-ci-head">손실 위험</div>
+                <div class="ppt-ci-body"><u>판단이 틀리면 큰 손실을</u><br><u>입을 수 있음</u><br>(사실상 회복 불능)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PPTX Slide 2 Recreation -->
+      <div class="ppt-panel teal-theme">
+        <div class="ppt-header">
+          <div>
+            <div class="ppt-title">2. 멘티의 투자 루트</div>
+            <div class="ppt-subtitle">멘토가 추린 자료와 교육 내용을 바탕으로 판단 범위를 좁히는 과정</div>
+          </div>
+          <span class="ppt-source-badge">PPTX Slide 02</span>
+        </div>
+
+        <div class="ppt-body">
+          <div class="ppt-flow-col">
+            <div class="ppt-steps-wrap">
+              <div class="ppt-step">
+                <div class="ppt-badge-cell"><div class="ppt-badge">01</div></div>
+                <div class="ppt-text-cell">
+                  <div class="ppt-step-title">아침글 확인</div>
+                  <div class="ppt-step-desc">아침글을 통해 시장 상황 판단</div>
+                </div>
+              </div>
+              <div class="ppt-step">
+                <div class="ppt-badge-cell"><div class="ppt-badge">02</div></div>
+                <div class="ppt-text-cell">
+                  <div class="ppt-step-title">후보 종목군 압축</div>
+                  <div class="ppt-step-desc">탐방리포트와 주식과외로 유력한 종목군을 좁힘</div>
+                </div>
+              </div>
+              <div class="ppt-step">
+                <div class="ppt-badge-cell"><div class="ppt-badge">03</div></div>
+                <div class="ppt-text-cell">
+                  <div class="ppt-step-title">‘무릎 아래’ 판단</div>
+                  <div class="ppt-step-desc">배운 기준으로 매수 고려 구간인지 검토</div>
+                </div>
+              </div>
+              <div class="ppt-step">
+                <div class="ppt-badge-cell"><div class="ppt-badge">04</div></div>
+                <div class="ppt-text-cell">
+                  <div class="ppt-step-title">천천히 모아가기</div>
+                  <div class="ppt-step-desc">기준을 충족한다고 판단하면 점진적으로 매수</div>
+                </div>
+              </div>
+              <div class="ppt-step">
+                <div class="ppt-badge-cell"><div class="ppt-badge">05</div></div>
+                <div class="ppt-text-cell">
+                  <div class="ppt-step-title">기다림</div>
+                  <div class="ppt-step-desc">투자 근거를 점검하며 목표 지점까지 기다림</div>
+                </div>
+              </div>
+              <div class="ppt-step">
+                <div class="ppt-badge-cell"><div class="ppt-badge">06</div></div>
+                <div class="ppt-text-cell">
+                  <div class="ppt-step-title">목표 도달 후 분할매도</div>
+                  <div class="ppt-step-desc">목표 지점을 정하고 도달하면 분할매도</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ppt-callout-col">
+            <div class="ppt-callout">
+              <div class="ppt-callout-title">멘토의 지원</div>
+              <div class="ppt-callout-item">
+                <div class="ppt-ci-head">시장 판단</div>
+                <div class="ppt-ci-body"><u>아침글을 활용해 시장을</u><br><u>보는 기준을 정리</u><br>(특히 올해 엄청난 것을 보셨죠)</div>
+              </div>
+              <div class="ppt-callout-item">
+                <div class="ppt-ci-head">종목 선별</div>
+                <div class="ppt-ci-body"><u>탐방리포트와 과외를 통해</u><br><u>검토할 후보군을 압축</u><br>(지뢰밭 눈감고 가는 有無)</div>
+              </div>
+              <div class="ppt-callout-item">
+                <div class="ppt-ci-head">교육된 판단 기준</div>
+                <div class="ppt-ci-body"><u>배운 방법을 적용해</u><br><u>매수 고려 구간을 검토</u><br>(3종목으로, 그럼 망하기도 힘들다)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Comprehensive Comparison Table -->
+      <div class="ppt-compare-bar">
+        <div style="font-size: 7.85pt; font-weight: 800; color: #0B2E59;">□ 종합 비교 시사점 및 문서 활용 안내</div>
+        <table class="compare-bar-table">
+          <thead>
+            <tr>
+              <th style="width: 19%;">핵심 구분</th>
+              <th style="width: 40.5%;">1. 일반 시청자 루트</th>
+              <th style="width: 40.5%;">2. 멘티 루트</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align:center; font-weight:700; background:#F8FAFC;">공통 핵심 원칙</td>
+              <td colspan="2" style="text-align:center;">출발 정보 맹신 금지 → <strong>‘무릎 아래’ 선별 진입</strong> → 목표 도달 전 인내 → <strong>목표가 도달 시 분할 매도</strong></td>
+            </tr>
+            <tr>
+              <td style="text-align:center; font-weight:700; background:#F8FAFC;">구조적 차이점</td>
+              <td>약 1,900개 개별주를 독자 검증하여 <strong>심리적·손실 부담 상존</strong></td>
+              <td>시장 판단·탐방리포트·과외로 후보군을 사전 압축해 <strong>판단 부담 완화</strong></td>
+            </tr>
+            <tr>
+              <td style="text-align:center; font-weight:700; background:#F8FAFC;">활용·책임 한계</td>
+              <td colspan="2">본 보고서는 강의 녹취록 및 제작 PPTX 자료의 객관적 정리본이며, 모든 투자 판단 및 결과 책임은 투자자 본인에게 있음</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="end-mark">— 보 고 서 &nbsp; 끝 —</div>
+
+    </div><!-- /page-body -->
+
+    <footer class="page-footer">
+      <span>이반장(이종혁) 오프라인 주식 강의 보고서 | 2026. 12. 19.</span>
+      <span class="pf-center">- 4 -</span>
+      <span>[붙임 1] 투자 실행 루트 도식 (끝)</span>
+    </footer>
+  </section>
+
+</main>
+</body>
+</html>
