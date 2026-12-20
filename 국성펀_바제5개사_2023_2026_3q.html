@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>국민성장펀드 바이오·제약 승인 5개사 심층 브리핑 (2023~2026 3Q)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+  Tier 3 · Utilitarian (Finance & Biopharma Equity Brief) · compact answer-first hero ·
+  summary table → 5 full-bleed pastel company chapters (mint, ice blue, lavender, apricot, blush) with National Growth Fund investment strip at each section start →
+  Naver Securities weekly chart directory → Sources ·
+  IBM Plex Sans + Noto Sans KR + IBM Plex Mono · Crisp White header + 5 high-contrast pastel bands (AAA >=7:1) ·
+  0px radius · full-width inline SVG combo charts
+*/
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #1E293B;
+  --mute: #334155;
+  --hair: #CBD5E1;
+  --accent: #0F766E;
+  --accent-text: #115E59;
+  --accent-2: #1D4ED8;
+  --accent-2-text: #1E3A8A;
+  --neg-text: #991B1B;
+  --pad-x: clamp(24px, 8vw, 104px);
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); }
+body {
+  margin: 0;
+  padding: 56px var(--pad-x) 84px;
+  font-family: 'IBM Plex Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--ink);
+  background: var(--paper);
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+h1 {
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  margin: 0 0 14px;
+  text-wrap: pretty;
+  word-break: keep-all;
+}
+h2 {
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+  text-wrap: pretty;
+  word-break: keep-all;
+  color: var(--ink);
+}
+h3 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 26px 0 8px;
+  color: var(--sec-accent, var(--accent-text));
+  word-break: keep-all;
+}
+p { margin: 0 0 14px; max-width: 72ch; color: var(--ink2); }
+a { color: var(--accent-2-text); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--accent-text); }
+.deck {
+  font-size: 17px;
+  line-height: 1.62;
+  color: var(--ink2);
+  max-width: 70ch;
+  margin: 0 0 28px;
+  word-break: keep-all;
+}
+.hero-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+  padding: 20px 0;
+  margin: 0 0 36px;
+}
+.kpi-item { min-width: 0; }
+.kpi-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.kpi-val.accent { color: var(--accent-text); }
+.kpi-desc {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 4px;
+  line-height: 1.42;
+}
+
+/* Full-bleed pastel company sections */
+.sec-band {
+  margin-top: 48px;
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 44px var(--pad-x) 48px;
+  border-top: 3px solid var(--sec-accent, var(--ink));
+  background: var(--sec-bg, #FFFFFF);
+}
+.sec-mint     { --sec-bg: #EEF7F2; --sec-accent: #115E59; --sec-hair: #B7DEC8; }
+.sec-sky      { --sec-bg: #EEF4FB; --sec-accent: #1E40AF; --sec-hair: #BFDBFE; }
+.sec-lavender { --sec-bg: #F4F0FA; --sec-accent: #5B21B6; --sec-hair: #DDD6FE; }
+.sec-apricot  { --sec-bg: #FDF5EC; --sec-accent: #9A3412; --sec-hair: #FED7AA; }
+.sec-blush    { --sec-bg: #FDF1F4; --sec-accent: #9F1239; --sec-hair: #FECDD3; }
+
+.sec-plain {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 2px solid var(--ink);
+}
+.sec-sub {
+  font-size: 14px;
+  color: var(--mute);
+  margin: -4px 0 18px;
+  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+}
+
+/* National Growth Fund investment strip at section start */
+.fund-strip {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr 1.6fr;
+  gap: 18px;
+  border-top: 2px solid var(--sec-accent, var(--ink));
+  border-bottom: 1.5px solid var(--sec-hair, var(--hair));
+  padding: 14px 0;
+  margin: 0 0 20px;
+}
+.f-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sec-accent, var(--accent-text));
+  margin-bottom: 3px;
+}
+.f-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  border-bottom: 1px solid var(--sec-hair, var(--hair));
+  padding: 6px 0 16px;
+  margin: 0 0 22px;
+}
+.m-label { font-size: 12.5px; color: var(--mute); }
+.m-val {
+  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.m-val.neg { color: var(--neg-text); }
+.m-val.pos { color: var(--sec-accent, var(--accent-text)); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0 28px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+}
+th {
+  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+}
+td.num, th.num {
+  text-align: right;
+  font-family: 'IBM Plex Mono', monospace;
+  white-space: nowrap;
+}
+td.neg { color: var(--neg-text); }
+td.pos { color: var(--accent-text); font-weight: 600; }
+figure {
+  margin: 24px 0 26px;
+  padding: 0;
+}
+.fig-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--ink);
+  margin: 0 0 10px;
+  word-break: keep-all;
+}
+figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+svg .mark { transition: opacity 0.15s ease; cursor: pointer; }
+svg:hover .mark { opacity: 0.55; }
+svg .mark:hover { opacity: 1; }
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin: 14px 0 20px;
+}
+.two-col > div {
+  border-top: 1px solid var(--sec-hair, var(--hair));
+  padding-top: 12px;
+}
+.chart-links {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--sec-hair, var(--hair));
+}
+.chart-links-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.chart-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.note-line {
+  font-size: 13.5px;
+  color: var(--mute);
+  border-left: 3px solid var(--accent);
+  padding-left: 14px;
+  margin: 16px 0 24px;
+  max-width: 72ch;
+}
+.sources-list {
+  padding-left: 20px;
+  font-size: 13.5px;
+  color: var(--ink2);
+  line-height: 1.65;
+}
+.sources-list li { margin-bottom: 6px; }
+@media screen and (max-width: 820px) {
+  .hero-strip, .metric-strip, .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fund-strip { grid-template-columns: 1fr; gap: 10px; }
+}
+@media screen and (max-width: 500px) {
+  .hero-strip, .metric-strip, .two-col { grid-template-columns: 1fr; }
+}
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s, .sec-band, .sec-plain { margin-top: 24px !important; padding-top: 20px !important; padding-bottom: 20px !important; }
+  .fund-strip, .metric-strip { break-inside: avoid; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="wrap">
+    <h1>국민성장펀드 바이오·제약 5개사, 실적 턴어라운드와 자금력 격차가 뚜렷해졌다</h1>
+    <p class="deck">
+      국민성장펀드 바이오·제약 승인 5개사(비티젠, SK바이오사이언스, 리가켐바이오, 경보제약, GC녹십자)의 펀드 투자 내역(시기·금액·방식),
+      주요 제품 매출 비중, DART 공시(2023년 1분기~2026년 3분기) 기반 분기 실적·이익률·현금성 자산 추이, 그리고 2026년 12월 18일 종가 기준 주가 및 보조지표를 각 절별로 구분해 정리했다.
+    </p>
+
+    <div class="hero-strip">
+      <div class="kpi-item">
+        <div class="kpi-val accent">1조 750억</div>
+        <div class="kpi-desc">5개사 국민성장펀드 관련 승인 합계(저리대출 4건 5,750억 + 직접투자 5,000억)</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">1조 9,913억</div>
+        <div class="kpi-desc">GC녹십자 FY2025 연결 매출(5개사 최대) · 3Q26 순이익 2,085억</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">8,321억</div>
+        <div class="kpi-desc">리가켐바이오 3Q26 총 보유자금(7월 5,000억 CB·CPS 납입 완료)</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">2026.12.18</div>
+        <div class="kpi-desc">주가·시세 기준일 · 재무 데이터는 2026년 3분기(3Q26)까지 반영</div>
+      </div>
+    </div>
+
+    <p class="note-line">
+      DART 사업·반기·분기보고서에서 추출한 2023~2026년 3분기 CSV/엑셀 데이터와 금융위원회 발표·리서치 수치를 교차 검증해 반영했다.
+      미확인 분기 세부치와 실시간 일·주봉 MACD/RSI 정밀 수치는 임의로 추정하지 않았으며, 각 절 하단의 네이버증권 주봉 차트 링크에서 즉시 대조할 수 있다.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>기업명 (코드)</th>
+            <th>국민성장펀드 승인</th>
+            <th>투자 방식</th>
+            <th class="num">FY2025 매출</th>
+            <th class="num">2026 3Q 영업이익률</th>
+            <th class="num">12.18 종가</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>비티젠</strong> (비상장)</td>
+            <td>2026.04 (850억)</td>
+            <td>장기·저리대출</td>
+            <td class="num">1,037.3억</td>
+            <td class="num">FY25 6.9%</td>
+            <td class="num">비상장</td>
+          </tr>
+          <tr>
+            <td><strong>SK바이오사이언스</strong> (302440)</td>
+            <td>2026.05 (3,000억)</td>
+            <td>장기·저리대출</td>
+            <td class="num">6,513.7억</td>
+            <td class="num neg">-6.1%</td>
+            <td class="num">37,050원</td>
+          </tr>
+          <tr>
+            <td><strong>리가켐바이오</strong> (141080)</td>
+            <td>2026.06 승인 / 07 납입 (5,000억)</td>
+            <td>직접 지분투자 (CB·CPS)</td>
+            <td class="num">1,415.5억</td>
+            <td class="num neg">-347.1%</td>
+            <td class="num">68,200원</td>
+          </tr>
+          <tr>
+            <td><strong>경보제약</strong> (214390)</td>
+            <td>2026.08 (200억)</td>
+            <td>저리대출</td>
+            <td class="num">2,641.0억</td>
+            <td class="num pos">0.2%</td>
+            <td class="num">5,080원</td>
+          </tr>
+          <tr>
+            <td><strong>GC녹십자</strong> (006280)</td>
+            <td>2026.10 (1,700억)</td>
+            <td>저리대출</td>
+            <td class="num">19,912.8억</td>
+            <td class="num pos">9.4%</td>
+            <td class="num">122,000원</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!-- 제1절: 비티젠 (Soft Mint Pastel) -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <section class="sec-band sec-mint" id="vitigen">
+    <div class="wrap">
+      <h2>1절. 비티젠 — 바이오의약품 CDMO 고성장과 850억 원 정책자금 확보</h2>
+      <div class="sec-sub">구 에스티젠바이오 · 동아쏘시오홀딩스 비상장 자회사</div>
+
+      
+    <div class="fund-strip">
+      <div><div class="f-label">국민성장펀드 투자 시기</div><div class="f-val">2026년 4월 승인 (금융위 발표 2026.05.06 · 바이오 1호)</div></div>
+      <div><div class="f-label">투자(승인) 금액</div><div class="f-val">총 850억 원 (첨단전략산업기금 650억 포함)</div></div>
+      <div><div class="f-label">투자 방식 및 주요 용도</div><div class="f-val">장기·저리대출 — 인천 송도 1,100억 규모 바이오시밀러 CMO 설비 증설</div></div>
+    </div>
+
+      <div class="metric-strip">
+        <div><div class="m-label">FY2025 매출액</div><div class="m-val pos">1,037.3억 원</div></div>
+        <div><div class="m-label">FY2025 영업이익</div><div class="m-val pos">71.3억 원</div></div>
+        <div><div class="m-label">FY2025 영업이익률</div><div class="m-val">6.9%</div></div>
+        <div><div class="m-label">상장 여부</div><div class="m-val">비상장</div></div>
+      </div>
+
+      <h3>주요 제품 및 매출 비중</h3>
+      <p>
+        비티젠(구 에스티젠바이오)은 동아쏘시오홀딩스 계열의 바이오의약품 위탁생산(CMO/CDMO) 전문 기업이다.
+        항체 바이오시밀러 상업화 물량과 원료(DS)·완제(DP) 바이오의약품 위탁생산이 매출의 사실상 전부를 차지하는 단일 CDMO 사업 구조를 갖추고 있다.
+        비상장사 특성상 품목별 세부 매출 비중은 공시되지 않으나, 글로벌 바이오시밀러 품목의 상업 생산 확대가 2025년 매출 1,000억 원 돌파를 이끌었다.
+      </p>
+
+      <figure>
+        <div class="fig-title">비티젠은 2025년 매출 76%·영업이익 309% 급증에 더해 850억 원 저리대출을 확보했다</div>
+        <svg viewBox="0 0 720 320" width="100%" role="img" aria-label="비티젠 2024년 추정 대비 2025년 연간 매출액, 영업이익 및 국민성장펀드 저리대출 규모">
+  <text x="24" y="24" font-size="14" font-weight="600" fill="#0F172A" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">연간 매출액 · 영업이익 성장 (억원) 및 국민성장펀드 승인 규모</text>
+  <line x1="24" y1="252" x2="696" y2="252" stroke="#94A3B8" stroke-width="1"/>
+  <line x1="24" y1="152" x2="696" y2="152" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="24" y1="56" x2="696" y2="56" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <g class="mark">
+    <title>2024년 매출액(YoY +76.2% 역산): 약 588.7억원</title>
+    <rect x="68" y="151" width="64" height="101" rx="3" fill="#64748B"/>
+  </g>
+  <text x="100" y="143" text-anchor="middle" font-size="13" font-weight="600" fill="#334155" font-family="IBM Plex Mono, monospace">~588.7</text>
+  <text x="100" y="274" text-anchor="middle" font-size="13" fill="#334155" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">2024 매출(역산)</text>
+
+  <g class="mark">
+    <title>2025년 매출액(확정): 1,037.3억원 (+76.2% YoY)</title>
+    <rect x="152" y="74" width="64" height="178" rx="3" fill="#0F766E"/>
+  </g>
+  <text x="184" y="66" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115E59" font-family="IBM Plex Mono, monospace">1,037.3</text>
+  <text x="184" y="274" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">2025 매출</text>
+
+  <g class="mark">
+    <title>2024년 영업이익(YoY +308.6% 역산): 약 17.4억원</title>
+    <rect x="296" y="242" width="64" height="10" rx="2" fill="#64748B"/>
+  </g>
+  <text x="328" y="234" text-anchor="middle" font-size="13" font-weight="600" fill="#334155" font-family="IBM Plex Mono, monospace">~17.4</text>
+  <text x="328" y="274" text-anchor="middle" font-size="13" fill="#334155" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">2024 영업익</text>
+
+  <g class="mark">
+    <title>2025년 영업이익: 71.3억원 (+308.6% YoY, 영업이익률 6.9%)</title>
+    <rect x="380" y="220" width="64" height="32" rx="3" fill="#1D4ED8"/>
+  </g>
+  <text x="412" y="212" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A" font-family="IBM Plex Mono, monospace">71.3 (6.9%)</text>
+  <text x="412" y="274" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">2025 영업익</text>
+
+  <g class="mark">
+    <title>국민성장펀드 저리대출 승인: 850억원</title>
+    <rect x="546" y="106" width="84" height="146" rx="3" fill="#B45309" opacity="0.88"/>
+  </g>
+  <text x="588" y="98" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400E" font-family="IBM Plex Mono, monospace">850.0</text>
+  <text x="588" y="274" text-anchor="middle" font-size="13" font-weight="600" fill="#0F172A" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">국민성장펀드 대출</text>
+
+  <text x="24" y="306" font-size="12.5" fill="#334155" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">※ 비상장사로 분기별 실적·현금성 자산은 미공시. 2024년 수치는 2025년 YoY 증감률(+76.2%, +308.6%) 기준 역산치.</text>
+</svg>
+        <figcaption>단위: 억원. 출처: 금융위원회(2026.05.06), 제공 리서치 자료(2025년 확정 실적 및 상상인증권 2026년 9월 리포트). 비상장사로 2023~2026년 분기별 현금성 자산 변동 내역은 미공시.</figcaption>
+      </figure>
+
+      <h3>최근 3년 실적·현금성 자산 흐름 및 주가·보조지표</h3>
+      <div class="two-col">
+        <div>
+          <strong>실적 및 현금성 자산</strong>
+          <p style="margin-top:6px;">
+            2025년 연간 매출액 1,037.3억 원(+76.2% YoY), 영업이익 71.3억 원(+308.6% YoY, 영업이익률 6.9%)을 기록했다.
+            상상인증권(2026년 9월)에 따르면 2026년에도 상반기 대비 하반기 매출 집중 및 3분기 실적 개선 흐름이 전망됐다.
+            분기별 현금성 자산 시계열은 미공개이나, 국민성장펀드 850억 원 저리대출 승인으로 송도 설비 증설 여력을 확보했다.
+          </p>
+        </div>
+        <div>
+          <strong>주가 흐름 (일봉·주봉 MACD / RSI)</strong>
+          <p style="margin-top:6px;">
+            동아쏘시오홀딩스의 <strong>비상장 자회사</strong>이므로 거래소 주가, 일봉·주봉 MACD 및 RSI 지표, 네이버증권 개별 종목 차트는 존재하지 않는다.
+            그룹 차원의 주가 흐름을 참고하려면 모회사 동아쏘시오홀딩스(000640) 차트를 활용해야 한다.
+          </p>
+        </div>
+      </div>
+
+      <div class="chart-links">
+        <span class="chart-links-label">네이버증권 주봉 차트 (비티젠 비상장 · 모회사 참고)</span>
+        <div class="chart-links-row">
+          <a href="https://finance.naver.com/item/fchart.naver?code=000640" target="_blank" rel="noopener noreferrer">모회사 동아쏘시오홀딩스(000640) 네이버증권 차트 →</a>
+          <a href="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/000640.png" target="_blank" rel="noopener noreferrer">동아쏘시오홀딩스 주봉 이미지 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!-- 제2절: SK바이오사이언스 (Soft Sky Blue Pastel) -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <section class="sec-band sec-sky" id="skbs">
+    <div class="wrap">
+      <h2>2절. SK바이오사이언스 — IDT 편입으로 외형 2.4배 확대, 3Q26 순이익 흑자 전환</h2>
+      <div class="sec-sub">KOSPI 302440 · 연결재무제표 기준 · 2026.12.18 종가 37,050원 (시총 2조 9,303억 원)</div>
+
+      
+    <div class="fund-strip">
+      <div><div class="f-label">국민성장펀드 투자 시기</div><div class="f-val">2026년 5월 28일 승인 (5월 29일 이사회 의결 · 백신 1호)</div></div>
+      <div><div class="f-label">투자(승인) 금액</div><div class="f-val">3,000억 원</div></div>
+      <div><div class="f-label">투자 방식 및 주요 용도</div><div class="f-val">장기·저리대출 — 차세대 백신 개발(임상 3상) 및 글로벌 백신 설비 구축</div></div>
+    </div>
+
+      <div class="metric-strip">
+        <div><div class="m-label">FY2025 매출액</div><div class="m-val">6,513.7억 원</div></div>
+        <div><div class="m-label">2026 3Q 매출 / 영업이익률</div><div class="m-val neg">1,824.4억 / -6.1%</div></div>
+        <div><div class="m-label">2026 3Q 당기순이익</div><div class="m-val pos">+120.1억 원</div></div>
+        <div><div class="m-label">52주 주가 범위</div><div class="m-val">31,500~52,400원</div></div>
+      </div>
+
+      <h3>주요 제품 및 매출 비중</h3>
+      <p>
+        2024년 4분기 독일 백신·바이오 CDMO 기업 <strong>IDT 바이오로지카</strong>를 연결 편입하면서 사업 구조가 근본적으로 바뀌었다.
+        2025년 3분기 누적 연결 매출 4,672억 원 중 IDT 매출이 3,413억 원(약 <strong>73.1%</strong>)을 차지하며 외형 성장을 주도했고,
+        나머지 약 26.9%는 자체 백신(스카이셀플루, 스카이바리셀라 등)과 사노피 유통 제품군에서 발생했다. IDT는 2026년 3분기 누적 영업이익 223억 원(+56% YoY)으로 흑자 폭을 키우고 있다.
+      </p>
+      <figure>
+        <svg viewBox="0 0 720 96" width="100%" role="img" aria-label="2025년 3Q 누적 연결 매출 비중 (총 4,672억 원 중 IDT 3,413억 원)">
+<text x="0" y="18" font-size="13.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">2025년 3Q 누적 연결 매출 비중 (총 4,672억 원 중 IDT 3,413억 원)</text>
+<g class="mark"><title>IDT 바이오로지카 (CDMO): 73.1%</title><rect x="0.0" y="28" width="526.3" height="28" fill="#1F4E79"/></g>
+<text x="263.2" y="47" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF" font-family="IBM Plex Mono, monospace">73.1%</text>
+<rect x="0.0" y="70" width="11" height="11" rx="2" fill="#1F4E79"/>
+<text x="16.0" y="80" font-size="13" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">IDT 바이오로지카 (CDMO) (73.1%)</text>
+<g class="mark"><title>자체 백신 및 사노피 유통 등: 26.9%</title><rect x="526.3" y="28" width="193.7" height="28" fill="#64748B"/></g>
+<text x="623.2" y="47" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF" font-family="IBM Plex Mono, monospace">26.9%</text>
+<rect x="311.0" y="70" width="11" height="11" rx="2" fill="#64748B"/>
+<text x="327.0" y="80" font-size="13" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">자체 백신 및 사노피 유통 등 (26.9%)</text>
+</svg>
+      </figure>
+
+      <figure>
+        <div class="fig-title">IDT 편입 이후 분기 매출 1,500억 원대 안착, 영업적자 축소 속 현금성 자산은 점진 소진</div>
+        <svg viewBox="0 0 720 440" width="100%" role="img" aria-label="SK바이오사이언스 분기별 매출액, 영업이익률 및 현금성 자산 추이">
+<rect x="68" y="6" width="12" height="12" rx="2" fill="#1F4E79" opacity="0.86"/>
+<text x="86" y="17" font-size="13" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">분기 매출액 (억원, 좌축)</text>
+<line x1="263" y1="12" x2="285" y2="12" stroke="#991B1B" stroke-width="2.5"/>
+<circle cx="274" cy="12" r="3.5" fill="#991B1B"/>
+<text x="292" y="17" font-size="13" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">영업이익률 (%, 우축)</text>
+<line x1="68" y1="232.0" x2="650" y2="232.0" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="none"/>
+<text x="60" y="236.0" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">0.0</text>
+<text x="658" y="236.0" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">-150%</text>
+<line x1="68" y1="182.5" x2="650" y2="182.5" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="186.5" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">500</text>
+<text x="658" y="186.5" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">-108%</text>
+<line x1="68" y1="133.0" x2="650" y2="133.0" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="137.0" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">1,000</text>
+<text x="658" y="137.0" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">-65%</text>
+<line x1="68" y1="83.5" x2="650" y2="83.5" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="87.5" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">1,500</text>
+<text x="658" y="87.5" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">-22%</text>
+<line x1="68" y1="34.0" x2="650" y2="34.0" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="38.0" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">2,000</text>
+<text x="658" y="38.0" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">20%</text>
+<line x1="68" y1="57.3" x2="650" y2="57.3" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,2"/>
+<g class="mark"><title>2023 1Q: 매출 206.0억원 / 영업이익률 -141.8%</title><rect x="76.9" y="211.6" width="21.0" height="20.4" rx="2" fill="#1F4E79" opacity="0.86"/></g>
+<text x="87.4" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">23.1Q</text>
+<text x="165.0" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">23.3Q</text>
+<g class="mark"><title>2023 4Q: 매출 906.0억원 / 영업이익률 미확인</title><rect x="193.3" y="142.3" width="21.0" height="89.7" rx="2" fill="#1F4E79" opacity="0.86"/></g>
+<g class="mark"><title>2024 1Q: 매출 223.0억원 / 영업이익률 -126.0%</title><rect x="232.1" y="209.9" width="21.0" height="22.1" rx="2" fill="#1F4E79" opacity="0.86"/></g>
+<text x="242.6" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">24.1Q</text>
+<g class="mark"><title>2024 2Q: 매출 268.0억원 / 영업이익률 미확인</title><rect x="270.9" y="205.5" width="21.0" height="26.5" rx="2" fill="#1F4E79" opacity="0.86"/></g>
+<text x="320.2" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">24.3Q</text>
+<g class="mark"><title>2024 4Q: 매출 1,568.0억원 / 영업이익률 -32.4%</title><rect x="348.5" y="76.8" width="21.0" height="155.2" rx="2" fill="#1F4E79" opacity="0.86"/></g>
+<g class="mark"><title>2025 1Q: 매출 1,546.0억원 / 영업이익률 미확인</title><rect x="387.3" y="78.9" width="21.0" height="153.1" rx="2" fill="#1F4E79" opacity="0.86"/></g>
+<text x="397.8" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">25.1Q</text>
+<g class="mark"><title>2025 2Q: 매출 1,619.0억원 / 영업이익률 -23.1%</title><rect x="426.1" y="71.7" width="21.0" height="160.3" rx="2" fill="#1F4E79" opacity="0.86"/></g>
+<g class="mark"><title>2025 3Q: 매출 1,507.7억원 / 영업이익률 -12.9%</title><rect x="464.9" y="82.7" width="21.0" height="149.3" rx="2" fill="#1F4E79" opacity="0.86"/></g>
+<text x="475.4" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">25.3Q</text>
+<g class="mark"><title>2025 4Q: 매출 1,841.9억원 / 영업이익률 미확인</title><rect x="503.7" y="49.7" width="21.0" height="182.3" rx="2" fill="#1F4E79" opacity="0.86"/></g>
+<g class="mark"><title>2026 1Q: 매출 1,686.0억원 / 영업이익률 -26.4%</title><rect x="542.5" y="65.1" width="21.0" height="166.9" rx="2" fill="#1F4E79" opacity="0.86"/></g>
+<text x="553.0" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">26.1Q</text>
+<g class="mark"><title>2026 2Q: 매출 1,557.0억원 / 영업이익률 -10.1%</title><rect x="581.3" y="77.9" width="21.0" height="154.1" rx="2" fill="#1F4E79" opacity="0.86"/></g>
+<g class="mark"><title>2026 3Q: 매출 1,824.4억원 / 영업이익률 -6.2%</title><rect x="620.1" y="51.4" width="21.0" height="180.6" rx="2" fill="#1F4E79" opacity="0.86"/></g>
+<text x="630.6" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">26.3Q</text>
+<g class="mark"><title>2023 1Q 영업이익률: -141.8%</title><circle cx="87.4" cy="222.4" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2024 1Q 영업이익률: -126.0%</title><circle cx="242.6" cy="204.1" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2024 4Q 영업이익률: -32.4%</title><circle cx="359.0" cy="95.0" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<path d="M436.6,84.2 L475.4,72.3" fill="none" stroke="#991B1B" stroke-width="2.2"/>
+<g class="mark"><title>2025 2Q 영업이익률: -23.1%</title><circle cx="436.6" cy="84.2" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2025 3Q 영업이익률: -12.9%</title><circle cx="475.4" cy="72.3" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<path d="M553.0,88.0 L591.8,69.0 L630.6,64.5" fill="none" stroke="#991B1B" stroke-width="2.2"/>
+<g class="mark"><title>2026 1Q 영업이익률: -26.4%</title><circle cx="553.0" cy="88.0" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2026 2Q 영업이익률: -10.1%</title><circle cx="591.8" cy="69.0" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2026 3Q 영업이익률: -6.2%</title><circle cx="630.6" cy="64.5" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<line x1="68" y1="266" x2="650" y2="266" stroke="#94A3B8" stroke-opacity="0.4" stroke-width="1"/>
+<text x="68" y="284" font-size="13.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">확인 시점별 현금및현금성자산 · 단기금융상품 (억원)</text>
+<line x1="68" y1="392" x2="650" y2="392" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1"/>
+<line x1="68" y1="292" x2="650" y2="292" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="396" text-anchor="end" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">0</text>
+<text x="60" y="296" text-anchor="end" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">15,000</text>
+<rect x="430" y="273" width="11" height="11" rx="2" fill="#0F766E"/>
+<text x="446" y="283" font-size="12.5" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">현금성자산</text>
+<rect x="525" y="273" width="11" height="11" rx="2" fill="#475569" opacity="0.7"/>
+<text x="541" y="283" font-size="12.5" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">단기금융상품</text>
+<g class="mark"><title>FY23: 현금성자산 1,270.2억 (단기금융 미확인)</title><rect x="103.2" y="383.5" width="46.0" height="8.5" rx="2" fill="#0F766E"/></g>
+<text x="126.2" y="377.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">1,270</text>
+<text x="126.2" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">FY23</text>
+<g class="mark"><title>FY24: 현금 3,127.0억 + 단기금융 8,454.1억 = 11,581.1억</title><rect x="219.6" y="371.2" width="46.0" height="20.8" rx="2" fill="#0F766E"/></g>
+<g class="mark"><title>FY24 단기금융상품: 8,454.1억원</title><rect x="219.6" y="314.8" width="46.0" height="56.4" rx="2" fill="#475569" opacity="0.7"/></g>
+<text x="242.6" y="308.8" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">11,581</text>
+<text x="242.6" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">FY24</text>
+<g class="mark"><title>25.2Q: 현금 2,428.4억 + 단기금융 8,539.3억 = 10,967.7억</title><rect x="336.0" y="375.8" width="46.0" height="16.2" rx="2" fill="#0F766E"/></g>
+<g class="mark"><title>25.2Q 단기금융상품: 8,539.3억원</title><rect x="336.0" y="318.9" width="46.0" height="56.9" rx="2" fill="#475569" opacity="0.7"/></g>
+<text x="359.0" y="312.9" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">10,968</text>
+<text x="359.0" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">25.2Q</text>
+<g class="mark"><title>FY25: 현금 1,055.5억 (단기금융 포함 약 9,063억 보도)</title><rect x="452.4" y="385.0" width="46.0" height="7.0" rx="2" fill="#0F766E"/></g>
+<text x="475.4" y="379.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">1,056</text>
+<text x="475.4" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">FY25</text>
+<g class="mark"><title>26.3Q: 현금성자산 741.0억 (단기금융 별도 미확인)</title><rect x="568.8" y="387.1" width="46.0" height="4.9" rx="2" fill="#0F766E"/></g>
+<text x="591.8" y="381.1" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">741</text>
+<text x="591.8" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">26.3Q</text>
+<text x="68" y="430" font-size="12.5" fill="#334155" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">※ FY25 기말 현금+단기금융 합산 유동성은 약 9,063억 원(보도 기준), 2023 2Q·3Q 및 일부 미확인 분기는 공란 처리.</text>
+</svg>
+        <figcaption>단위: 억원, %. 출처: DART 정기공시(2023~2026 3Q) 추출 CSV, SK바이오사이언스 IR 재무제표 및 2Q25 검토보고서 PDF. 2024년말 현금+단기금융 합계 1조 1,581억 원.</figcaption>
+      </figure>
+
+      <h3>주가 흐름: 일봉·주봉 MACD 및 RSI 점검</h3>
+      <div class="two-col">
+        <div>
+          <strong>일봉 추세 및 모멘텀</strong>
+          <p style="margin-top:6px;">
+            2026년 12월 18일 종가는 <strong>37,050원</strong>으로 12월 10일 단기 고점(39,350원) 이후 완만히 밀리며 52주 저점(31,500원) 대비 +17.6% 구간에서 조정 중이다.
+            외국인 순매도세 지속으로 일봉 MACD와 RSI 모멘텀은 단기 둔화 구간으로 추정된다(참고: Investing.com 11월 중순 기준 일봉 RSI(14) 55.5에서 하락 전환).
+          </p>
+        </div>
+        <div>
+          <strong>주봉 추세 및 대조 안내</strong>
+          <p style="margin-top:6px;">
+            52주 고점(52,400원) 대비 약 29% 하락한 하단 박스권에서 바닥을 다지는 흐름이다.
+            12월 18일 기준 실시간 일·주봉 MACD/RSI 정밀 수치는 공개 검색에서 미확인되므로 아래 네이버증권 차트에서 시그널선 교차 여부를 직접 확인해야 한다.
+          </p>
+        </div>
+      </div>
+      
+    <div class="chart-links">
+      <span class="chart-links-label">네이버증권 주봉 차트 (SK바이오사이언스 · 302440 KOSPI)</span>
+      <div class="chart-links-row">
+        <a href="https://finance.naver.com/item/fchart.naver?code=302440" target="_blank" rel="noopener noreferrer">네이버증권 차트 바로가기 (PC) →</a>
+        <a href="https://m.stock.naver.com/domestic/stock/302440/chart" target="_blank" rel="noopener noreferrer">Npay 증권 모바일 차트 →</a>
+        <a href="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/302440.png" target="_blank" rel="noopener noreferrer">주봉 캔들 차트 이미지 직접 보기 →</a>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!-- 제3절: 리가켐바이오 (Soft Lavender Pastel) -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <section class="sec-band sec-lavender" id="ligachem">
+    <div class="wrap">
+      <h2>3절. 리가켐바이오 — 기술이전 매출 집중, 5,000억 조달로 보유자금 8,321억 원 확보</h2>
+      <div class="sec-sub">KOSDAQ 141080 · 연결재무제표 기준 · 2026.12.18 종가 68,200원 (시총 2조 4,701억 원)</div>
+
+      
+    <div class="fund-strip">
+      <div><div class="f-label">국민성장펀드 투자 시기</div><div class="f-val">2026년 6월 25일 승인 · 7월 24일 납입 완료 (바이오 첫 직접투자)</div></div>
+      <div><div class="f-label">투자(승인) 금액</div><div class="f-val">총 5,000억 원 (기금 2,500억 + 팬오리온·기관 2,500억 매칭)</div></div>
+      <div><div class="f-label">투자 방식 및 주요 용도</div><div class="f-val">직접 지분투자 (CB 1,700억 + CPS 3,300억, 10년 만기) — ADC 후기 임상</div></div>
+    </div>
+
+      <div class="metric-strip">
+        <div><div class="m-label">FY2025 연결 매출</div><div class="m-val">1,415.5억 원</div></div>
+        <div><div class="m-label">2026 3Q 연결 매출 / 영업익</div><div class="m-val neg">145.3억 / -504.1억</div></div>
+        <div><div class="m-label">3Q26 총 보유자금</div><div class="m-val pos">8,321억 원</div></div>
+        <div><div class="m-label">52주 주가 범위</div><div class="m-val">48,650~225,000원</div></div>
+      </div>
+
+      <h3>주요 제품 및 매출 비중</h3>
+      <p>
+        독자 ADC(항체-약물접합체) 플랫폼 기반의 글로벌 신약 기술이전(선급금 분할인식 및 마일스톤)이 핵심 수익원이다.
+        2026년 1분기 별도 매출 359억 원 중 기술이전 매출이 328억 원(<strong>91.4%</strong>), 3분기 별도 매출 145억 원 중 기술이전 매출이 118억 원(<strong>81.4%</strong>)을 차지했다.
+        얀센(LCB84) 선급금 분할인식 감소로 2026년 매출은 변동성이 커졌으나, 오노약품공업(LCB97) 임상 1상 첫 환자 투여 마일스톤이 3분기 매출 반등을 뒷받침했다.
+      </p>
+      <figure>
+        <svg viewBox="0 0 720 96" width="100%" role="img" aria-label="2026년 3Q 별도 매출 비중 (총 145억 원 중 기술이전 118억 원 · 1Q26은 91.4%)">
+<text x="0" y="18" font-size="13.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">2026년 3Q 별도 매출 비중 (총 145억 원 중 기술이전 118억 원 · 1Q26은 91.4%)</text>
+<g class="mark"><title>기술이전 수익 (계약금·마일스톤): 81.4%</title><rect x="0.0" y="28" width="586.1" height="28" fill="#5B21B6"/></g>
+<text x="293.0" y="47" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF" font-family="IBM Plex Mono, monospace">81.4%</text>
+<rect x="0.0" y="70" width="11" height="11" rx="2" fill="#5B21B6"/>
+<text x="16.0" y="80" font-size="13" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">기술이전 수익 (계약금·마일스톤) (81.4%)</text>
+<g class="mark"><title>기타 사업 매출: 18.6%</title><rect x="586.1" y="28" width="133.9" height="28" fill="#64748B"/></g>
+<text x="653.0" y="47" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF" font-family="IBM Plex Mono, monospace">18.6%</text>
+<rect x="322.0" y="70" width="11" height="11" rx="2" fill="#64748B"/>
+<text x="338.0" y="80" font-size="13" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">기타 사업 매출 (18.6%)</text>
+</svg>
+      </figure>
+
+      <figure>
+        <div class="fig-title">임상 R&amp;D 확대(9M26 1,962억)로 적자 심화됐으나 7월 5,000억 조달로 유동성은 2배 급증</div>
+        <svg viewBox="0 0 720 440" width="100%" role="img" aria-label="리가켐바이오 분기별 매출액, 영업이익률 및 현금성 자산 추이">
+<rect x="68" y="6" width="12" height="12" rx="2" fill="#5B21B6" opacity="0.86"/>
+<text x="86" y="17" font-size="13" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">분기 매출액 (억원, 좌축)</text>
+<line x1="263" y1="12" x2="285" y2="12" stroke="#991B1B" stroke-width="2.5"/>
+<circle cx="274" cy="12" r="3.5" fill="#991B1B"/>
+<text x="292" y="17" font-size="13" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">영업이익률 (%, 우축)</text>
+<line x1="68" y1="232.0" x2="650" y2="232.0" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="none"/>
+<text x="60" y="236.0" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">0.0</text>
+<text x="658" y="236.0" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">-500%</text>
+<line x1="68" y1="182.5" x2="650" y2="182.5" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="186.5" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">138</text>
+<text x="658" y="186.5" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">-362%</text>
+<line x1="68" y1="133.0" x2="650" y2="133.0" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="137.0" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">275</text>
+<text x="658" y="137.0" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">-225%</text>
+<line x1="68" y1="83.5" x2="650" y2="83.5" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="87.5" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">412</text>
+<text x="658" y="87.5" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">-88%</text>
+<line x1="68" y1="34.0" x2="650" y2="34.0" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="38.0" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">550</text>
+<text x="658" y="38.0" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">50%</text>
+<line x1="68" y1="52.0" x2="650" y2="52.0" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,2"/>
+<text x="87.4" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">23.1Q</text>
+<g class="mark"><title>2023 3Q: 매출 52.0억원 / 영업이익률 미확인</title><rect x="154.5" y="213.3" width="21.0" height="18.7" rx="2" fill="#5B21B6" opacity="0.86"/></g>
+<text x="165.0" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">23.3Q</text>
+<g class="mark"><title>2024 1Q: 매출 311.0억원 / 영업이익률 9.3%</title><rect x="232.1" y="120.0" width="21.0" height="112.0" rx="2" fill="#5B21B6" opacity="0.86"/></g>
+<text x="242.6" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">24.1Q</text>
+<text x="320.2" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">24.3Q</text>
+<g class="mark"><title>2024 4Q: 매출 336.8억원 / 영업이익률 미확인</title><rect x="348.5" y="110.8" width="21.0" height="121.2" rx="2" fill="#5B21B6" opacity="0.86"/></g>
+<g class="mark"><title>2025 1Q: 매출 516.0억원 / 영업이익률 22.1%</title><rect x="387.3" y="46.2" width="21.0" height="185.8" rx="2" fill="#5B21B6" opacity="0.86"/></g>
+<text x="397.8" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">25.1Q</text>
+<g class="mark"><title>2025 2Q: 매출 326.0억원 / 영업이익률 미확인</title><rect x="426.1" y="114.6" width="21.0" height="117.4" rx="2" fill="#5B21B6" opacity="0.86"/></g>
+<g class="mark"><title>2025 3Q: 매출 414.0억원 / 영업이익률 미확인</title><rect x="464.9" y="83.0" width="21.0" height="149.0" rx="2" fill="#5B21B6" opacity="0.86"/></g>
+<text x="475.4" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">25.3Q</text>
+<g class="mark"><title>2025 4Q: 매출 159.5억원 / 영업이익률 -458.4%</title><rect x="503.7" y="174.6" width="21.0" height="57.4" rx="2" fill="#5B21B6" opacity="0.86"/></g>
+<g class="mark"><title>2026 1Q: 매출 358.9억원 / 영업이익률 -104.3%</title><rect x="542.5" y="102.8" width="21.0" height="129.2" rx="2" fill="#5B21B6" opacity="0.86"/></g>
+<text x="553.0" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">26.1Q</text>
+<g class="mark"><title>2026 2Q: 매출 55.3억원 / 영업이익률 -1300.9%</title><rect x="581.3" y="212.1" width="21.0" height="19.9" rx="2" fill="#5B21B6" opacity="0.86"/></g>
+<g class="mark"><title>2026 3Q: 매출 145.2억원 / 영업이익률 -347.1%</title><rect x="620.1" y="179.7" width="21.0" height="52.3" rx="2" fill="#5B21B6" opacity="0.86"/></g>
+<text x="630.6" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">26.3Q</text>
+<g class="mark"><title>2024 1Q 영업이익률: 9.3%</title><circle cx="242.6" cy="48.6" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2025 1Q 영업이익률: 22.1%</title><circle cx="397.8" cy="44.0" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<path d="M514.2,217.0 L553.0,89.5 L591.8,232.0 L630.6,176.9" fill="none" stroke="#991B1B" stroke-width="2.2"/>
+<g class="mark"><title>2025 4Q 영업이익률: -458.4%</title><circle cx="514.2" cy="217.0" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2026 1Q 영업이익률: -104.3%</title><circle cx="553.0" cy="89.5" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2026 2Q 영업이익률: -1300.9%</title><circle cx="591.8" cy="232.0" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2026 3Q 영업이익률: -347.1%</title><circle cx="630.6" cy="176.9" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<line x1="68" y1="266" x2="650" y2="266" stroke="#94A3B8" stroke-opacity="0.4" stroke-width="1"/>
+<text x="68" y="284" font-size="13.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">확인 시점별 현금및현금성자산 · 단기금융상품 (억원)</text>
+<line x1="68" y1="392" x2="650" y2="392" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1"/>
+<line x1="68" y1="292" x2="650" y2="292" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="396" text-anchor="end" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">0</text>
+<text x="60" y="296" text-anchor="end" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">9,000</text>
+<g class="mark"><title>26.1H: 현금및현금성자산+기타유동금융자산 합산 약 4,437억 원</title><rect x="263.2" y="342.7" width="46.0" height="49.3" rx="2" fill="#0F766E"/></g>
+<text x="286.2" y="336.7" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">4,437</text>
+<text x="286.2" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">26.1H</text>
+<g class="mark"><title>26.3Q: 7월 국민성장펀드 5,000억(CB·CPS) 조달 완료 후 총 보유자금 8,321억 원</title><rect x="408.8" y="299.5" width="46.0" height="92.5" rx="2" fill="#0F766E"/></g>
+<text x="431.8" y="293.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">8,321</text>
+<text x="431.8" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">26.3Q</text>
+<text x="68" y="430" font-size="12.5" fill="#334155" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">※ 연결 기준. 2026 2Q 영업이익률(-1,300.9%)은 가독성을 위해 우축 하한(-500%)에 클리핑 표기. 현금·단기금융 세부 구분은 공시 대조 필요.</text>
+</svg>
+        <figcaption>단위: 억원, %. 출처: DART 연결공시 추출 CSV(알파스퀘어·DartPoint AI) 및 하나증권 3Q26 리포트. 별도 기준 3Q26 영업손실은 -451억, 순손실 -616억(CB·CPS 파생상품 평가손실 165억 반영).</figcaption>
+      </figure>
+
+      <h3>주가 흐름: 일봉·주봉 MACD 및 RSI 점검</h3>
+      <div class="two-col">
+        <div>
+          <strong>일봉 추세 및 모멘텀</strong>
+          <p style="margin-top:6px;">
+            12월 11일 단기 저점(61,300원) 확인 후 11월 말~12월 중순 기관 순매수(+52만 주 이상)가 유입되며 12월 15일 72,400원까지 반등했다가 12월 18일 <strong>68,200원</strong>에 마감했다.
+            일봉은 단기 반등 시도 이후 숨 고르기 국면으로, 단기 MACD 골든크로스 유지 여부가 관전 포인트다.
+          </p>
+        </div>
+        <div>
+          <strong>주봉 추세 및 대조 안내</strong>
+          <p style="margin-top:6px;">
+            52주 고점(225,000원) 대비 약 70% 조정받은 위치로, 주봉 기준 장기 과매도 및 저점 다지기 구간에 해당한다.
+            12월 18일 기준 일·주봉 정확한 MACD/RSI 수치는 공개 검색에서 확인되지 않아 네이버증권 차트 대조가 필요하다.
+          </p>
+        </div>
+      </div>
+      
+    <div class="chart-links">
+      <span class="chart-links-label">네이버증권 주봉 차트 (리가켐바이오 · 141080 KOSDAQ)</span>
+      <div class="chart-links-row">
+        <a href="https://finance.naver.com/item/fchart.naver?code=141080" target="_blank" rel="noopener noreferrer">네이버증권 차트 바로가기 (PC) →</a>
+        <a href="https://m.stock.naver.com/domestic/stock/141080/chart" target="_blank" rel="noopener noreferrer">Npay 증권 모바일 차트 →</a>
+        <a href="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/141080.png" target="_blank" rel="noopener noreferrer">주봉 캔들 차트 이미지 직접 보기 →</a>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!-- 제4절: 경보제약 (Soft Apricot Pastel) -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <section class="sec-band sec-apricot" id="kyongbo">
+    <div class="wrap">
+      <h2>4절. 경보제약 — 완제·원료 균형 성장 속 ADC 공장 투자로 단기 이익률 압박</h2>
+      <div class="sec-sub">KOSPI 214390 · 별도재무제표(개별기준) · 2026.12.18 종가 5,080원 (PER 23.9배)</div>
+
+      
+    <div class="fund-strip">
+      <div><div class="f-label">국민성장펀드 투자 시기</div><div class="f-val">2026년 8월 31일 승인 (바이오 4호)</div></div>
+      <div><div class="f-label">투자(승인) 금액</div><div class="f-val">200억 원</div></div>
+      <div><div class="f-label">투자 방식 및 주요 용도</div><div class="f-val">저리대출 — 충남 아산 ADC 전용 GMP 생산설비 구축 (총 960억 프로젝트)</div></div>
+    </div>
+
+      <div class="metric-strip">
+        <div><div class="m-label">FY2025 매출액</div><div class="m-val">2,641.0억 원</div></div>
+        <div><div class="m-label">2026 3Q 누적 매출</div><div class="m-val pos">2,075.0억 원</div></div>
+        <div><div class="m-label">2026 3Q 영업이익률</div><div class="m-val">0.2%</div></div>
+        <div><div class="m-label">3Q26 현금+단기금융</div><div class="m-val">78.2억 원</div></div>
+      </div>
+
+      <h3>주요 제품 및 매출 비중</h3>
+      <p>
+        2026년 3분기 보고서 누적 매출 2,075억 원 기준으로 <strong>완제의약품이 1,089.9억 원(52.5%)</strong>,
+        항생제·흡입마취제 등 <strong>원료의약품(API)이 951.4억 원(45.8%)</strong>, 동물사업부 외가 33.8억 원(1.6%)을 차지한다.
+        특히 원료의약품 비중이 2025년 38.3%에서 45.8%로 크게 확대되며 완제와 원료의 균형 잡힌 성장 구조를 구축했다.
+      </p>
+      <figure>
+        <svg viewBox="0 0 720 96" width="100%" role="img" aria-label="2026년 3Q 누적 매출 비중 (총 2,075억 원 기준)">
+<text x="0" y="18" font-size="13.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">2026년 3Q 누적 매출 비중 (총 2,075억 원 기준)</text>
+<g class="mark"><title>완제의약품: 52.5%</title><rect x="0.0" y="28" width="378.0" height="28" fill="#B45309"/></g>
+<text x="189.0" y="47" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF" font-family="IBM Plex Mono, monospace">52.5%</text>
+<rect x="0.0" y="70" width="11" height="11" rx="2" fill="#B45309"/>
+<text x="16.0" y="80" font-size="13" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">완제의약품 (52.5%)</text>
+<g class="mark"><title>원료의약품 (API): 45.8%</title><rect x="378.0" y="28" width="329.8" height="28" fill="#0F766E"/></g>
+<text x="542.9" y="47" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF" font-family="IBM Plex Mono, monospace">45.8%</text>
+<rect x="179.0" y="70" width="11" height="11" rx="2" fill="#0F766E"/>
+<text x="195.0" y="80" font-size="13" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">원료의약품 (API) (45.8%)</text>
+<g class="mark"><title>동물사업부 외: 1.7%</title><rect x="707.8" y="28" width="12.2" height="28" fill="#64748B"/></g>
+<rect x="424.0" y="70" width="11" height="11" rx="2" fill="#64748B"/>
+<text x="440.0" y="80" font-size="13" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">동물사업부 외 (1.7%)</text>
+</svg>
+      </figure>
+
+      <figure>
+        <div class="fig-title">분기 매출은 660~750억 원대로 우상향했으나 ADC 투자·R&amp;D 확대로 영업이익률은 1% 내외 축소</div>
+        <svg viewBox="0 0 720 440" width="100%" role="img" aria-label="경보제약 분기별 매출액, 영업이익률 및 현금성 자산 추이">
+<rect x="68" y="6" width="12" height="12" rx="2" fill="#B45309" opacity="0.86"/>
+<text x="86" y="17" font-size="13" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">분기 매출액 (억원, 좌축)</text>
+<line x1="263" y1="12" x2="285" y2="12" stroke="#991B1B" stroke-width="2.5"/>
+<circle cx="274" cy="12" r="3.5" fill="#991B1B"/>
+<text x="292" y="17" font-size="13" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">영업이익률 (%, 우축)</text>
+<line x1="68" y1="232.0" x2="650" y2="232.0" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="none"/>
+<text x="60" y="236.0" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">0.0</text>
+<text x="658" y="236.0" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">-2%</text>
+<line x1="68" y1="182.5" x2="650" y2="182.5" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="186.5" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">200</text>
+<text x="658" y="186.5" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">0%</text>
+<line x1="68" y1="133.0" x2="650" y2="133.0" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="137.0" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">400</text>
+<text x="658" y="137.0" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">2%</text>
+<line x1="68" y1="83.5" x2="650" y2="83.5" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="87.5" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">600</text>
+<text x="658" y="87.5" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">4%</text>
+<line x1="68" y1="34.0" x2="650" y2="34.0" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="38.0" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">800</text>
+<text x="658" y="38.0" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">6%</text>
+<line x1="68" y1="182.5" x2="650" y2="182.5" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,2"/>
+<g class="mark"><title>2023 1Q: 매출 479.5억원 / 영업이익률 -1.1%</title><rect x="76.9" y="113.3" width="21.0" height="118.7" rx="2" fill="#B45309" opacity="0.86"/></g>
+<text x="87.4" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">23.1Q</text>
+<g class="mark"><title>2023 2Q: 매출 525.5억원 / 영업이익률 2.8%</title><rect x="115.7" y="101.9" width="21.0" height="130.1" rx="2" fill="#B45309" opacity="0.86"/></g>
+<g class="mark"><title>2023 3Q: 매출 545.8억원 / 영업이익률 3.2%</title><rect x="154.5" y="96.9" width="21.0" height="135.1" rx="2" fill="#B45309" opacity="0.86"/></g>
+<text x="165.0" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">23.3Q</text>
+<g class="mark"><title>2023 4Q: 매출 612.7억원 / 영업이익률 4.6%</title><rect x="193.3" y="80.4" width="21.0" height="151.6" rx="2" fill="#B45309" opacity="0.86"/></g>
+<g class="mark"><title>2024 1Q: 매출 626.0억원 / 영업이익률 4.9%</title><rect x="232.1" y="77.1" width="21.0" height="154.9" rx="2" fill="#B45309" opacity="0.86"/></g>
+<text x="242.6" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">24.1Q</text>
+<g class="mark"><title>2024 2Q: 매출 584.1억원 / 영업이익률 2.2%</title><rect x="270.9" y="87.4" width="21.0" height="144.6" rx="2" fill="#B45309" opacity="0.86"/></g>
+<g class="mark"><title>2024 3Q: 매출 582.0억원 / 영업이익률 5.3%</title><rect x="309.7" y="88.0" width="21.0" height="144.0" rx="2" fill="#B45309" opacity="0.86"/></g>
+<text x="320.2" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">24.3Q</text>
+<g class="mark"><title>2024 4Q: 매출 593.0억원 / 영업이익률 4.9%</title><rect x="348.5" y="85.2" width="21.0" height="146.8" rx="2" fill="#B45309" opacity="0.86"/></g>
+<g class="mark"><title>2025 1Q: 매출 605.9억원 / 영업이익률 0.2%</title><rect x="387.3" y="82.0" width="21.0" height="150.0" rx="2" fill="#B45309" opacity="0.86"/></g>
+<text x="397.8" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">25.1Q</text>
+<g class="mark"><title>2025 2Q: 매출 653.1억원 / 영업이익률 3.7%</title><rect x="426.1" y="70.4" width="21.0" height="161.6" rx="2" fill="#B45309" opacity="0.86"/></g>
+<g class="mark"><title>2025 3Q: 매출 669.9억원 / 영업이익률 0.7%</title><rect x="464.9" y="66.2" width="21.0" height="165.8" rx="2" fill="#B45309" opacity="0.86"/></g>
+<text x="475.4" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">25.3Q</text>
+<g class="mark"><title>2025 4Q: 매출 712.2억원 / 영업이익률 0.7%</title><rect x="503.7" y="55.7" width="21.0" height="176.3" rx="2" fill="#B45309" opacity="0.86"/></g>
+<g class="mark"><title>2026 1Q: 매출 661.3억원 / 영업이익률 1.1%</title><rect x="542.5" y="68.3" width="21.0" height="163.7" rx="2" fill="#B45309" opacity="0.86"/></g>
+<text x="553.0" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">26.1Q</text>
+<g class="mark"><title>2026 2Q: 매출 752.2억원 / 영업이익률 1.2%</title><rect x="581.3" y="45.8" width="21.0" height="186.2" rx="2" fill="#B45309" opacity="0.86"/></g>
+<g class="mark"><title>2026 3Q: 매출 661.5억원 / 영업이익률 0.1%</title><rect x="620.1" y="68.3" width="21.0" height="163.7" rx="2" fill="#B45309" opacity="0.86"/></g>
+<text x="630.6" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">26.3Q</text>
+<path d="M87.4,208.7 L126.2,112.5 L165.0,103.5 L203.8,68.4 L242.6,61.7 L281.4,128.8 L320.2,50.6 L359.0,61.5 L397.8,177.6 L436.6,91.2 L475.4,164.9 L514.2,164.7 L553.0,155.8 L591.8,151.8 L630.6,178.8" fill="none" stroke="#991B1B" stroke-width="2.2"/>
+<g class="mark"><title>2023 1Q 영업이익률: -1.1%</title><circle cx="87.4" cy="208.7" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2023 2Q 영업이익률: 2.8%</title><circle cx="126.2" cy="112.5" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2023 3Q 영업이익률: 3.2%</title><circle cx="165.0" cy="103.5" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2023 4Q 영업이익률: 4.6%</title><circle cx="203.8" cy="68.4" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2024 1Q 영업이익률: 4.9%</title><circle cx="242.6" cy="61.7" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2024 2Q 영업이익률: 2.2%</title><circle cx="281.4" cy="128.8" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2024 3Q 영업이익률: 5.3%</title><circle cx="320.2" cy="50.6" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2024 4Q 영업이익률: 4.9%</title><circle cx="359.0" cy="61.5" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2025 1Q 영업이익률: 0.2%</title><circle cx="397.8" cy="177.6" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2025 2Q 영업이익률: 3.7%</title><circle cx="436.6" cy="91.2" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2025 3Q 영업이익률: 0.7%</title><circle cx="475.4" cy="164.9" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2025 4Q 영업이익률: 0.7%</title><circle cx="514.2" cy="164.7" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2026 1Q 영업이익률: 1.1%</title><circle cx="553.0" cy="155.8" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2026 2Q 영업이익률: 1.2%</title><circle cx="591.8" cy="151.8" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2026 3Q 영업이익률: 0.1%</title><circle cx="630.6" cy="178.8" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<line x1="68" y1="266" x2="650" y2="266" stroke="#94A3B8" stroke-opacity="0.4" stroke-width="1"/>
+<text x="68" y="284" font-size="13.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">확인 시점별 현금및현금성자산 · 단기금융상품 (억원)</text>
+<line x1="68" y1="392" x2="650" y2="392" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1"/>
+<line x1="68" y1="292" x2="650" y2="292" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="396" text-anchor="end" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">0</text>
+<text x="60" y="296" text-anchor="end" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">90</text>
+<rect x="430" y="273" width="11" height="11" rx="2" fill="#0F766E"/>
+<text x="446" y="283" font-size="12.5" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">현금성자산</text>
+<rect x="525" y="273" width="11" height="11" rx="2" fill="#475569" opacity="0.7"/>
+<text x="541" y="283" font-size="12.5" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">단기금융상품</text>
+<g class="mark"><title>FY23: 현금 44.8억 + 단기금융 8.7억 = 53.5억</title><rect x="93.5" y="342.2" width="46.0" height="49.8" rx="2" fill="#0F766E"/></g>
+<g class="mark"><title>FY23 단기금융상품: 8.7억원</title><rect x="93.5" y="332.6" width="46.0" height="9.7" rx="2" fill="#475569" opacity="0.7"/></g>
+<text x="116.5" y="326.6" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">53.5</text>
+<text x="116.5" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">FY23</text>
+<g class="mark"><title>24.2Q: 현금 12.9억 + 단기금융 19.0억 = 31.9억</title><rect x="190.5" y="377.7" width="46.0" height="14.3" rx="2" fill="#0F766E"/></g>
+<g class="mark"><title>24.2Q 단기금융상품: 19.0억원</title><rect x="190.5" y="356.6" width="46.0" height="21.1" rx="2" fill="#475569" opacity="0.7"/></g>
+<text x="213.5" y="350.6" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">31.9</text>
+<text x="213.5" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">24.2Q</text>
+<g class="mark"><title>FY24: 현금 41.0억 + 단기금융 20.0억 = 61.0억</title><rect x="287.5" y="346.4" width="46.0" height="45.6" rx="2" fill="#0F766E"/></g>
+<g class="mark"><title>FY24 단기금융상품: 20.0억원</title><rect x="287.5" y="324.2" width="46.0" height="22.2" rx="2" fill="#475569" opacity="0.7"/></g>
+<text x="310.5" y="318.2" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">61.0</text>
+<text x="310.5" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">FY24</text>
+<g class="mark"><title>25.2Q: 현금 25.0억 + 단기금융 8.3억 = 33.3억</title><rect x="384.5" y="364.2" width="46.0" height="27.8" rx="2" fill="#0F766E"/></g>
+<g class="mark"><title>25.2Q 단기금융상품: 8.3억원</title><rect x="384.5" y="355.0" width="46.0" height="9.2" rx="2" fill="#475569" opacity="0.7"/></g>
+<text x="407.5" y="349.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">33.3</text>
+<text x="407.5" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">25.2Q</text>
+<g class="mark"><title>FY25: 현금 72.0억 + 단기금융 8.2억 = 80.2억</title><rect x="481.5" y="312.0" width="46.0" height="80.0" rx="2" fill="#0F766E"/></g>
+<g class="mark"><title>FY25 단기금융상품: 8.2억원</title><rect x="481.5" y="302.9" width="46.0" height="9.1" rx="2" fill="#475569" opacity="0.7"/></g>
+<text x="504.5" y="296.9" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">80.2</text>
+<text x="504.5" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">FY25</text>
+<g class="mark"><title>26.3Q: 현금 73.0억 + 단기금융 5.2억 = 78.2억</title><rect x="578.5" y="310.9" width="46.0" height="81.1" rx="2" fill="#0F766E"/></g>
+<g class="mark"><title>26.3Q 단기금융상품: 5.2억원</title><rect x="578.5" y="305.1" width="46.0" height="5.8" rx="2" fill="#475569" opacity="0.7"/></g>
+<text x="601.5" y="299.1" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">78.2</text>
+<text x="601.5" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">26.3Q</text>
+<text x="68" y="430" font-size="12.5" fill="#334155" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">※ 별도재무제표 기준. 충남 아산 ADC GMP 공장(총 960억, 국민성장펀드 200억 저리대출 포함) 투자 진행 중.</text>
+</svg>
+        <figcaption>단위: 억원, %. 출처: DART 별도공시(2023~2026 3Q) 추출 CSV, 제37~39기 사업·감사보고서. 아산 ADC GMP 설비 투자(국민성장펀드 200억 저리대출 조달) 진행 중.</figcaption>
+      </figure>
+
+      <h3>주가 흐름: 일봉·주봉 MACD 및 RSI 점검</h3>
+      <div class="two-col">
+        <div>
+          <strong>일봉 추세 및 모멘텀</strong>
+          <p style="margin-top:6px;">
+            2026년 12월 18일 종가는 <strong>5,080원</strong>(+0.59%, PER 23.9배)이다.
+            Investing.com 기술분석 요약에서는 MACD -14.092 수준의 약세(매도) 신호가 포착된 바 있으며, 실적 이익률 둔화가 단기 주가 탄력을 제한하고 있다.
+          </p>
+        </div>
+        <div>
+          <strong>주봉 추세 및 대조 안내</strong>
+          <p style="margin-top:6px;">
+            12월 18일 기준 일봉·주봉 실시간 MACD/RSI 정밀 수치는 공개 검색으로 일괄 확인되지 않는다.
+            충남 아산 ADC GMP 공장 완공(2026년 4분기 목표) 모멘텀 반영 여부는 아래 네이버증권 주봉 차트에서 직접 확인해야 한다.
+          </p>
+        </div>
+      </div>
+      
+    <div class="chart-links">
+      <span class="chart-links-label">네이버증권 주봉 차트 (경보제약 · 214390 KOSPI)</span>
+      <div class="chart-links-row">
+        <a href="https://finance.naver.com/item/fchart.naver?code=214390" target="_blank" rel="noopener noreferrer">네이버증권 차트 바로가기 (PC) →</a>
+        <a href="https://m.stock.naver.com/domestic/stock/214390/chart" target="_blank" rel="noopener noreferrer">Npay 증권 모바일 차트 →</a>
+        <a href="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/214390.png" target="_blank" rel="noopener noreferrer">주봉 캔들 차트 이미지 직접 보기 →</a>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!-- 제5절: GC녹십자 (Soft Blush Pastel) -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <section class="sec-band sec-blush" id="gcpharma">
+    <div class="wrap">
+      <h2>5절. GC녹십자 — 알리글로 1억 달러 돌파와 큐레보 매각으로 수익성·현금 동반 점프</h2>
+      <div class="sec-sub">KOSPI 006280 · 연결재무제표 기준 · 2026.12.18 종가 122,000원 (시총 1조 4,257억 원)</div>
+
+      
+    <div class="fund-strip">
+      <div><div class="f-label">국민성장펀드 투자 시기</div><div class="f-val">2026년 10월 29일 승인 (11월 3일 발표)</div></div>
+      <div><div class="f-label">투자(승인) 금액</div><div class="f-val">1,700억 원 (첨단전략산업기금)</div></div>
+      <div><div class="f-label">투자 방식 및 주요 용도</div><div class="f-val">저리대출 — 미국 20% 고농도 피하주사형 면역글로불린(SCIG) 임상 3상·설비</div></div>
+    </div>
+
+      <div class="metric-strip">
+        <div><div class="m-label">FY2025 연결 매출</div><div class="m-val pos">1조 9,912.8억</div></div>
+        <div><div class="m-label">2026 3Q 매출 / 영업이익률</div><div class="m-val pos">5,221억 / 9.4%</div></div>
+        <div><div class="m-label">2026 3Q 당기순이익</div><div class="m-val pos">+2,085억 원</div></div>
+        <div><div class="m-label">3Q26 연결 현금성자산</div><div class="m-val pos">1,644억 원</div></div>
+      </div>
+
+      <h3>주요 제품 및 매출 비중</h3>
+      <p>
+        혈장분획제제와 백신(독감 백신 등)이 핵심 고마진 축을 이룬다. 특히 미국 FDA 허가 면역글로불린 혈액제제 <strong>알리글로(ALYGLO)</strong>가
+        2024년 약 3,600만 달러에서 2025년 수출 <strong>1억 달러 돌파</strong>(약 1억 600만 달러, 1,500억 원 이상)에 이어 2026년 3분기 누적 9,700만 달러까지 확대되며 전사 이익률 개선을 견인하고 있다.
+        2026년 2분기부터 GC녹십자웰빙 매각으로 연결 매출 기저가 약 423억 원/분기 축소됐으나, 고마진 혈액제제 비중 상승으로 수익성은 오히려 개선됐다.
+      </p>
+
+      <figure>
+        <div class="fig-title">3Q26 영업이익률 9.4%·순이익 2,085억 원 급등과 함께 연결 현금성 자산이 1,644억 원으로 뛰었다</div>
+        <svg viewBox="0 0 720 440" width="100%" role="img" aria-label="GC녹십자 분기별 매출액, 영업이익률 및 현금성 자산 추이">
+<rect x="68" y="6" width="12" height="12" rx="2" fill="#9F1239" opacity="0.86"/>
+<text x="86" y="17" font-size="13" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">분기 매출액 (억원, 좌축)</text>
+<line x1="263" y1="12" x2="285" y2="12" stroke="#991B1B" stroke-width="2.5"/>
+<circle cx="274" cy="12" r="3.5" fill="#991B1B"/>
+<text x="292" y="17" font-size="13" fill="#1E293B" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">영업이익률 (%, 우축)</text>
+<line x1="68" y1="232.0" x2="650" y2="232.0" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="none"/>
+<text x="60" y="236.0" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">0.0</text>
+<text x="658" y="236.0" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">-6%</text>
+<line x1="68" y1="182.5" x2="650" y2="182.5" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="186.5" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">1,625</text>
+<text x="658" y="186.5" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">-2%</text>
+<line x1="68" y1="133.0" x2="650" y2="133.0" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="137.0" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">3,250</text>
+<text x="658" y="137.0" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">3%</text>
+<line x1="68" y1="83.5" x2="650" y2="83.5" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="87.5" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">4,875</text>
+<text x="658" y="87.5" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">8%</text>
+<line x1="68" y1="34.0" x2="650" y2="34.0" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="38.0" text-anchor="end" font-size="13" fill="#334155" font-family="IBM Plex Mono, monospace">6,500</text>
+<text x="658" y="38.0" text-anchor="start" font-size="13" fill="#991B1B" font-family="IBM Plex Mono, monospace">12%</text>
+<line x1="68" y1="166.0" x2="650" y2="166.0" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,2"/>
+<g class="mark"><title>2023 1Q: 매출 3,495.0억원 / 영업이익률 -3.9%</title><rect x="76.9" y="125.5" width="21.0" height="106.5" rx="2" fill="#9F1239" opacity="0.86"/></g>
+<text x="87.4" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">23.1Q</text>
+<g class="mark"><title>2023 2Q: 매출 4,329.0억원 / 영업이익률 5.5%</title><rect x="115.7" y="100.1" width="21.0" height="131.9" rx="2" fill="#9F1239" opacity="0.86"/></g>
+<g class="mark"><title>2023 3Q: 매출 4,393.5억원 / 영업이익률 7.5%</title><rect x="154.5" y="98.2" width="21.0" height="133.8" rx="2" fill="#9F1239" opacity="0.86"/></g>
+<text x="165.0" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">23.3Q</text>
+<g class="mark"><title>2023 4Q: 매출 4,048.9억원 / 영업이익률 -2.1%</title><rect x="193.3" y="108.7" width="21.0" height="123.3" rx="2" fill="#9F1239" opacity="0.86"/></g>
+<g class="mark"><title>2024 1Q: 매출 3,568.1억원 / 영업이익률 -4.2%</title><rect x="232.1" y="123.3" width="21.0" height="108.7" rx="2" fill="#9F1239" opacity="0.86"/></g>
+<text x="242.6" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">24.1Q</text>
+<g class="mark"><title>2024 2Q: 매출 4,174.0억원 / 영업이익률 4.2%</title><rect x="270.9" y="104.9" width="21.0" height="127.1" rx="2" fill="#9F1239" opacity="0.86"/></g>
+<g class="mark"><title>2024 3Q: 매출 4,648.7억원 / 영업이익률 8.5%</title><rect x="309.7" y="90.4" width="21.0" height="141.6" rx="2" fill="#9F1239" opacity="0.86"/></g>
+<text x="320.2" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">24.3Q</text>
+<g class="mark"><title>2024 4Q: 매출 4,408.5억원 / 영업이익률 -2.3%</title><rect x="348.5" y="97.7" width="21.0" height="134.3" rx="2" fill="#9F1239" opacity="0.86"/></g>
+<g class="mark"><title>2025 1Q: 매출 3,837.8억원 / 영업이익률 2.1%</title><rect x="387.3" y="115.1" width="21.0" height="116.9" rx="2" fill="#9F1239" opacity="0.86"/></g>
+<text x="397.8" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">25.1Q</text>
+<g class="mark"><title>2025 2Q: 매출 5,002.6억원 / 영업이익률 5.5%</title><rect x="426.1" y="79.6" width="21.0" height="152.4" rx="2" fill="#9F1239" opacity="0.86"/></g>
+<g class="mark"><title>2025 3Q: 매출 6,094.9억원 / 영업이익률 4.8%</title><rect x="464.9" y="46.3" width="21.0" height="185.7" rx="2" fill="#9F1239" opacity="0.86"/></g>
+<text x="475.4" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">25.3Q</text>
+<g class="mark"><title>2025 4Q: 매출 4,977.5억원 / 영업이익률 0.9%</title><rect x="503.7" y="80.4" width="21.0" height="151.6" rx="2" fill="#9F1239" opacity="0.86"/></g>
+<g class="mark"><title>2026 1Q: 매출 4,355.3억원 / 영업이익률 2.7%</title><rect x="542.5" y="99.3" width="21.0" height="132.7" rx="2" fill="#9F1239" opacity="0.86"/></g>
+<text x="553.0" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">26.1Q</text>
+<g class="mark"><title>2026 2Q: 매출 4,211.8억원 / 영업이익률 0.4%</title><rect x="581.3" y="103.7" width="21.0" height="128.3" rx="2" fill="#9F1239" opacity="0.86"/></g>
+<g class="mark"><title>2026 3Q: 매출 5,221.0억원 / 영업이익률 9.4%</title><rect x="620.1" y="73.0" width="21.0" height="159.0" rx="2" fill="#9F1239" opacity="0.86"/></g>
+<text x="630.6" y="250" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">26.3Q</text>
+<path d="M87.4,208.8 L126.2,105.8 L165.0,84.1 L203.8,188.9 L242.6,212.3 L281.4,119.6 L320.2,72.4 L359.0,191.2 L397.8,143.2 L436.6,105.8 L475.4,113.3 L514.2,155.9 L553.0,136.4 L591.8,161.5 L630.6,62.4" fill="none" stroke="#991B1B" stroke-width="2.2"/>
+<g class="mark"><title>2023 1Q 영업이익률: -3.9%</title><circle cx="87.4" cy="208.8" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2023 2Q 영업이익률: 5.5%</title><circle cx="126.2" cy="105.8" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2023 3Q 영업이익률: 7.5%</title><circle cx="165.0" cy="84.1" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2023 4Q 영업이익률: -2.1%</title><circle cx="203.8" cy="188.9" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2024 1Q 영업이익률: -4.2%</title><circle cx="242.6" cy="212.3" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2024 2Q 영업이익률: 4.2%</title><circle cx="281.4" cy="119.6" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2024 3Q 영업이익률: 8.5%</title><circle cx="320.2" cy="72.4" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2024 4Q 영업이익률: -2.3%</title><circle cx="359.0" cy="191.2" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2025 1Q 영업이익률: 2.1%</title><circle cx="397.8" cy="143.2" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2025 2Q 영업이익률: 5.5%</title><circle cx="436.6" cy="105.8" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2025 3Q 영업이익률: 4.8%</title><circle cx="475.4" cy="113.3" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2025 4Q 영업이익률: 0.9%</title><circle cx="514.2" cy="155.9" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2026 1Q 영업이익률: 2.7%</title><circle cx="553.0" cy="136.4" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2026 2Q 영업이익률: 0.4%</title><circle cx="591.8" cy="161.5" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<g class="mark"><title>2026 3Q 영업이익률: 9.4%</title><circle cx="630.6" cy="62.4" r="3.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.2"/></g>
+<line x1="68" y1="266" x2="650" y2="266" stroke="#94A3B8" stroke-opacity="0.4" stroke-width="1"/>
+<text x="68" y="284" font-size="13.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">확인 시점별 현금및현금성자산 · 단기금융상품 (억원)</text>
+<line x1="68" y1="392" x2="650" y2="392" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1"/>
+<line x1="68" y1="292" x2="650" y2="292" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="60" y="396" text-anchor="end" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">0</text>
+<text x="60" y="296" text-anchor="end" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">2,000</text>
+<g class="mark"><title>23.1Q: 연결 현금및현금성자산 827억 원</title><rect x="88.0" y="350.6" width="43.2" height="41.3" rx="2" fill="#0F766E"/></g>
+<text x="109.6" y="344.6" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">827</text>
+<text x="109.6" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">23.1Q</text>
+<g class="mark"><title>FY23: 연결 현금및현금성자산 497억 원</title><rect x="171.1" y="367.1" width="43.2" height="24.9" rx="2" fill="#0F766E"/></g>
+<text x="192.7" y="361.1" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">497</text>
+<text x="192.7" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">FY23</text>
+<g class="mark"><title>24.2Q: 연결 현금및현금성자산 716억 원</title><rect x="254.2" y="356.2" width="43.2" height="35.8" rx="2" fill="#0F766E"/></g>
+<text x="275.9" y="350.2" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">716</text>
+<text x="275.9" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">24.2Q</text>
+<g class="mark"><title>FY24: 연결 현금및현금성자산 230억 원</title><rect x="337.4" y="380.5" width="43.2" height="11.5" rx="2" fill="#0F766E"/></g>
+<text x="359.0" y="374.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">230</text>
+<text x="359.0" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">FY24</text>
+<g class="mark"><title>25.2Q: 2Q25 IR 기준 연결 현금및현금성자산 842억 원</title><rect x="420.5" y="349.9" width="43.2" height="42.1" rx="2" fill="#0F766E"/></g>
+<text x="442.1" y="343.9" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">842</text>
+<text x="442.1" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">25.2Q</text>
+<g class="mark"><title>FY25: 연결 현금및현금성자산 494억 원</title><rect x="503.7" y="367.3" width="43.2" height="24.7" rx="2" fill="#0F766E"/></g>
+<text x="525.3" y="361.3" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">494</text>
+<text x="525.3" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">FY25</text>
+<g class="mark"><title>26.3Q: 큐레보 매각 선수금 유입 후 연결 현금 1,644억 원</title><rect x="586.8" y="309.8" width="43.2" height="82.2" rx="2" fill="#0F766E"/></g>
+<text x="608.4" y="303.8" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A" font-family="IBM Plex Mono, monospace">1,644</text>
+<text x="608.4" y="410" text-anchor="middle" font-size="12.5" fill="#334155" font-family="IBM Plex Mono, monospace">26.3Q</text>
+<text x="68" y="430" font-size="12.5" fill="#334155" font-family="IBM Plex Sans, Noto Sans KR, sans-serif">※ 연결 기준. 3Q26 큐레보(Curevo) 매각 선수금 수취로 현금 1,644억 원 급증. 단기금융상품 세부 잔액은 미확인.</text>
+</svg>
+        <figcaption>단위: 억원, %. 출처: DART 연결공시 추출 CSV, GC녹십자 2Q25·3Q26 IR 자료. 4Q25 순손실(-1,028억)은 영업권 손상차손(약 800억), 3Q26 순이익·현금 급증은 큐레보 매각 선수금 유입 효과.</figcaption>
+      </figure>
+
+      <h3>주가 흐름: 일봉·주봉 MACD 및 RSI 점검</h3>
+      <div class="two-col">
+        <div>
+          <strong>일봉 추세 및 RSI(14) 확인치</strong>
+          <p style="margin-top:6px;">
+            2026년 12월 18일 종가는 <strong>122,000원</strong>(52주 범위 105,900~183,800원)으로, 12월 8일 125,900원 이후 121,100~122,000원 좁은 박스권에서 횡보 중이다.
+            Investing.com 기술분석(2026년 12월 3일 기준)에서 일봉 <strong>RSI(14) 30.2</strong>(매도·과매도 경계권)가 확인됐으며, 이후 횡보 흐름상 여전히 과매도~저점 확인 구간에 머물러 있다.
+          </p>
+        </div>
+        <div>
+          <strong>주봉 추세 및 대조 안내</strong>
+          <p style="margin-top:6px;">
+            52주 고점(183,800원) 대비 약 33.6% 하락한 자리로 주봉 역시 장기 과매도권에서 지지선을 탐색하는 국면이다.
+            실적 턴어라운드와 주가 괴리 해소 여부 및 정확한 주봉 MACD 반전 신호는 아래 네이버증권 차트에서 확인 가능하다.
+          </p>
+        </div>
+      </div>
+      
+    <div class="chart-links">
+      <span class="chart-links-label">네이버증권 주봉 차트 (GC녹십자 · 006280 KOSPI)</span>
+      <div class="chart-links-row">
+        <a href="https://finance.naver.com/item/fchart.naver?code=006280" target="_blank" rel="noopener noreferrer">네이버증권 차트 바로가기 (PC) →</a>
+        <a href="https://m.stock.naver.com/domestic/stock/006280/chart" target="_blank" rel="noopener noreferrer">Npay 증권 모바일 차트 →</a>
+        <a href="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/006280.png" target="_blank" rel="noopener noreferrer">주봉 캔들 차트 이미지 직접 보기 →</a>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!-- 네이버증권 주봉 차트 종합 바로가기 & 출처 -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <div class="wrap">
+    <section class="sec-plain" id="naver-charts">
+      <h2>상장 4개사 네이버증권 주봉 차트 바로가기</h2>
+      <p>아래 링크를 통해 상장 4개사의 실시간 일·주봉 캔들 차트와 MACD·RSI 보조지표를 네이버증권에서 바로 확인할 수 있다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>종목명 (코드)</th>
+              <th>시장</th>
+              <th>네이버증권 차트 (PC)</th>
+              <th>Npay 증권 (모바일)</th>
+              <th>주봉 캔들 이미지</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SK바이오사이언스</strong> (302440)</td>
+              <td>KOSPI</td>
+              <td><a href="https://finance.naver.com/item/fchart.naver?code=302440" target="_blank" rel="noopener noreferrer">차트 열기</a></td>
+              <td><a href="https://m.stock.naver.com/domestic/stock/302440/chart" target="_blank" rel="noopener noreferrer">모바일 차트</a></td>
+              <td><a href="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/302440.png" target="_blank" rel="noopener noreferrer">주봉 PNG</a></td>
+            </tr>
+            <tr>
+              <td><strong>리가켐바이오</strong> (141080)</td>
+              <td>KOSDAQ</td>
+              <td><a href="https://finance.naver.com/item/fchart.naver?code=141080" target="_blank" rel="noopener noreferrer">차트 열기</a></td>
+              <td><a href="https://m.stock.naver.com/domestic/stock/141080/chart" target="_blank" rel="noopener noreferrer">모바일 차트</a></td>
+              <td><a href="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/141080.png" target="_blank" rel="noopener noreferrer">주봉 PNG</a></td>
+            </tr>
+            <tr>
+              <td><strong>경보제약</strong> (214390)</td>
+              <td>KOSPI</td>
+              <td><a href="https://finance.naver.com/item/fchart.naver?code=214390" target="_blank" rel="noopener noreferrer">차트 열기</a></td>
+              <td><a href="https://m.stock.naver.com/domestic/stock/214390/chart" target="_blank" rel="noopener noreferrer">모바일 차트</a></td>
+              <td><a href="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/214390.png" target="_blank" rel="noopener noreferrer">주봉 PNG</a></td>
+            </tr>
+            <tr>
+              <td><strong>GC녹십자</strong> (006280)</td>
+              <td>KOSPI</td>
+              <td><a href="https://finance.naver.com/item/fchart.naver?code=006280" target="_blank" rel="noopener noreferrer">차트 열기</a></td>
+              <td><a href="https://m.stock.naver.com/domestic/stock/006280/chart" target="_blank" rel="noopener noreferrer">모바일 차트</a></td>
+              <td><a href="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/006280.png" target="_blank" rel="noopener noreferrer">주봉 PNG</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec-plain" id="sources">
+      <h2>Sources</h2>
+      <ol class="sources-list">
+        <li>국민성장펀드 승인 공시·보도: <a href="https://www.fsc.go.kr/po010106/86830?srchCtgry=&amp;curPage=&amp;srchKey=&amp;srchText=&amp;srchBeginDt=&amp;srchEndDt=" target="_blank" rel="noopener noreferrer">금융위원회(비티젠 850억)</a>, <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148965438" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑(SK바이오사이언스 3,000억)</a>, <a href="https://www.yna.co.kr/view/AKR20260626025600002" target="_blank" rel="noopener noreferrer">연합뉴스(리가켐바이오 5,000억)</a>, <a href="https://pharm.edaily.co.kr/News/Read?newsId=04096726645552896" target="_blank" rel="noopener noreferrer">팜이데일리(경보제약 200억)</a>, <a href="https://www.biospectator.com/news/view/30284" target="_blank" rel="noopener noreferrer">바이오스펙테이터(GC녹십자 1,700억)</a></li>
+        <li>DART 전자공시시스템 정기보고서 (2023 1Q~2026 3Q): <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000545" target="_blank" rel="noopener noreferrer">SK바이오사이언스 2026 3분기보고서</a>, <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000479" target="_blank" rel="noopener noreferrer">리가켐바이오 2026 3분기보고서</a>, <a href="https://dart.fss.or.kr/dsaf002/viewer.do?rcpNo=20240814004147" target="_blank" rel="noopener noreferrer">경보제약 반기보고서</a></li>
+        <li><a href="https://www.skbioscience.com/kr/ir/financial_01" target="_blank" rel="noopener noreferrer">SK바이오사이언스 공식 IR 재무제표</a> · <a href="https://alphasquare.co.kr/home/stock-summary?code=141080" target="_blank" rel="noopener noreferrer">알파스퀘어 리가켐바이오 연결 재무요약</a> · <a href="https://www.gcbiopharma.com/kor/upload/CAO/C55/202611/2afbeea1-8b77-4ce0-8999-f090ba817dfa.pdf" target="_blank" rel="noopener noreferrer">GC녹십자 3Q26 IR 자료</a></li>
+        <li>기술적 분석 참고: <a href="https://kr.investing.com/equities/sk-bioscience-co-technical" target="_blank" rel="noopener noreferrer">Investing.com SK바이오사이언스</a>, <a href="https://kr.investing.com/equities/kyongbo-pharmaceutical-co-ltd-technical" target="_blank" rel="noopener noreferrer">Investing.com 경보제약</a> 및 네이버증권 차트(2026-12-18 기준).</li>
+      </ol>
+    </section>
+  </div>
+</main>
+</body>
+</html>
