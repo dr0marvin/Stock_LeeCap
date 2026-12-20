@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>국민성장펀드 지원 기업·사업 전체 목록 (2026년 11월 말 기준)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-sans: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: var(--font-sans);
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+
+    <!-- Header / Hero -->
+    <header class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100">
+          2026년 11월 말 기준
+        </span>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
+          금융위원회 기금운용심의회 · 공식 보도자료
+        </span>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
+          7개 분야 · 총 44건
+        </span>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            국민성장펀드 지원 기업·사업 전체 목록
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+            2026년 11월 말 기준 금융위원회 기금운용심의회 및 공식 보도자료(총 44건 개별사업, 누적 승인 32조 4,000억 원 규모)를 통해 외부에 공개된 지원 기업·사업 내역을 분야별로 정리했습니다.
+          </p>
+        </div>
+        <div class="text-left md:text-right shrink-0">
+          <div class="text-xs font-medium text-slate-500 mb-0.5">누적 승인 규모</div>
+          <div class="flex items-baseline md:justify-end gap-1.5">
+            <span class="text-3xl font-bold tracking-tight text-slate-900 tabular-nums">32조 4,000억</span>
+            <span class="text-sm font-semibold text-slate-500">원</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6 pt-6 border-t border-slate-100">
+        <div class="bg-slate-50 rounded-xl p-3.5 sm:p-4">
+          <div class="text-xs font-medium text-slate-500">공개 개별사업</div>
+          <div class="mt-1 text-lg sm:text-xl font-bold text-slate-900 tabular-nums">44건</div>
+          <div class="mt-0.5 text-xs text-slate-500">7개 핵심 산업 분야</div>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-3.5 sm:p-4">
+          <div class="text-xs font-medium text-slate-500">최다 지원 방식</div>
+          <div class="mt-1 text-lg sm:text-xl font-bold text-slate-900 tabular-nums">저리대출 28건</div>
+          <div class="mt-0.5 text-xs text-slate-500">전체 건수의 63.6%</div>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-3.5 sm:p-4">
+          <div class="text-xs font-medium text-slate-500">정책성 블라인드 펀드</div>
+          <div class="mt-1 text-lg sm:text-xl font-bold text-slate-900 tabular-nums">7조 2,000억</div>
+          <div class="mt-0.5 text-xs text-slate-500">연내 조기 결성</div>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-3.5 sm:p-4">
+          <div class="text-xs font-medium text-slate-500">국민참여형 공모펀드</div>
+          <div class="mt-1 text-lg sm:text-xl font-bold text-slate-900 tabular-nums">7,200억 원</div>
+          <div class="mt-0.5 text-xs text-slate-500">개별 기업 명단 비공개</div>
+        </div>
+      </div>
+
+      <!-- Disclosure Notice -->
+      <div class="mt-5 rounded-xl bg-slate-50 border border-slate-200/80 p-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <strong class="font-semibold text-slate-800">공개 범위 안내:</strong>
+        아래 목록은 직접투자, 저리대출, 인프라 투융자, 개별 프로젝트성 펀드로 심의·승인되어 공개된 내역입니다.
+        연내 조기 결성된 정책성 블라인드 펀드(7조 2,000억 원)와 국민참여형 공모펀드(7,200억 원)를 통해 위탁운용사(GP)가 투자하는 개별 기업 명단은
+        비밀유지·공시 시차 등으로 인해 실시간 전체 공개되지 않습니다.
+      </div>
+    </header>
+
+    <!-- Overview Charts -->
+    <section class="bg-indigo-50/65 border border-indigo-200 rounded-2xl p-6 sm:p-8 shadow-sm print-break">
+      <div class="flex items-center gap-2.5 mb-5">
+        <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-700 text-white text-sm font-bold">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
+          </svg>
+        </span>
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">분야별·지원 방식별 분포</h2>
+          <p class="text-xs text-slate-500 mt-0.5">공개된 44건 개별사업 기준 집계 (금액 기준 비중이 아닌 사업 건수 기준)</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="border border-indigo-100 rounded-xl p-4 sm:p-5 bg-white/95">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">분야별 공개 사업 건수</h3>
+              <p class="text-xs text-slate-500 mt-0.5">7개 분야 합계 44건</p>
+            </div>
+            <span class="text-[11px] font-medium text-slate-500 bg-white border border-slate-200 px-2 py-0.5 rounded">단위: 건</span>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="sectorBarChart"></canvas>
+          </div>
+        </div>
+
+        <div class="border border-indigo-100 rounded-xl p-4 sm:p-5 bg-white/95">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">지원 방식별 비중</h3>
+              <p class="text-xs text-slate-500 mt-0.5">직접투자·저리대출·인프라·프로젝트펀드</p>
+            </div>
+            <span class="text-[11px] font-medium text-slate-500 bg-white border border-slate-200 px-2 py-0.5 rounded">단위: 건</span>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="methodDoughnutChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4 no-print">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="기업명, 사업명, 키워드 검색 (예: 반도체, NPU, 해상풍력, ADC, 3,000억)"
+            class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition"
+          >
+        </div>
+        <button
+          type="button"
+          id="resetFilterBtn"
+          class="px-4 py-2.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition shrink-0"
+        >
+          필터 초기화
+        </button>
+      </div>
+
+      <!-- Support Method Chips -->
+      <div class="flex flex-wrap items-center gap-2" id="methodFilterChips">
+        <button type="button" data-method="ALL" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white transition">
+          전체 (44)
+        </button>
+        <button type="button" data-method="직접투자" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">
+          직접투자 (6)
+        </button>
+        <button type="button" data-method="직접투자 + 저리대출" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 transition">
+          직접투자 + 저리대출 (1)
+        </button>
+        <button type="button" data-method="저리대출" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">
+          저리대출 (28)
+        </button>
+        <button type="button" data-method="인프라 투융자" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
+          인프라 투융자 (6)
+        </button>
+        <button type="button" data-method="간접투자(프로젝트펀드)" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+          간접투자(프로젝트펀드) (3)
+        </button>
+      </div>
+
+      <!-- Quick jump & count -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+        <div class="flex flex-wrap gap-1.5" id="sectorNavLinks"></div>
+        <span class="text-slate-500 tabular-nums">표시 중: <strong id="visibleCount" class="text-slate-900">44</strong> / 44건</span>
+      </div>
+    </section>
+
+    <!-- Dynamic Sector Sections Container -->
+    <main id="sectorsContainer" class="space-y-6"></main>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden bg-white border border-slate-200 rounded-2xl p-10 text-center">
+      <p class="text-sm font-semibold text-slate-700">검색 조건과 일치하는 기업·사업이 없습니다.</p>
+      <p class="text-xs text-slate-500 mt-1">검색어를 줄이거나 지원 방식 필터를 초기화해 보세요.</p>
+    </div>
+
+    <!-- 2027 Expansion Notice -->
+    <section class="bg-amber-50/80 border border-amber-200 rounded-2xl p-6 sm:p-8 shadow-sm print-break">
+      <div class="flex items-start gap-3">
+        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-amber-500 text-white shrink-0 mt-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>
+          </svg>
+        </span>
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-amber-950">2027년 확대 예정 사항</h2>
+          <p class="mt-1.5 text-sm sm:text-base text-amber-900/90 leading-relaxed">
+            2027년부터 국민성장펀드 연간 승인 목표가 <strong class="font-bold text-amber-950 tabular-nums">40조 원</strong>(총 <strong class="font-bold text-amber-950 tabular-nums">200조 원</strong> 규모 확대)으로 늘어나며,
+            지원 대상 산업에 <strong class="font-bold text-amber-950">우주항공·양자</strong> 분야가 새롭게 추가될 예정입니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-400 pb-4">
+      본 HTML 문서는 제공된 2026년 11월 말 기준 국민성장펀드 공개 자료(총 44건 개별사업, 누적 승인 32조 4,000억 원 규모)를 바탕으로 정리되었습니다.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const sectors = [
+        {
+          id: 'sector-1',
+          num: 1,
+          shortName: 'AI·데이터센터',
+          title: 'AI·데이터센터·AI 반도체',
+          entityCol: '기업·사업명',
+          theme: {
+            bg: 'bg-sky-50/80',
+            border: 'border-sky-200',
+            badgeBg: 'bg-sky-700',
+            countBadge: 'bg-sky-100 text-sky-800',
+            tableBorder: 'border-sky-100'
+          },
+          items: [
+            { name: '리벨리온', method: '직접투자', desc: 'AI 반도체(NPU) 개발 및 사업 확장' },
+            { name: '업스테이지', method: '직접투자', desc: '생성형 AI 모델·솔루션 고도화' },
+            { name: '퓨리오사AI', method: '직접투자', desc: "2세대 NPU '레니게이드' 양산 및 3세대 개발", note: '총 8,000억 내외 / 기금 3,700억' },
+            { name: '현대차그룹 (HMG AI 팩토리)', method: '직접투자 + 저리대출', desc: '새만금 프로젝트 GPU 2만 장 도입 등 피지컬 AI 인프라 구축', note: '약 2조 2,000억' },
+            { name: '네이버', method: '저리대출', desc: 'AI 인프라·기술 관련 투자' },
+            { name: '국가AI 컴퓨팅센터', method: '인프라 투융자', desc: '국가 AI 컴퓨팅 인프라 구축' },
+            { name: '스마일게이트 데이터센터', method: '인프라 투융자', desc: '경기 고양시(문봉·식사동) 데이터센터 2곳 건설', note: '기금 5,000억' },
+            { name: '근우', method: '저리대출', desc: '충북 음성 AI 데이터센터용 배전반 생산 역량 확충', note: '200억' }
+          ]
+        },
+        {
+          id: 'sector-2',
+          num: 2,
+          shortName: '반도체·소부장',
+          title: '반도체·소부장·디스플레이',
+          entityCol: '기업명',
+          theme: {
+            bg: 'bg-indigo-50/65',
+            border: 'border-indigo-200',
+            badgeBg: 'bg-indigo-700',
+            countBadge: 'bg-indigo-100 text-indigo-800',
+            tableBorder: 'border-indigo-100'
+          },
+          items: [
+            { name: '삼성전자', method: '저리대출', desc: '반도체 생산·설비 투자' },
+            { name: '㈜두산', method: '저리대출', desc: '증평·김천·김제 고성능 동박적층판(CCL) 설비 증설 및 용인 R&D센터', note: '5,300억 / 기금 4,300억' },
+            { name: '피에스케이', method: '저리대출', desc: '반도체 전공정 장비 설비 확대', note: '1,400억 / 기금 1,200억' },
+            { name: 'TKG솔믹스', method: '저리대출', desc: '반도체 식각공정용 실리콘(Si) 소재 부품 생산시설 증설', note: '1,000억' },
+            { name: '하나마이크론', method: '저리대출', desc: '시스템 반도체 테스트 공장 건설', note: '500억' },
+            { name: '피케이씨', method: '저리대출', desc: '반도체 식각공정용 고순도(99.999%) 염소가스 설비 증설', note: '120억' },
+            { name: '두산테스나', method: '저리대출', desc: '반도체 테스트 관련 설비 투자' },
+            { name: '샘씨엔에스', method: '저리대출', desc: '반도체 테스트용 부품 관련 투자' },
+            { name: '후성', method: '저리대출', desc: '반도체용 특수가스·소재 관련 투자' },
+            { name: '심텍', method: '저리대출', desc: '반도체 패키지 기판 관련 투자' },
+            { name: '테크윙', method: '저리대출', desc: '반도체 검사장비 관련 투자' },
+            { name: 'LG디스플레이', method: '저리대출', desc: '디스플레이 설비·기술 투자' }
+          ]
+        },
+        {
+          id: 'sector-3',
+          num: 3,
+          shortName: '바이오·제약',
+          title: '바이오·제약·백신',
+          entityCol: '기업명',
+          theme: {
+            bg: 'bg-rose-50/70',
+            border: 'border-rose-200',
+            badgeBg: 'bg-rose-600',
+            countBadge: 'bg-rose-100 text-rose-800',
+            tableBorder: 'border-rose-100'
+          },
+          items: [
+            { name: '리가켐바이오', method: '직접투자', desc: '자체 파이프라인 후기 임상 및 차세대 ADC 플랫폼 R&D', note: '총 5,000억 / 기금 2,500억' },
+            { name: 'SK바이오사이언스', method: '저리대출', desc: '21가 폐렴구균 백신(GBP410) 글로벌 임상 3상 및 안동공장 증설', note: '3,000억' },
+            { name: 'GC녹십자', method: '저리대출', desc: '차세대 피하주사형 면역글로불린(20% SCIG) 혈액제제 개발', note: '1,700억' },
+            { name: '비티젠', subName: '구 에스티젠바이오', method: '저리대출', desc: '바이오의약품 위탁생산(CMO/CDMO) 역량 강화', note: '850억' },
+            { name: '경보제약', method: '저리대출', desc: '충남 ADC 전용 생산설비 신축', note: '200억 / 총 투자 406억' }
+          ]
+        },
+        {
+          id: 'sector-4',
+          num: 4,
+          shortName: '이차전지·미래차',
+          title: '이차전지·미래차(모빌리티)',
+          entityCol: '기업명',
+          theme: {
+            bg: 'bg-amber-50/65',
+            border: 'border-amber-200',
+            badgeBg: 'bg-amber-600',
+            countBadge: 'bg-amber-100 text-amber-800',
+            tableBorder: 'border-amber-100'
+          },
+          items: [
+            { name: 'LG에너지솔루션', method: '저리대출', desc: '충북 청주 차세대 이차전지 생산공장 구축', note: '3,000억' },
+            { name: '엘앤에프플러스', method: '저리대출', desc: '대구 달성군 LFP(리튬인산철) 양극재 공장 구축', note: '2,200억' },
+            { name: '이수스페셜티케미컬', method: '저리대출', desc: '이차전지 소재 관련 투자' },
+            { name: '퓨처그라프', method: '저리대출', desc: '이차전지 소재(음극재 등) 관련 투자' },
+            { name: '㈜화신', method: '저리대출', desc: '경북 전기차 배터리팩케이스 제조라인 증설(AI 팩토리)', note: '250억' },
+            { name: '㈜삼동', method: '저리대출', desc: '경북 친환경차 구동모터용 소형각선 생산시설 증축', note: '100억' }
+          ]
+        },
+        {
+          id: 'sector-5',
+          num: 5,
+          shortName: '로봇·항공·방산',
+          title: '로봇·정밀기계·항공·방산',
+          entityCol: '기업명',
+          theme: {
+            bg: 'bg-violet-50/70',
+            border: 'border-violet-200',
+            badgeBg: 'bg-violet-700',
+            countBadge: 'bg-violet-100 text-violet-800',
+            tableBorder: 'border-violet-100'
+          },
+          items: [
+            { name: '대한항공', method: '저리대출', desc: '무인항공 자율주행(AI Pilot)·도심항공교통(UAM) R&D센터', note: '1조 1,000억 / 기금 6,500억' },
+            { name: '원익로보틱스', method: '직접투자', desc: '고성능 로봇핸드·AMMR·산업용 휴머노이드', note: '총 3,500억 / 기금 1,500억' },
+            { name: '디엔솔루션즈', method: '저리대출', desc: '정밀공작기계 AX(제조업 AI 전환) 고도화 R&D센터' },
+            { name: '㈜코넥', method: '저리대출', desc: '휴머노이드용 경량구조 프레임 양산라인 구축' },
+            { name: 'LIG D&A', method: '간접투자(프로젝트펀드)', desc: '방산 분야 투자' }
+          ]
+        },
+        {
+          id: 'sector-6',
+          num: 6,
+          shortName: '에너지·인프라',
+          title: '에너지·전력·인프라',
+          entityCol: '기업·사업명',
+          theme: {
+            bg: 'bg-emerald-50/75',
+            border: 'border-emerald-200',
+            badgeBg: 'bg-emerald-600',
+            countBadge: 'bg-emerald-100 text-emerald-800',
+            tableBorder: 'border-emerald-100'
+          },
+          items: [
+            { name: 'HD하이드로젠', method: '직접투자', desc: '고체산화물연료전지(SOFC)·수전해(SOEC) 개발·제조', note: '4,000억' },
+            { name: 'LS전선', method: '저리대출', desc: '전력·케이블 인프라 관련 투자' },
+            { name: '해남 태양광 발전사업', subName: '한국남동발전·모아미래도·한아건설', method: '인프라 투융자', desc: '국내 최대(400MW) 염해 간척지 태양광 건설', note: '기금 1,000억 / 총 6,846억' },
+            { name: '신안우이 해상풍력', method: '인프라 투융자', desc: '대규모 해상풍력 발전 인프라 구축' },
+            { name: '야월 해상풍력', method: '인프라 투융자', desc: '국산 터빈 활용 대규모 해상풍력 발전사업' },
+            { name: '영양 육상풍력', method: '인프라 투융자', desc: '육상풍력 발전 인프라 구축' }
+          ]
+        },
+        {
+          id: 'sector-7',
+          num: 7,
+          shortName: '콘텐츠·게임',
+          title: '콘텐츠·게임',
+          entityCol: '기업명',
+          theme: {
+            bg: 'bg-cyan-50/70',
+            border: 'border-cyan-200',
+            badgeBg: 'bg-cyan-700',
+            countBadge: 'bg-cyan-100 text-cyan-800',
+            tableBorder: 'border-cyan-100'
+          },
+          items: [
+            { name: 'CJ포디플렉스', method: '간접투자(프로젝트펀드)', desc: '콘텐츠테크 및 관련 생태계 성장 지원' },
+            { name: '엔엑스쓰리게임즈', method: '간접투자(프로젝트펀드)', desc: '차세대 게임 IP 개발·글로벌 진출', note: '총 950억 / 기금 400억, ATU파트너스 운용' }
+          ]
+        }
+      ];
+
+      const methodBadgeStyle = {
+        '직접투자': 'bg-blue-50 text-blue-700 border-blue-200',
+        '직접투자 + 저리대출': 'bg-purple-50 text-purple-700 border-purple-200',
+        '저리대출': 'bg-slate-100 text-slate-700 border-slate-200',
+        '인프라 투융자': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        '간접투자(프로젝트펀드)': 'bg-amber-50 text-amber-800 border-amber-200'
+      };
+
+      let activeMethod = 'ALL';
+      let searchQuery = '';
+
+      const container = document.getElementById('sectorsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const visibleCountEl = document.getElementById('visibleCount');
+      const navLinksEl = document.getElementById('sectorNavLinks');
+      const searchInput = document.getElementById('searchInput');
+      const resetBtn = document.getElementById('resetFilterBtn');
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderQuickLinks() {
+        navLinksEl.innerHTML = sectors.map(s =>
+          `<a href="#${s.id}" class="px-2 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition font-medium">${s.num}. ${escapeHtml(s.shortName)}</a>`
+        ).join('');
+      }
+
+      function renderSectors() {
+        const q = searchQuery.trim().toLowerCase();
+        let totalVisible = 0;
+        let html = '';
+
+        sectors.forEach(sector => {
+          const filtered = sector.items.filter(item => {
+            const matchMethod = activeMethod === 'ALL' || item.method === activeMethod;
+            if (!matchMethod) return false;
+            if (!q) return true;
+            const hay = [item.name, item.subName || '', item.method, item.desc, item.note || '', sector.title].join(' ').toLowerCase();
+            return hay.includes(q);
+          });
+
+          if (filtered.length === 0) return;
+          totalVisible += filtered.length;
+
+          const rowsHtml = filtered.map(item => {
+            const badgeClass = methodBadgeStyle[item.method] || 'bg-slate-100 text-slate-700 border-slate-200';
+            const subHtml = item.subName
+              ? `<span class="block text-xs font-normal text-slate-500 mt-0.5">(${escapeHtml(item.subName)})</span>`
+              : '';
+            const noteHtml = item.note
+              ? `<span class="inline-block ml-1 text-xs font-medium text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded tabular-nums">${escapeHtml(item.note)}</span>`
+              : '';
+
+            return `
+              <tr class="hover:bg-slate-50/75 transition">
+                <td class="px-4 py-3 font-semibold text-slate-900 align-top">
+                  ${escapeHtml(item.name)}${subHtml}
+                </td>
+                <td class="px-4 py-3 align-top whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeClass}">
+                    ${escapeHtml(item.method)}
+                  </span>
+                </td>
+                <td class="px-4 py-3 text-slate-700 leading-relaxed align-top">
+                  ${escapeHtml(item.desc)}${noteHtml}
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+          html += `
+            <section id="${sector.id}" class="${sector.theme.bg} border ${sector.theme.border} rounded-2xl p-6 sm:p-8 shadow-sm scroll-mt-6 print-break">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2.5">
+                  <span class="flex items-center justify-center w-7 h-7 rounded-lg ${sector.theme.badgeBg} text-white text-sm font-bold">${sector.num}</span>
+                  <h2 class="text-lg sm:text-xl font-bold text-slate-900">${escapeHtml(sector.title)}</h2>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${sector.theme.countBadge} tabular-nums">
+                  ${filtered.length}건
+                </span>
+              </div>
+
+              <div class="overflow-x-auto border ${sector.theme.tableBorder} rounded-xl bg-white">
+                <table class="w-full text-sm text-left border-collapse min-w-[600px]">
+                  <thead class="bg-slate-50 text-slate-600 text-xs font-semibold border-b border-slate-200">
+                    <tr>
+                      <th class="px-4 py-3 w-52">${escapeHtml(sector.entityCol)}</th>
+                      <th class="px-4 py-3 w-44">지원 방식</th>
+                      <th class="px-4 py-3">주요 사업 및 지원 내용</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${rowsHtml}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          `;
+        });
+
+        container.innerHTML = html;
+        visibleCountEl.textContent = String(totalVisible);
+        emptyState.classList.toggle('hidden', totalVisible > 0);
+      }
+
+      // Filter chip events
+      const chipBtns = document.querySelectorAll('.filter-chip');
+      function updateChipStyles() {
+        chipBtns.forEach(btn => {
+          const method = btn.dataset.method;
+          const isActive = method === activeMethod;
+          if (isActive) {
+            btn.className = 'filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white border border-slate-900 transition';
+          } else {
+            const base = {
+              'ALL': 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200',
+              '직접투자': 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100',
+              '직접투자 + 저리대출': 'bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-100',
+              '저리대출': 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200',
+              '인프라 투융자': 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100',
+              '간접투자(프로젝트펀드)': 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'
+            }[method];
+            btn.className = `filter-chip px-3 py-1.5 rounded-full text-xs font-semibold border transition ${base}`;
+          }
+        });
+      }
+
+      chipBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeMethod = btn.dataset.method;
+          updateChipStyles();
+          renderSectors();
+        });
+      });
+
+      searchInput.addEventListener('input', e => {
+        searchQuery = e.target.value;
+        renderSectors();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        activeMethod = 'ALL';
+        searchQuery = '';
+        searchInput.value = '';
+        updateChipStyles();
+        renderSectors();
+      });
+
+      renderQuickLinks();
+      renderSectors();
+
+      // Charts
+      Chart.defaults.font.family = "'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif";
+      Chart.defaults.color = '#64748b';
+
+      const sectorCtx = document.getElementById('sectorBarChart');
+      if (sectorCtx) {
+        new Chart(sectorCtx, {
+          type: 'bar',
+          data: {
+            labels: sectors.map(s => s.shortName),
+            datasets: [{
+              label: '공개 사업 건수',
+              data: sectors.map(s => s.items.length),
+              backgroundColor: [
+                '#0369a1',
+                '#4338ca',
+                '#e11d48',
+                '#d97706',
+                '#6d28d9',
+                '#059669',
+                '#0e7490'
+              ],
+              borderRadius: 6,
+              barPercentage: 0.62
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                padding: 10,
+                cornerRadius: 8,
+                callbacks: {
+                  label: ctx => ` ${ctx.parsed.x}건`
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                suggestedMax: 14,
+                ticks: { stepSize: 2, font: { size: 11 } },
+                grid: { color: 'rgba(226, 232, 240, 0.8)' }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { font: { size: 11.5, weight: '500' }, color: '#334155' }
+              }
+            }
+          }
+        });
+      }
+
+      const methodCounts = {};
+      sectors.forEach(s => s.items.forEach(i => {
+        methodCounts[i.method] = (methodCounts[i.method] || 0) + 1;
+      }));
+
+      const methodOrder = [
+        '저리대출',
+        '직접투자',
+        '인프라 투융자',
+        '간접투자(프로젝트펀드)',
+        '직접투자 + 저리대출'
+      ];
+
+      const methodCtx = document.getElementById('methodDoughnutChart');
+      if (methodCtx) {
+        new Chart(methodCtx, {
+          type: 'doughnut',
+          data: {
+            labels: methodOrder,
+            datasets: [{
+              data: methodOrder.map(m => methodCounts[m] || 0),
+              backgroundColor: [
+                '#64748b',
+                '#2563eb',
+                '#10b981',
+                '#f59e0b',
+                '#9333ea'
+              ],
+              borderWidth: 2,
+              borderColor: '#ffffff'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '58%',
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: {
+                  usePointStyle: true,
+                  boxWidth: 8,
+                  padding: 12,
+                  font: { size: 11 }
+                }
+              },
+              tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                padding: 10,
+                cornerRadius: 8,
+                callbacks: {
+                  label: ctx => {
+                    const val = ctx.parsed;
+                    const pct = ((val / 44) * 100).toFixed(1);
+                    return ` ${ctx.label}: ${val}건 (${pct}%)`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
