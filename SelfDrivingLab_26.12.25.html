@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자율실험실(SDL) 산업·글로벌 4사·국내 생태계 분석 발표자료</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-sans: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    }
+    body {
+      font-family: var(--font-sans);
+      background-color: #eef2f6;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .slide-card {
+      background: #ffffff;
+      border: 1px solid #dbe2ea;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      display: none;
+      flex-direction: column;
+      min-height: 620px;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-card.active { display: flex; }
+    body.scroll-mode .slide-card {
+      display: flex;
+      margin-bottom: 2rem;
+    }
+    body.scroll-mode #slide-footer-nav { display: none; }
+    .slide-accent-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 55%, #0d9488 100%);
+      width: 100%;
+    }
+    .cover-bg {
+      background: radial-gradient(circle at 85% 20%, rgba(13, 148, 136, 0.22), transparent 42%),
+                  radial-gradient(circle at 15% 85%, rgba(37, 99, 235, 0.28), transparent 48%),
+                  linear-gradient(135deg, #0b132b 0%, #172554 58%, #0f172a 100%);
+    }
+    .table-clean th {
+      background-color: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: -0.01em;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 2px solid #cbd5e1;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .table-clean td {
+      padding: 0.58rem 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.82rem;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .table-clean tbody tr:hover { background-color: #f8fafc; }
+    .pill-btn.active {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+    @media print {
+      body { background: #ffffff !important; }
+      #top-toolbar, #slide-footer-nav, #toc-drawer, #sources-modal { display: none !important; }
+      main { padding: 0 !important; max-width: 100% !important; }
+      .slide-card {
+        display: flex !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 0 !important;
+        margin-bottom: 0 !important;
+        page-break-after: always;
+        break-after: page;
+        min-height: 92vh;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Toolbar -->
+  <header id="top-toolbar" class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-5 py-2.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="btn-toc" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold shrink-0 transition" aria-label="목차 열기">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>목차</span>
+        </button>
+        <div class="hidden sm:flex items-center gap-2 truncate">
+          <span class="px-2 py-0.5 rounded bg-blue-950 text-white text-[11px] font-bold tracking-wide">SDL REPORT</span>
+          <span class="text-xs font-semibold text-slate-700 truncate">자율실험실 산업·기업·생태계 분석</span>
+        </div>
+      </div>
+
+      <!-- Section Jump Pills (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="섹션 이동">
+        <button type="button" data-jump="1" data-sec="intro" class="pill-btn px-2.5 py-1 rounded-full border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">1. SDL 서론</button>
+        <button type="button" data-jump="3" data-sec="global" class="pill-btn px-2.5 py-1 rounded-full border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">2. 글로벌 4사</button>
+        <button type="button" data-jump="12" data-sec="compare" class="pill-btn px-2.5 py-1 rounded-full border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">3. SHARE vs K-CELL</button>
+        <button type="button" data-jump="14" data-sec="kcell" class="pill-btn px-2.5 py-1 rounded-full border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">4. K-CELL 기업</button>
+        <button type="button" data-jump="19" data-sec="domestic" class="pill-btn px-2.5 py-1 rounded-full border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">5. 국내 상장사</button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-view-toggle" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+          전체 스크롤
+        </button>
+        <button id="btn-sources" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+          출처
+        </button>
+        <button id="btn-print" type="button" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+          인쇄/PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Slides Container -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <section class="slide-card active cover-bg text-white border-0" data-index="0" data-section="cover" data-title="표지 — 자율실험실(SDL) 산업·기업·생태계 분석">
+      <div class="p-7 sm:p-12 flex-1 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-teal-300">
+            <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+            SELF-DRIVING LAB (SDL) EXECUTIVE BRIEFING
+          </span>
+          <span class="text-xs font-medium text-slate-300 tabular-nums">기준일: 2026년 12월 · 총 22장</span>
+        </div>
+
+        <div class="my-8">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+            자율실험실(SDL) 산업 구조와<br>
+            <span class="text-teal-300">글로벌·국내 핵심 기업</span> 분석
+          </h1>
+          <p class="mt-4 text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+            AI 오케스트레이션·로보틱스·자동화 계측이 결합된 폐루프(Closed-loop) 연구 패러다임을 정리하고, 글로벌 선도 4사 실적, 국내 양대 거점(SHARE Hub·K-CELL) 및 주요 상장사의 기술·재무 체력 비교
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <button type="button" data-jump="1" class="text-left p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition">
+            <div class="text-[11px] font-bold text-teal-300">PART 01 · p.2–3</div>
+            <div class="mt-1 text-sm font-bold text-white">자율실험실 서론</div>
+            <div class="mt-0.5 text-[11px] text-slate-300">폐루프 정의 · 5대 핵심 조건</div>
+          </button>
+          <button type="button" data-jump="3" class="text-left p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition">
+            <div class="text-[11px] font-bold text-teal-300">PART 02 · p.4–12</div>
+            <div class="mt-1 text-sm font-bold text-white">글로벌 4대 기업</div>
+            <div class="mt-0.5 text-[11px] text-slate-300">TMO · XtalPi · Insilico · DNA</div>
+          </button>
+          <button type="button" data-jump="12" class="text-left p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition">
+            <div class="text-[11px] font-bold text-teal-300">PART 03 · p.13–14</div>
+            <div class="mt-1 text-sm font-bold text-white">SHARE Hub vs K-CELL</div>
+            <div class="mt-0.5 text-[11px] text-slate-300">글로벌 산학 vs 국산 범용 SDL</div>
+          </button>
+          <button type="button" data-jump="14" class="text-left p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition">
+            <div class="text-[11px] font-bold text-teal-300">PART 04 · p.15–19</div>
+            <div class="mt-1 text-sm font-bold text-white">K-CELL 관련 기업</div>
+            <div class="mt-0.5 text-[11px] text-slate-300">입셀·로봇앤드·셀틱스·파크</div>
+          </button>
+          <button type="button" data-jump="19" class="text-left p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition">
+            <div class="text-[11px] font-bold text-teal-300">PART 05 · p.20–22</div>
+            <div class="mt-1 text-sm font-bold text-white">국내 SDL 상장사</div>
+            <div class="mt-0.5 text-[11px] text-slate-300">5사 실적 비교 및 투자 관점</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: INTRO 1/2 ==================== -->
+    <section class="slide-card" data-index="1" data-section="intro" data-title="1-1. 자율실험실(SDL)의 정의와 폐루프 생태계">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Part 1 · 자율실험실 서론 (1/2)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">자율실험실(SDL): AI·로봇·분석이 결합된 '폐루프' 생태계</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">02 / 22</span>
+        </div>
+
+        <p class="mt-4 text-sm text-slate-700 bg-slate-50 border-l-4 border-blue-700 px-4 py-3 rounded-r-lg leading-relaxed">
+          <strong class="text-slate-900">자율실험실(SDL, Self-Driving Lab)</strong>은 단순히 로봇 팔이 정해진 실험을 반복하는 자동화(Automation)와 달리,
+          <strong>AI가 실험을 설계하고 → 로봇이 수행하며 → 분석 장비가 결과를 읽어 → AI가 다음 실험을 스스로 결정</strong>하는
+          <strong class="text-blue-800">'폐루프(Closed-loop)' 생태계</strong>
+        </p>
+
+        <!-- Closed-Loop Visual Diagram -->
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-4 gap-3 items-stretch">
+          <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-blue-700 text-white text-[11px] font-bold">STEP 01 · 뇌</span>
+              <span class="text-blue-700 font-extrabold text-lg">→</span>
+            </div>
+            <div class="mt-3">
+              <div class="font-bold text-slate-900 text-sm">AI 실험 설계</div>
+              <p class="text-xs text-slate-600 mt-1">가설 수립 및 최적 실험 조건·파라미터 자율 설계</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-teal-700 text-white text-[11px] font-bold">STEP 02 · 손</span>
+              <span class="text-teal-700 font-extrabold text-lg">→</span>
+            </div>
+            <div class="mt-3">
+              <div class="font-bold text-slate-900 text-sm">로보틱스 수행</div>
+              <p class="text-xs text-slate-600 mt-1">액체·분말 분주, 합성·배양 및 시료 자동 이송</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-indigo-700 text-white text-[11px] font-bold">STEP 03 · 눈</span>
+              <span class="text-indigo-700 font-extrabold text-lg">→</span>
+            </div>
+            <div class="mt-3">
+              <div class="font-bold text-slate-900 text-sm">자동 분석·계측</div>
+              <p class="text-xs text-slate-600 mt-1">실시간 물성·세포·화합물 측정 및 즉각 디지털화</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 text-white border border-slate-800 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-teal-500 text-slate-950 text-[11px] font-bold">STEP 04 · 루프</span>
+              <span class="text-teal-400 font-extrabold text-lg">↺</span>
+            </div>
+            <div class="mt-3">
+              <div class="font-bold text-white text-sm">실시간 피드백 결정</div>
+              <p class="text-xs text-slate-300 mt-1">결과 학습 후 사람의 대기 없이 차기 실험 자동 결정</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Bottom Insight Boxes -->
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
+          <div class="p-4 rounded-xl border border-slate-200 bg-white flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                <h3 class="text-sm font-bold text-slate-900">자동화(Automation)와 자율화(Autonomy)의 차이</h3>
+              </div>
+              <p class="mt-2.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                기존 연구실 자동화는 <strong>장비·운영 SW·AI가 분절</strong>되어 있어 중간 결과를 사람이 직접 해석해야 했습니다.
+                진짜 자율실험실이 되려면 <strong>표준화된 프로토콜과 실시간 피드백 루프</strong>를 통해 실험 중간의
+                <strong class="text-blue-800">의사결정 지연(Human Latency)</strong>을 제거해야 합니다.
+              </p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px]">
+              <div class="bg-slate-50 rounded p-2"><span class="font-bold text-slate-500">기존 자동화:</span> 정해진 프로토콜 반복 · 중간 인간 해석 필수</div>
+              <div class="bg-blue-50 rounded p-2"><span class="font-bold text-blue-800">자율실험실:</span> 장비·SW·AI 통합 · 무지연 폐루프 반복</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/50 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
+                <h3 class="text-sm font-bold text-slate-900">실무적 선결 과제</h3>
+              </div>
+              <ul class="mt-2.5 space-y-2 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                <li class="flex gap-2">
+                  <span class="font-bold text-amber-700">1.</span>
+                  <span><strong>과거 데이터 정제·표준화 선행:</strong> 고가의 하드웨어 도입 전에 내부 과거 실험 데이터의 정제와 표준화가 반드시 먼저 이루어져야 합니다.</span>
+                </li>
+                <li class="flex gap-2">
+                  <span class="font-bold text-amber-700">2.</span>
+                  <span><strong>목적에 맞는 AI 자율화 수준 설정:</strong> 표준 베이지안 최적화(BO) 방식은 사전에 정해진 파라미터·워크플로우 안에서만 작동하기 쉬우므로, 연구 목적에 적합한 자율화 단계를 설계해야 합니다.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: INTRO 2/2 (TABLE) ==================== -->
+    <section class="slide-card" data-index="2" data-section="intro" data-title="1-2. 자율실험실 구축을 위한 5대 핵심 조건">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Part 1 · 자율실험실 서론 (2/2)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">자율실험실에 필요한 핵심 조건: 4대 축 + 규제·품질 대응</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">03 / 22</span>
+        </div>
+
+        <p class="mt-3 text-sm text-slate-600">
+          성공적인 자율실험실 구축을 위해서는 <strong>하드웨어 · AI · 데이터 · 규제</strong> 네 가지 축이 동시에 충족되어야 합니다.
+        </p>
+
+        <div class="mt-4 overflow-x-auto flex-1">
+          <table class="w-full table-clean border border-slate-200 rounded-lg overflow-hidden">
+            <thead>
+              <tr>
+                <th class="w-1/4">구분</th>
+                <th class="w-1/3">핵심 조건</th>
+                <th>주요 요소 및 기술</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold text-blue-900 bg-blue-50/40">
+                  <span class="inline-block px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[11px] mr-1">뇌</span>
+                  AI 오케스트레이션 (뇌)
+                </td>
+                <td class="font-semibold text-slate-800">실험 결과 해석 및 다음 조건 자율 설계</td>
+                <td class="text-slate-700">능동 학습(Active Learning), 베이지안 최적화(Bayesian Optimization), 생성형 AI, LLM 에이전트</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-teal-900 bg-teal-50/40">
+                  <span class="inline-block px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[11px] mr-1">손</span>
+                  로보틱스 하드웨어 (손)
+                </td>
+                <td class="font-semibold text-slate-800">마이크로리터~밀리그램 단위 정밀 합성·이송</td>
+                <td class="text-slate-700">자동 액체·분말 분주기(Liquid/Powder Handler), 연속 흐름 반응기, 다축 로봇 암·트랙</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-indigo-900 bg-indigo-50/40">
+                  <span class="inline-block px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] mr-1">눈</span>
+                  자동화 분석·계측 (눈)
+                </td>
+                <td class="font-semibold text-slate-800">실시간 물성·결과 측정 및 즉각 디지털화</td>
+                <td class="text-slate-700">HPLC, 질량분석기(MS), NMR, 분광기, 라이브셀 이미징 등 통합 분석 스위트</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-900 bg-slate-100/70">
+                  <span class="inline-block px-2 py-0.5 rounded bg-slate-200 text-slate-800 text-[11px] mr-1">신경망</span>
+                  데이터·SW 표준화
+                </td>
+                <td class="font-semibold text-slate-800">이종 장비·AI 간 매끄러운 연동</td>
+                <td class="text-slate-700">공통 데이터·메타데이터 표준 및 통신 규약(SiLA 등), 모듈형 플러그 앤 플레이 구조</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-amber-900 bg-amber-50/50">
+                  <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] mr-1">거버넌스</span>
+                  규제·품질 대응 (제약·바이오)
+                </td>
+                <td class="font-semibold text-slate-800">의사결정 투명성 및 데이터 무결성</td>
+                <td class="text-slate-700">감사 추적(Audit Trail), GMP·밸리데이션 초기 설계 반영(AI 지속 학습에 따른 불투명성 통제)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-4 p-3.5 rounded-xl bg-slate-900 text-slate-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span><strong class="text-teal-300">핵심 시사점:</strong> 단일 장비의 성능보다 <strong>표준 통신 규약(SiLA 등)·데이터 파이프라인·GMP 감사 추적</strong>이 통합될 때 비로소 상업적 제약·바이오 SDL로 작동합니다.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: THERMO FISHER 1/2 ==================== -->
+    <section class="slide-card" data-index="3" data-section="global" data-title="2-1. 써모피셔 사이언티픽 — 사업 분야 & SDL 전략">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Part 2 · 글로벌 4대 기업 분석 — 써모피셔 (1/2)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">써모피셔 사이언티픽 (NYSE: TMO) — 글로벌 최강 '장비·인프라' 공급자</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">04 / 22</span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+          <!-- 4 Official Segments -->
+          <div class="lg:col-span-7 flex flex-col gap-2.5">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wide">4대 공식 사업 분야 (Reportable Segments)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1">
+              <div class="p-3.5 rounded-xl border border-blue-200 bg-blue-50/40">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm text-blue-950">Life Sciences Solutions</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">마진 1위</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">시약·바이오프로세싱 소모품·유전체/세포분석 장비. FY25 매출 $10.37B, 세그먼트 마진 <strong>36.3%</strong>의 핵심 이익 엔진.</p>
+              </div>
+              <div class="p-3.5 rounded-xl border border-teal-200 bg-teal-50/40">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm text-teal-950">Analytical Instruments</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800">SDL 계측 핵심</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">질량분석기(MS)·크로마토그래피·전자현미경(TEM/FIB-SEM) 등 정밀 계측 장비. FY25 매출 $7.55B, 마진 <strong>23.0%</strong>.</p>
+              </div>
+              <div class="p-3.5 rounded-xl border border-indigo-200 bg-indigo-50/40">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm text-indigo-950">Specialty Diagnostics</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">포트폴리오 정예화</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">면역·이식·임상 진단 키트 및 시스템. 2026 Q3 미생물학 사업부 매각($1.075B)으로 9M26 마진 <strong>28.7%</strong> 상승.</p>
+              </div>
+              <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm text-slate-900">Lab Products &amp; Biopharma Services</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-800">매출 54%</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">실험실 장비·유통·CDMO(Patheon)·CRO(PPD)·임상데이터(Clario). FY25 매출 $23.98B, 마진 <strong>14.0%</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SDL & AI Strategy -->
+          <div class="lg:col-span-5 p-4 rounded-xl bg-slate-900 text-white flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold text-teal-300 uppercase tracking-wide">SDL · AI · 자동화 전략 (2025–2026)</div>
+              <ul class="mt-3 space-y-2.5 text-xs text-slate-200 leading-relaxed">
+                <li><strong class="text-white">자동화 SW·로봇 스택:</strong> <code class="text-teal-300">Momentum™</code> 스케줄링·데이터 통합 SW + <code class="text-teal-300">Orbitor™ RS2 / Spinnaker</code> 마이크로플레이트 로봇.</li>
+                <li><strong class="text-white">자율 계측(Lab-to-Fab):</strong> AI 이미지 분석·로봇·TEM을 통합한 <code class="text-teal-300">Vulcan™ Automated Lab</code>(2025.03) 및 <code class="text-teal-300">Optis™ FIB-SEM</code>(2026.11 다수 설치).</li>
+                <li><strong class="text-white">글로벌 AI 동맹:</strong> <strong>NVIDIA</strong>(2026.01, DGX Spark·NeMo·BioNeMo 기반 Lab-in-the-loop) 및 <strong>OpenAI</strong>(2025.10, 임상·운영 AI) 협업.</li>
+                <li><strong class="text-white">데이터·한국 거점 확장:</strong> 임상 엔드포인트 데이터 기업 <strong>Clario</strong> $8.875B 인수 완료(2026.03) 및 2026 Q3 <strong>한국 AI-Automation Innovation Center</strong>·KAIST SHARE Hub MOU 체결.</li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-3 border-t border-white/15 text-[11px] text-slate-300">
+              <strong class="text-teal-300">포지션:</strong> 연 $445억+ 설치 기반 위에 AI·로봇을 얹는 <strong>'곡괭이와 삽(Picks &amp; Shovels)'</strong> 절대 강자
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: THERMO FISHER 2/2 ==================== -->
+    <section class="slide-card" data-index="4" data-section="global" data-title="2-2. 써모피셔 — 사업 분야별 매출·영업이익 분석">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Part 2 · 글로벌 4대 기업 분석 — 써모피셔 (2/2)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">써모피셔 사업부별 매출·영업이익 분석 (FY2024–9M 2026)</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">05 / 22</span>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">FY2025 연결 매출</div>
+            <div class="text-lg font-extrabold text-slate-900 tabular-nums">$44,556M</div>
+            <div class="text-[11px] font-semibold text-emerald-700">+3.9% YoY (9M26 +8.6%)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">FY2025 조정 영업이익</div>
+            <div class="text-lg font-extrabold text-blue-900 tabular-nums">$10,109M</div>
+            <div class="text-[11px] font-semibold text-blue-700">조정 마진 22.7% (9M26 23.1%)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">FY2025 GAAP 영업이익</div>
+            <div class="text-lg font-extrabold text-slate-900 tabular-nums">$7,746M</div>
+            <div class="text-[11px] font-semibold text-slate-600">GAAP 마진 17.4% (9M26 17.7%)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">9M 2026 잉여현금흐름</div>
+            <div class="text-lg font-extrabold text-teal-800 tabular-nums">$4,618M</div>
+            <div class="text-[11px] font-semibold text-slate-600">FY25 FCF $6,337M</div>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 items-start">
+          <div class="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-3">
+            <div class="text-xs font-bold text-slate-700 mb-2">FY2025 사업부별 매출($M) vs 영업이익률(%)</div>
+            <div class="relative h-56">
+              <canvas id="chart-tmo"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 overflow-x-auto">
+            <table class="w-full table-clean border border-slate-200 rounded-lg overflow-hidden tabular-nums">
+              <thead>
+                <tr>
+                  <th>사업부 (USD $M)</th>
+                  <th class="text-right">FY25 매출</th>
+                  <th class="text-right">FY25 영업이익</th>
+                  <th class="text-right">FY25 마진</th>
+                  <th class="text-right">9M26 매출 (YoY)</th>
+                  <th class="text-right">9M26 마진</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-slate-900">Life Sciences Solutions</td>
+                  <td class="text-right">$10,374</td>
+                  <td class="text-right font-semibold text-blue-900">$3,768</td>
+                  <td class="text-right font-bold text-emerald-700">36.3%</td>
+                  <td class="text-right">$8,170 (+10.0%)</td>
+                  <td class="text-right font-bold text-emerald-700">36.9%</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-slate-900">Analytical Instruments</td>
+                  <td class="text-right">$7,554</td>
+                  <td class="text-right font-semibold text-blue-900">$1,736</td>
+                  <td class="text-right">23.0%</td>
+                  <td class="text-right">$5,564 (+4.2%)</td>
+                  <td class="text-right">23.7%</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-slate-900">Specialty Diagnostics</td>
+                  <td class="text-right">$4,676</td>
+                  <td class="text-right font-semibold text-blue-900">$1,256</td>
+                  <td class="text-right">26.9%</td>
+                  <td class="text-right">$3,445 (-0.3%)</td>
+                  <td class="text-right font-bold text-emerald-700">28.7%</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-slate-900">Lab Products &amp; Biopharma</td>
+                  <td class="text-right">$23,984</td>
+                  <td class="text-right font-semibold text-blue-900">$3,350</td>
+                  <td class="text-right">14.0%</td>
+                  <td class="text-right">$19,592 (+11.3%)</td>
+                  <td class="text-right">14.2%</td>
+                </tr>
+                <tr class="bg-slate-50 text-slate-500">
+                  <td>내부거래 제거 (Eliminations)</td>
+                  <td class="text-right">$(2,033)</td>
+                  <td class="text-right">—</td>
+                  <td class="text-right">—</td>
+                  <td class="text-right">$(1,635)</td>
+                  <td class="text-right">—</td>
+                </tr>
+                <tr class="bg-blue-50/70 font-bold">
+                  <td>세그먼트 합계 (조정 영업이익)</td>
+                  <td class="text-right">$44,556</td>
+                  <td class="text-right text-blue-900">$10,109</td>
+                  <td class="text-right text-blue-900">22.7%</td>
+                  <td class="text-right">$35,136 (+8.6%)</td>
+                  <td class="text-right text-blue-900">23.1%</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="mt-2 text-[11px] text-slate-500 leading-relaxed">
+              *GAAP 브리지(FY25): 세그먼트 합계 $10,109M에서 인수 무형자산 상각 $(1,730M), 구조조정 $(362M), 기타 조정 $(271M) 차감 시 GAAP 영업이익 <strong>$7,746M (17.4%)</strong>. 출처: SEC 8-K Ex.99.1 (2026.01.29 / 2026.10.21).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: XTALPI 1/2 ==================== -->
+    <section class="slide-card" data-index="5" data-section="global" data-title="2-3. 엑스탈파이 (XtalPi) — 사업 분야 & SDL 전략">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Part 2 · 글로벌 4대 기업 분석 — 엑스탈파이 (1/2)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">엑스탈파이 (HKEX: 2228.HK) — 양자물리·AI·로봇 기반 L4 자율실험실 선도</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">06 / 22</span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+          <div class="lg:col-span-6 flex flex-col gap-3">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wide">2대 공식 사업 분야 (FY2025 개편 기준)</div>
+            <div class="p-4 rounded-xl border border-blue-200 bg-blue-50/40 flex-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-base text-blue-950">① Drug Discovery Solutions</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">FY25 매출 67.0%</span>
+              </div>
+              <p class="text-xs text-slate-700 mt-2 leading-relaxed">
+                AI·양자물리 시뮬레이션(XtalFold, SureRoute 등)과 웻랩 검증을 결합한 신약 후보물질 발굴 및 공동개발. 선급금·마일스톤·로열티 기반의 고마진 수익 모델.
+              </p>
+              <div class="mt-2.5 text-[11px] text-blue-900 bg-white/80 rounded-lg p-2.5 border border-blue-100">
+                <strong>대표 딜:</strong> 2025.08 <strong>DoveTree Medicines</strong>와 최대 <strong>$5.99B</strong> 규모 AI 신약 공동개발 계약 (선급금 $51M H1 25 인식 + 2차 $19M H1 26 수령).
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl border border-teal-200 bg-teal-50/40 flex-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-base text-teal-950">② AI4S Intelligent Solutions</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800">H1 26 +136.4% YoY</span>
+              </div>
+              <p class="text-xs text-slate-700 mt-2 leading-relaxed">
+                구 <em>Intelligent Robotics Solutions</em>. AI4S 자율 로봇 실험실 구축·판매 및 지능형 R&amp;D 서비스. 제약 외 신소재·정밀화학·에너지·화장품으로 급속 확장 중.
+              </p>
+              <div class="mt-2.5 text-[11px] text-teal-900 bg-white/80 rounded-lg p-2.5 border border-teal-100">
+                <strong>한국 진출:</strong> 2026.12.16 <strong>JW홀딩스</strong>와 국내 5년 독점 판매 파트너십 체결 (자율 합성 실험실·분석장비·AI SW 패키지 공급).
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 p-5 rounded-xl bg-slate-900 text-white flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold text-teal-300 uppercase tracking-wide">Physical AI + Scientific AI 풀스택 역량</div>
+              <div class="mt-3 space-y-3 text-xs text-slate-200 leading-relaxed">
+                <div class="p-3 rounded-lg bg-white/10 border border-white/10">
+                  <div class="font-bold text-white">L4 자율실험실 (Genius Agent)</div>
+                  <p class="mt-1 text-slate-300">Agentic HTE(고속 스크리닝) · Agentic Synthesis(자율 합성) · 자동 제형 워크스테이션을 통합. JW중외제약에 국내 최초 약 100시간 무인 가동 알고리즘 기반 CMC 자동 합성 시스템 구축.</p>
+                </div>
+                <div class="p-3 rounded-lg bg-white/10 border border-white/10">
+                  <div class="font-bold text-white">독자 파운데이션 모델</div>
+                  <p class="mt-1 text-slate-300">역합성 AI <strong>SureRoute</strong>(환각률 4.6%, Top-1 정확도 74.3%), 단백질 구조·설계 <strong>XtalFold / XenProT</strong> 등 과학 특화 AI 모델 보유.</p>
+                </div>
+                <div class="p-3 rounded-lg bg-white/10 border border-white/10">
+                  <div class="font-bold text-white">압도적 유동성 및 글로벌 고객</div>
+                  <p class="mt-1 text-slate-300">2026.06 말 총 현금성 자산 <strong>RMB 86.7억 위안</strong> (CB 발행 포함). BASF 제형 안정성 자동화(2026.02), Pierre Fabre 항암(2026.11), A*STAR 신소재 협업.</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-white/15 text-[11px] text-slate-300">
+              2024.06 홍콩거래소 Chapter 18C 1호 상장 · 선전·베이징·상하이·보스턴 R&amp;D 거점 운영
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: XTALPI 2/2 ==================== -->
+    <section class="slide-card" data-index="6" data-section="global" data-title="2-4. 엑스탈파이 — 사업 분야별 매출·영업이익 분석">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Part 2 · 글로벌 4대 기업 분석 — 엑스탈파이 (2/2)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">엑스탈파이 사업부별 매출·영업이익 분석 (FY2024–H1 2026)</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">07 / 22</span>
+        </div>
+
+        <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">FY2025 연결 매출</div>
+            <div class="text-lg font-extrabold text-slate-900 tabular-nums">RMB 802.6M</div>
+            <div class="text-[11px] font-semibold text-emerald-700">+201.2% YoY (FY24 266.4M)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">H1 2026 AI4S 매출 비중</div>
+            <div class="text-lg font-extrabold text-teal-800 tabular-nums">49.2%</div>
+            <div class="text-[11px] font-semibold text-teal-700">RMB 193.5M (+136.4% YoY)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="text-[11px] font-semibold text-amber-800">FY25 보고 vs 핵심 영업이익</div>
+            <div class="text-lg font-extrabold text-amber-900 tabular-nums">+55.2M / -509.7M</div>
+            <div class="text-[11px] font-semibold text-amber-700">FVTPL 평가이익 514.6M 영향</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">보유 현금 (2026.06)</div>
+            <div class="text-lg font-extrabold text-blue-900 tabular-nums">RMB 8,671M</div>
+            <div class="text-[11px] font-semibold text-slate-600">H1 26 R&amp;D 367.8M (+66%)</div>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 items-start">
+          <div class="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-3">
+            <div class="text-xs font-bold text-slate-700 mb-2">사업부별 매출 추이 (RMB 백만)</div>
+            <div class="relative h-56">
+              <canvas id="chart-xtalpi"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <div class="overflow-x-auto">
+              <table class="w-full table-clean border border-slate-200 rounded-lg overflow-hidden tabular-nums">
+                <thead>
+                  <tr>
+                    <th>구분 (RMB 백만)</th>
+                    <th class="text-right">FY2024</th>
+                    <th class="text-right">FY2025</th>
+                    <th class="text-right">H1 2025</th>
+                    <th class="text-right">H1 2026 (YoY)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-bold text-slate-900">Drug Discovery Solutions 매출</td>
+                    <td class="text-right">103.7</td>
+                    <td class="text-right font-semibold text-blue-900">537.9</td>
+                    <td class="text-right">435.2</td>
+                    <td class="text-right">200.1 (-54.0%)</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-slate-900">AI4S Intelligent Solutions 매출</td>
+                    <td class="text-right">162.8</td>
+                    <td class="text-right font-semibold text-teal-800">264.7</td>
+                    <td class="text-right">81.9</td>
+                    <td class="text-right font-bold text-teal-700">193.5 (+136.4%)</td>
+                  </tr>
+                  <tr class="bg-slate-50 font-bold">
+                    <td>연결 총매출</td>
+                    <td class="text-right">266.4</td>
+                    <td class="text-right">802.6</td>
+                    <td class="text-right">517.1</td>
+                    <td class="text-right">393.6 (-23.9%)</td>
+                  </tr>
+                  <tr>
+                    <td>연결 매출총이익 (마진%)</td>
+                    <td class="text-right">123.4 (46.3%)</td>
+                    <td class="text-right">559.2 (69.7%)</td>
+                    <td class="text-right">435.1 (84.1%)</td>
+                    <td class="text-right">225.8 (57.4%)</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold">연결 보고 영업이익/(손실)</td>
+                    <td class="text-right text-rose-600">(684.2)</td>
+                    <td class="text-right text-emerald-700 font-bold">+55.2</td>
+                    <td class="text-right text-emerald-700">+32.7</td>
+                    <td class="text-right text-rose-600 font-bold">(254.2)</td>
+                  </tr>
+                  <tr class="bg-amber-50/50">
+                    <td class="font-semibold text-amber-900">핵심 영업손실 (기타손익 제외)</td>
+                    <td class="text-right text-rose-700">(784.9)</td>
+                    <td class="text-right text-rose-700">(509.7)</td>
+                    <td class="text-right text-rose-700">(35.6)</td>
+                    <td class="text-right text-rose-700">(403.2)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+              <strong class="text-slate-900">공시 구조 및 실적의 질 진단:</strong> HKEX 공시상 <strong>사업부별 매출만 분리 공시</strong>하며 원가·영업이익은 연결 기준만 제공합니다. FY25 보고 영업이익 흑자는 FVTPL 금융자산 평가이익(RMB 514.6M) 덕분이며, H1 26에는 AI4S 하드웨어 비중 확대(49.2%)와 R&amp;D 급증(+66%)으로 마진(57.4%) 및 영업손실이 조정되었습니다. (단일 고객 DoveTree 비중: FY25 45.5%, H1 26 32.9%).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: INSILICO 1/2 ==================== -->
+    <section class="slide-card" data-index="7" data-section="global" data-title="2-5. 인실리코 메디슨 — 사업 분야 & SDL 전략">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Part 2 · 글로벌 4대 기업 분석 — 인실리코 메디슨 (1/2)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">인실리코 메디슨 (HKEX: 3696.HK) — 생성형 AI 신약개발의 임상·수익화 검증</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">08 / 22</span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+          <div class="lg:col-span-6 flex flex-col gap-2.5">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wide">3대 매출 영역 (IFRS 8 단일 영업부문 내 세분화)</div>
+            <div class="p-3.5 rounded-xl border border-blue-200 bg-blue-50/40">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-blue-950">① Drug Discovery &amp; Pipeline Development</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">H1 26 매출 97.0%</span>
+              </div>
+              <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                자체 AI로 발굴한 전임상·임상 파이프라인의 기술수출(Out-licensing) 선급금·마일스톤 및 공동연구. 고마진(연결 GPM 81.5~90.3%) 핵심 수익원.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-teal-200 bg-teal-50/40">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-teal-950">② Software Solution (Pharma.AI SaaS)</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800">FY25 $4.91M (+23.8%)</span>
+              </div>
+              <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                타깃 발굴(PandaOmics)·분자 생성(Chemistry42)·임상 예측(inClinico)·연구 작성(Science42:DORA) 구독 라이선스. 고성장이나 아직 전체 매출 비중은 2.5%(H1 26)~8.7%(FY25).
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-slate-900">③ Other Discovery (비제약 응용)</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700">FY25 $2.49M</span>
+              </div>
+              <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                지속가능 소재·농업·영양·수의학 등 비제약 영역 생성형 AI 적용 프로젝트.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 p-5 rounded-xl bg-slate-900 text-white flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold text-teal-300 uppercase tracking-wide">Pharma.AI + Life Star 자율실험실 &amp; 2026 마일스톤</div>
+              <ul class="mt-3 space-y-2.5 text-xs text-slate-200 leading-relaxed">
+                <li><strong class="text-white">홍콩 IPO 완료:</strong> 2025년 12월 30일 HKEX 메인보드 상장(<code class="text-teal-300">3696.HK</code>). 2026.06 말 현금·운용자산 약 <strong>$585M</strong>, 은행 차입금 0%.</li>
+                <li><strong class="text-white">Life Star / Life Star 2 자동화 랩:</strong> 타깃 검증·바이오마커 분석·세포 실험을 자동화해 Pharma.AI로 학습 데이터를 환류하는 내부 SDL 운영.</li>
+                <li><strong class="text-white">임상 3상 진입:</strong> 대표 IPF(특발성 폐섬유증) 신약 <strong>Rentosertib (ISM001-055)</strong>이 2026년 7월 중국 임상 3상(~320명) 개시. 총 10개 임상 파이프라인 가동.</li>
+                <li><strong class="text-white">2026년 대형 BD 러시 (연간 $7.3B TCV):</strong> <strong>SK바이오팜</strong>($2.5B+ CNS), <strong>Servier</strong>($888M 항암, 2026.10 첫 마일스톤 달성), <strong>Takeda</strong>(~$600M) 등 글로벌 빅파마 대형 딜 연달아 성사.</li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-3 border-t border-white/15 text-[11px] text-slate-300">
+              <strong class="text-teal-300">포지션:</strong> SDL을 외부 판매보다 <strong>자체 고부가 신약 파이프라인 가속·기술수출</strong>에 집중하는 AI 바이오텍 선두주자
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: INSILICO 2/2 ==================== -->
+    <section class="slide-card" data-index="8" data-section="global" data-title="2-6. 인실리코 메디슨 — 사업 분야별 매출·영업이익 분석">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Part 2 · 글로벌 4대 기업 분석 — 인실리코 메디슨 (2/2)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">인실리코 메디슨 매출 유형별·영업이익 분석 (FY2024–H1 2026)</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">09 / 22</span>
+        </div>
+
+        <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-[11px] font-semibold text-emerald-800">H1 2026 연결 매출</div>
+            <div class="text-lg font-extrabold text-emerald-950 tabular-nums">$106.30M</div>
+            <div class="text-[11px] font-semibold text-emerald-700">+287.2% YoY (FY25 $56.24M)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">H1 2026 매출총이익률</div>
+            <div class="text-lg font-extrabold text-blue-900 tabular-nums">90.3%</div>
+            <div class="text-[11px] font-semibold text-slate-600">FY25 81.5% / FY24 90.4%</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-[11px] font-semibold text-emerald-800">H1 2026 핵심 영업이익</div>
+            <div class="text-lg font-extrabold text-emerald-900 tabular-nums">+$28.27M</div>
+            <div class="text-[11px] font-semibold text-emerald-700">FY25 $(65.26M) → 흑자 전환</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">H1 2026 조정 순이익</div>
+            <div class="text-lg font-extrabold text-slate-900 tabular-nums">+$51.23M</div>
+            <div class="text-[11px] font-semibold text-slate-600">IFRS 순이익 +$35.54M</div>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 items-start">
+          <div class="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-3">
+            <div class="text-xs font-bold text-slate-700 mb-2">매출 및 핵심 영업이익 추이 (USD 백만)</div>
+            <div class="relative h-56">
+              <canvas id="chart-insilico"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <div class="overflow-x-auto">
+              <table class="w-full table-clean border border-slate-200 rounded-lg overflow-hidden tabular-nums">
+                <thead>
+                  <tr>
+                    <th>구분 (USD $M)</th>
+                    <th class="text-right">FY2024</th>
+                    <th class="text-right">FY2025</th>
+                    <th class="text-right">H1 2025</th>
+                    <th class="text-right">H1 2026 (YoY)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-bold text-slate-900">Drug Discovery &amp; Pipeline Dev</td>
+                    <td class="text-right">$79.73</td>
+                    <td class="text-right">$48.84</td>
+                    <td class="text-right">$23.91</td>
+                    <td class="text-right font-bold text-emerald-700">$103.13 (+331.3%)</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-slate-900">Software Solution (Pharma.AI)</td>
+                    <td class="text-right">$3.97</td>
+                    <td class="text-right">$4.91</td>
+                    <td class="text-right">$2.02</td>
+                    <td class="text-right">$2.70 (+33.6%)</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-slate-900">Other Discovery</td>
+                    <td class="text-right">$2.13</td>
+                    <td class="text-right">$2.49</td>
+                    <td class="text-right">$1.53</td>
+                    <td class="text-right">$0.48 (-68.9%)</td>
+                  </tr>
+                  <tr class="bg-slate-50 font-bold">
+                    <td>연결 총매출</td>
+                    <td class="text-right">$85.83</td>
+                    <td class="text-right">$56.24</td>
+                    <td class="text-right">$27.46</td>
+                    <td class="text-right">$106.30 (+287.2%)</td>
+                  </tr>
+                  <tr>
+                    <td>연결 매출총이익 (마진%)</td>
+                    <td class="text-right">$77.58 (90.4%)</td>
+                    <td class="text-right">$45.85 (81.5%)</td>
+                    <td class="text-right">$23.02 (83.8%)</td>
+                    <td class="text-right">$95.97 (90.3%)</td>
+                  </tr>
+                  <tr class="bg-emerald-50/60 font-bold">
+                    <td>핵심 영업이익/(손실) (연결)</td>
+                    <td class="text-right text-rose-600">$(37.51)</td>
+                    <td class="text-right text-rose-600">$(65.26)</td>
+                    <td class="text-right text-rose-600">$(24.43)</td>
+                    <td class="text-right text-emerald-700">+$28.27</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+              <strong class="text-slate-900">공시 구조 및 수익성 진단:</strong> IFRS 8상 <strong>단일 영업부문</strong>으로 유형별 매출만 공시합니다. FY25 순손실($(352.3M))은 상장 전 우선주(CRPS) 공정가치 평가손실($(296.7M)) 영향이었으며, H1 26에는 대형 BD 선급금 유입으로 <strong>순수 본업 영업이익 흑자(+$28.3M)</strong>를 달성했습니다. 단, 딜 시점에 따른 실적 변동성과 임상 3상 R&amp;D 비용 증가 관리가 핵심입니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: GINKGO 1/2 ==================== -->
+    <section class="slide-card" data-index="9" data-section="global" data-title="2-7. 깅코 바이오웍스 — 사업 분야 & 자율실험실 전환">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Part 2 · 글로벌 4대 기업 분석 — 깅코 바이오웍스 (1/2)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">깅코 바이오웍스 (NYSE: DNA) — 바이오시큐리티 매각 후 '순수 자율실험실' 올인</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">10 / 22</span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+          <div class="lg:col-span-6 flex flex-col gap-3">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wide">사업 구조 재편 (2026년 4월 3일 기점)</div>
+            <div class="p-4 rounded-xl border border-teal-200 bg-teal-50/40">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-teal-950">① Cell Engineering (계속사업 · 단일 부문)</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800">핵심 집중</span>
+              </div>
+              <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                기존 수동 파운드리·벤치 중심 구조에서 탈피해 <strong>단일 통합 자율실험실 플랫폼</strong>으로 재편. 내부적으로는 ① 자율실험실 장비 판매와 ② 클라우드 랩/데이터 서비스의 양대 오퍼링으로 상용화.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-100/70">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-slate-600 line-through">② Biosecurity (Canopy &amp; Horizon)</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700">2026.04 매각 완료</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                FY24 $53.1M → FY25 $37.4M(-29.5%)로 축소되던 비핵심 바이오안보 부문을 2026년 4월 3일 투자자 컨소시엄에 매각 완료(중단사업 분류).
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+              <strong>강도 높은 구조조정:</strong> 2024.06 착수한 인력·거점 통폐합으로 연 <strong>$250M 비용 절감</strong> 목표를 2025.08 조기 달성(9M26 구조조정 비용 $0).
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 p-5 rounded-xl bg-slate-900 text-white flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold text-teal-300 uppercase tracking-wide">자율실험실 2대 핵심 오퍼링 (2026년 현황)</div>
+              <div class="mt-3 space-y-3 text-xs text-slate-200 leading-relaxed">
+                <div class="p-3.5 rounded-lg bg-white/10 border border-white/10">
+                  <div class="font-bold text-white">1. Autonomous Labs Equipment (RAC + Catalyst SW)</div>
+                  <p class="mt-1 text-slate-300">모듈형 재구성 자동화 카트(<strong>RAC</strong>)와 통합 제어 SW(<strong>Catalyst</strong>)를 고객사에 직접 구축. 2026 Q3 <strong>Novo(노보)</strong>에 첫 빅파마 납품 성사, 미 국립연구소 <strong>PNNL $47M</strong>(97개 장비 통합), <strong>ARPA-H $17.5M</strong>, NSF PCL 테스트베드 수주.</p>
+                </div>
+                <div class="p-3.5 rounded-lg bg-white/10 border border-white/10">
+                  <div class="font-bold text-white">2. Cloud Lab Services (Nebula &amp; Ginkgo Datapoints)</div>
+                  <p class="mt-1 text-slate-300">보스턴에 <strong>100+ RAC</strong> 기반 24/7 무인 클라우드 랩(<strong>Nebula</strong>) 가동. 초저가 자동화 데이터 상품(<strong>ADME-One</strong> 화합물당 $199 vs 기존 CRO $1,000~5,000+), <strong>OpenAI GPT-5</strong> 무세포 단백질 합성 협업(+40% 성능), <strong>Lilly TuneLab</strong>·Amazon 연동.</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-white/15 text-[11px] text-slate-300">
+              <strong class="text-teal-300">포지션:</strong> 미국 연방정부 SDL 투자(NSF·ARPA-H)와 빅파마 AI 학습 데이터 수요를 겨냥한 <strong>하드웨어+클라우드 랩 전환기</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: GINKGO 2/2 ==================== -->
+    <section class="slide-card" data-index="10" data-section="global" data-title="2-8. 깅코 바이오웍스 — 사업 분야별 매출·영업이익 분석">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Part 2 · 글로벌 4대 기업 분석 — 깅코 바이오웍스 (2/2)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">깅코 바이오웍스 사업부별 매출·영업손실 분석 (FY2024–9M 2026)</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">11 / 22</span>
+        </div>
+
+        <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">FY25 / 9M26(계속) 매출</div>
+            <div class="text-lg font-extrabold text-slate-900 tabular-nums">$170.2M / $67.3M</div>
+            <div class="text-[11px] font-semibold text-rose-600">9M26 -36.9% YoY</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">Cell Eng 세그먼트 손실</div>
+            <div class="text-lg font-extrabold text-rose-700 tabular-nums">$(95.5M) → $(58.8M)</div>
+            <div class="text-[11px] font-semibold text-emerald-700">FY24 $(218.6M) 대비 대폭 축소</div>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="text-[11px] font-semibold text-amber-800">유휴 부동산 유지비 부담</div>
+            <div class="text-lg font-extrabold text-amber-900 tabular-nums">$44.1M (9M26)</div>
+            <div class="text-[11px] font-semibold text-amber-700">FY25 $53.7M · 장기리스 $397M</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">보유 현금 (2026.09)</div>
+            <div class="text-lg font-extrabold text-blue-900 tabular-nums">$285.4M</div>
+            <div class="text-[11px] font-semibold text-slate-600">무차입 · FY26 소진 가이던스 $125~150M</div>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 items-start">
+          <div class="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-3">
+            <div class="text-xs font-bold text-slate-700 mb-2">사업부별 매출 &amp; 세그먼트 영업손실 (USD 백만)</div>
+            <div class="relative h-56">
+              <canvas id="chart-ginkgo"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <div class="overflow-x-auto">
+              <table class="w-full table-clean border border-slate-200 rounded-lg overflow-hidden tabular-nums">
+                <thead>
+                  <tr>
+                    <th>구분 (USD $M)</th>
+                    <th class="text-right">FY2024</th>
+                    <th class="text-right">FY2025</th>
+                    <th class="text-right">9M25 (계속)</th>
+                    <th class="text-right">9M26 (계속)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-bold text-slate-900">Cell Engineering 매출</td>
+                    <td class="text-right">$173.97</td>
+                    <td class="text-right">$132.75</td>
+                    <td class="text-right">$106.74</td>
+                    <td class="text-right font-semibold">$67.34 (-36.9%)</td>
+                  </tr>
+                  <tr>
+                    <td class="text-slate-600">Cell Engineering 영업손실</td>
+                    <td class="text-right text-rose-600">$(218.57)</td>
+                    <td class="text-right text-rose-600">$(95.53)</td>
+                    <td class="text-right text-rose-600">$(83.32)</td>
+                    <td class="text-right text-rose-600 font-semibold">$(58.77)</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-slate-500">Biosecurity 매출 (매각)</td>
+                    <td class="text-right text-slate-500">$53.07</td>
+                    <td class="text-right text-slate-500">$37.41</td>
+                    <td class="text-right text-slate-400">중단사업</td>
+                    <td class="text-right text-slate-400">중단사업</td>
+                  </tr>
+                  <tr>
+                    <td class="text-slate-500">Biosecurity 영업손실</td>
+                    <td class="text-right text-slate-500">$(30.62)</td>
+                    <td class="text-right text-slate-500">$(18.93)</td>
+                    <td class="text-right text-slate-400">—</td>
+                    <td class="text-right text-slate-400">—</td>
+                  </tr>
+                  <tr class="bg-slate-50 font-bold">
+                    <td>연결 GAAP 영업손실</td>
+                    <td class="text-right text-rose-700">$(559.76)</td>
+                    <td class="text-right text-rose-700">$(315.28)</td>
+                    <td class="text-right text-rose-700">$(221.44)</td>
+                    <td class="text-right text-rose-700">$(173.56)</td>
+                  </tr>
+                  <tr class="bg-blue-50/50 font-semibold">
+                    <td>조정 EBITDA (Non-GAAP)</td>
+                    <td class="text-right text-rose-700">$(293.31)</td>
+                    <td class="text-right text-rose-700">$(167.03)</td>
+                    <td class="text-right text-rose-700">$(122.30)</td>
+                    <td class="text-right text-rose-700">$(100.80)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+              <strong class="text-slate-900">리스크 및 관전 포인트:</strong> 비용 절감으로 세그먼트 손실을 절반 이하로 줄였으나, 구형 프로그램 정리로 매출이 감소세이며 <strong>유휴 실험실 리스 비용($44.1M/9M26)</strong>이 GAAP 흑자 전환의 발목을 잡고 있습니다. 현금($285.4M) 소진 전 <strong>Novo·PNNL급 RAC 장비 수주와 Datapoints 매출의 본격 반등</strong>이 생존의 열쇠입니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: GLOBAL 4 COMPARISON ==================== -->
+    <section class="slide-card" data-index="11" data-section="global" data-title="2-9. 글로벌 4대 SDL 기업 종합 비교">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Part 2 · 글로벌 4대 기업 종합 정리</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">글로벌 4대 SDL 기업 비즈니스 모델 · 수익성 비교 매트릭스</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">12 / 22</span>
+        </div>
+
+        <div class="mt-4 overflow-x-auto flex-1">
+          <table class="w-full table-clean border border-slate-200 rounded-lg overflow-hidden">
+            <thead>
+              <tr>
+                <th>기업 (티커)</th>
+                <th>SDL 비즈니스 모델</th>
+                <th>최근 연간 / 최신 반기·누적 매출</th>
+                <th>영업이익 / 수익성 구조</th>
+                <th>핵심 강점 &amp; 리스크</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold text-blue-950">써모피셔<br><span class="text-[11px] text-slate-500 font-normal">NYSE: TMO</span></td>
+                <td>글로벌 계측장비·소모품·CDMO + AI/자동화 턴키 인프라</td>
+                <td class="tabular-nums">FY25 <strong>$44,556M</strong><br>9M26 <strong>$35,136M</strong> (+8.6%)</td>
+                <td class="tabular-nums">FY25 조정 OP <strong>$10,109M (22.7%)</strong><br>GAAP OP $7,746M (17.4%)</td>
+                <td><span class="text-emerald-700 font-semibold">강점:</span> 전 부문 흑자·압도적 설치기반<br><span class="text-rose-700 font-semibold">리스크:</span> 장비 투자 경기 민감도·M&amp;A 상각</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-teal-950">엑스탈파이<br><span class="text-[11px] text-slate-500 font-normal">HKEX: 2228.HK</span></td>
+                <td>신약 공동개발(라이선싱) + AI4S 자율 로봇 실험실 판매</td>
+                <td class="tabular-nums">FY25 <strong>RMB 802.6M</strong> (+201%)<br>H1 26 <strong>RMB 393.6M</strong></td>
+                <td class="tabular-nums">FY25 보고 OP +55.2M (평가익)<br>핵심 OP <strong>(509.7M)</strong> / H1 26 (403.2M)</td>
+                <td><span class="text-emerald-700 font-semibold">강점:</span> AI4S +136% 급성장·현금 RMB 86.7억<br><span class="text-rose-700 font-semibold">리스크:</span> 단일 고객 집중·본업 적자 지속</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-indigo-950">인실리코<br><span class="text-[11px] text-slate-500 font-normal">HKEX: 3696.HK</span></td>
+                <td>생성형 AI(Pharma.AI) + Life Star 내부 SDL 기반 신약 기술수출</td>
+                <td class="tabular-nums">FY25 <strong>$56.24M</strong><br>H1 26 <strong>$106.30M</strong> (+287%)</td>
+                <td class="tabular-nums">FY25 핵심 OP $(65.26M)<br>H1 26 <strong>+$28.27M 흑자 전환</strong></td>
+                <td><span class="text-emerald-700 font-semibold">강점:</span> GPM 90%·임상 3상·대형 BD 검증<br><span class="text-rose-700 font-semibold">리스크:</span> 딜 시점 변동성·SaaS 비중 소규모</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-900">깅코 바이오웍스<br><span class="text-[11px] text-slate-500 font-normal">NYSE: DNA</span></td>
+                <td>모듈형 자율실험실(RAC) 판매 + 클라우드 랩(Datapoints)</td>
+                <td class="tabular-nums">FY25 <strong>$170.16M</strong><br>9M26 <strong>$67.34M</strong> (-36.9%)</td>
+                <td class="tabular-nums">FY25 GAAP OP $(315.3M)<br>9M26 <strong>$(173.6M)</strong> (Adj.EBITDA -100.8M)</td>
+                <td><span class="text-emerald-700 font-semibold">강점:</span> Novo·PNNL 수주·비용 $250M 절감<br><span class="text-rose-700 font-semibold">리스크:</span> 매출 감소·유휴 리스($44M/9M26)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
+            <div class="font-bold text-blue-900">1. 인프라 공급의 확실한 현금흐름</div>
+            <p class="mt-1 text-slate-700">써모피셔는 SDL 전환이 가속화될수록 분석장비·소모품 수요가 확대되는 가장 안정적인 수혜 구조입니다.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="font-bold text-emerald-900">2. 신약 라이선싱이 빠른 흑자 경로</div>
+            <p class="mt-1 text-slate-700">인실리코는 순수 SW/로봇 판매보다 자체 AI·SDL로 만든 임상 파이프라인의 기술수출로 먼저 본업 흑자를 입증했습니다.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="font-bold text-amber-900">3. 하드웨어·클라우드 랩의 스케일 과제</div>
+            <p class="mt-1 text-slate-700">엑스탈파이(AI4S)와 깅코(RAC/Nebula)는 물리적 자율실험실 상용화의 선두이나, 고정비 흡수 및 반복 매출 안착이 관건입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: SHARE HUB VS K-CELL 1/2 ==================== -->
+    <section class="slide-card" data-index="12" data-section="compare" data-title="3-1. 써모피셔 × KAIST SHARE Hub vs 과기정통부 K-CELL 비교">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Part 3 · 국내 양대 SDL 거점 비교 (1/2)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">[써모피셔 × KAIST SHARE Hub] vs [과기정통부 K-CELL] 핵심 비교</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">13 / 22</span>
+        </div>
+
+        <div class="mt-4 overflow-x-auto flex-1">
+          <table class="w-full table-clean border border-slate-200 rounded-lg overflow-hidden">
+            <thead>
+              <tr>
+                <th class="w-1/6">비교 항목</th>
+                <th class="w-5/12 bg-blue-50 text-blue-950">써모피셔 × KAIST SHARE Hub</th>
+                <th class="w-5/12 bg-teal-50 text-teal-950">과학기술정보통신부 K-CELL (범용 자율실험실)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold text-slate-800">정식 명칭·성격</td>
+                <td><strong>SHARE Hub</strong> (Human intuition · AI reasoning · Robotic execution · Experimental data 통합)<br><span class="text-xs text-slate-500">글로벌 산학 공동혁신(Co-innovation) 오픈 테스트베드</span></td>
+                <td><strong>첨단바이오 AI 전환을 위한 K-Cell 범용 자율실험실 플랫폼</strong><br><span class="text-xs text-slate-500">국가 R&amp;D 지정공모(AI-네이티브 첨단바이오 자율실험실 사업)</span></td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-800">추진 일정·현황</td>
+                <td><strong>2026.08.26 MOU 체결</strong> 및 미니 심포지엄 개최<br><span class="text-xs text-slate-500">(물리적 개소일 및 계약 기간은 2026.12 기준 미공개)</span></td>
+                <td><strong>2026.04 ~ 2028.12 (33개월)</strong> 진행 중<br><span class="text-xs text-slate-500">06.12 착수보고회 · 08.28 1차 성과교류회 · 11.26 동아시아 심포지엄</span></td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-800">예산·재원 모델</td>
+                <td><strong>비공개 (민간·대학 공동협력 모델)</strong><br><span class="text-xs text-slate-500">KAIST 원천연구·인재 × 써모피셔 상용 장비·SI 역량 결합</span></td>
+                <td><strong>총 82.5억 원</strong> (정부 R&amp;D 출연금, 2026~2028)<br><span class="text-xs text-slate-500">※ 전체 과기정통부 자율실험실 6과제 총 495억 원 중 범용 표준 과제</span></td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-800">핵심 주체</td>
+                <td>KAIST (Beyond Lab / InnoCORE AI-CRED 이희승 교수) × 써모피셔 사이언티픽 (공동개발자·최초사용자·검증파트너)</td>
+                <td>과기정통부·NRF / <strong>6기관 컨소시엄</strong> (가톨릭대 의대 주관, 입셀, KIMM, 로봇앤드디자인, 셀틱스테크놀로지, 중앙대)</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-800">타깃 도메인</td>
+                <td>자율 신약개발, AI 단백질 설계, 차세대 치료제, 자율 화학 실험 등 <strong>광범위 첨단 과학·신약 난제</strong></td>
+                <td><strong>iPSC(유도만능줄기세포) 배양 공정 표준화·품질(QC) 재현성</strong> 확보 및 범용 바이오 실험실 표준화</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-800">기술 스택·자율화</td>
+                <td><strong>글로벌 상용 장비·자동화 스위트</strong> + Digital &amp; Physical <strong>Plug &amp; Play</strong> 모듈형 완전 폐루프 지향</td>
+                <td><strong>국산 정밀 로봇 HW</strong>(반도체→바이오 전환) + <strong>장비 중립 공통 OS</strong> + 비접촉 환경센싱 AI (<strong>Human-in-the-loop</strong> 검증 게이트)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: SHARE HUB VS K-CELL 2/2 ==================== -->
+    <section class="slide-card" data-index="13" data-section="compare" data-title="3-2. K-CELL 컨소시엄·KPI 및 양대 모델 전략 시사점">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Part 3 · 국내 양대 SDL 거점 비교 (2/2)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">K-CELL 추진 거버넌스·정량 목표와 양대 모델의 상호보완성</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">14 / 22</span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+          <!-- K-CELL Consortium & KPI -->
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <div class="p-4 rounded-xl border border-teal-200 bg-teal-50/30">
+              <div class="text-xs font-bold text-teal-900 uppercase tracking-wide">K-CELL 6기관 컨소시엄 역할 분담</div>
+              <div class="mt-2.5 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                <div class="p-2.5 rounded-lg bg-white border border-teal-100">
+                  <div class="font-bold text-slate-900">가톨릭대 의대 (주관)</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5">주지현 교수 총괄 · 표준 프로토콜·품질 기준 수립</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-white border border-teal-100">
+                  <div class="font-bold text-slate-900">입셀 (실증 허브)</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5">iPSC 배양 분해 · BPI 병목지수 정의 · 반복 실증</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-white border border-teal-100">
+                  <div class="font-bold text-slate-900">한국기계연구원(KIMM)</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5">장비·로봇·AI 통합 시스템 아키텍처 설계</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-white border border-teal-100">
+                  <div class="font-bold text-slate-900">로봇앤드디자인</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5">반도체 정밀 이송 로봇의 살아있는 세포 배양 적용</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-white border border-teal-100">
+                  <div class="font-bold text-slate-900">셀틱스테크놀로지</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5">이종 장비 추상화 공통 운영 OS·워크플로우 구축</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-white border border-teal-100">
+                  <div class="font-bold text-slate-900">중앙대학교</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5">비접촉 환경 센싱(온도·미세조작) 및 AI 데이터화</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 bg-white">
+              <div class="text-xs font-bold text-slate-700 uppercase tracking-wide">K-CELL 연차별 정량 목표 (KPI) 및 생태계 확산</div>
+              <div class="mt-2.5 grid grid-cols-3 gap-2.5 text-center">
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                  <div class="text-[11px] font-bold text-slate-500">1차년도 (2026)</div>
+                  <div class="text-xs font-bold text-slate-900 mt-1">표준 모델 선정</div>
+                  <div class="text-[11px] text-slate-600">인간 기준 데이터 확보</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-teal-50 border border-teal-200">
+                  <div class="text-[11px] font-bold text-teal-700">2차년도 (2027)</div>
+                  <div class="text-xs font-extrabold text-teal-900 mt-1">자동화율 50%</div>
+                  <div class="text-[11px] text-teal-800">실험 시간 50% 단축</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-blue-950 text-white">
+                  <div class="text-[11px] font-bold text-teal-300">3차년도 (2028)</div>
+                  <div class="text-xs font-extrabold text-white mt-1">핵심공정 70%↑</div>
+                  <div class="text-[11px] text-slate-300">수작업 50%↑ 절감·상용화</div>
+                </div>
+              </div>
+              <p class="mt-2.5 text-[11px] text-slate-600">
+                *5개 특화 자율실험실(POSTECH 효소·고려대 LNP·KAIST 감염병·DGIST 액체생검·UNIST 오가노이드) 및 국가바이오데이터플랫폼(K-BDS)·산학연 협의체(2026.08 출범)와 표준 연계.
+              </p>
+            </div>
+          </div>
+
+          <!-- Strategic Takeaways -->
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 flex-1">
+              <div class="text-xs font-bold text-blue-900">SHARE Hub 강점 &amp; 과제</div>
+              <ul class="mt-2 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                <li><strong class="text-blue-900">강점:</strong> 세계 최고 수준의 분석·자동화 장비와 글로벌 빅파마 표준, 써모피셔·NVIDIA·OpenAI 생태계에 즉각 접근. 챌린지 프로그램 통한 글로벌 레퍼런스 거점화.</li>
+                <li><strong class="text-rose-700">과제:</strong> 특정 글로벌 벤더 종속(Lock-in) 우려, 예산·개소 일정·외부 개방 및 IP 귀속 조건 미공개.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 flex-1">
+              <div class="text-xs font-bold text-teal-900">K-CELL 강점 &amp; 과제</div>
+              <ul class="mt-2 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                <li><strong class="text-teal-900">강점:</strong> 국산 반도체 정밀 로봇의 바이오 스필오버 + 장비 중립 공통 OS 주권 확보 + 명확한 정량 KPI 및 국내 5개 특화 SDL 표준 확산.</li>
+                <li><strong class="text-rose-700">과제:</strong> 82.5억 원·33개월의 빠듯한 예산/일정 내 살아있는 세포의 생물학적 변동성·무균 환경 제어 난이도 극복 필요.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 15: K-CELL COMPANIES 1/5 (OVERVIEW) ==================== -->
+    <section class="slide-card" data-index="14" data-section="kcell" data-title="4-1. K-CELL 및 국내 SDL 밸류체인 4대 핵심 기업">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Part 4 · K-CELL 관련 기업 분석 (1/5)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">국내 SDL 밸류체인 매핑: K-CELL 핵심 파트너 및 초정밀 계측 기업</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">15 / 22</span>
+        </div>
+
+        <p class="mt-3 text-sm text-slate-600">
+          K-CELL 범용 자율실험실 컨소시엄의 핵심 3사(입셀·로봇앤드디자인·셀틱스테크놀로지)와 나노 단위 초정밀 계측 인프라 글로벌 1위(파크시스템스)는 SDL의 <strong>도메인 실증 · 손(로봇) · 신경망(OS) · 눈(계측)</strong>을 각각 담당합니다.
+        </p>
+
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 flex-1">
+          <div class="p-4 rounded-xl border-t-4 border-t-blue-600 border border-slate-200 bg-white flex flex-col justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[11px] font-bold">도메인 · 실증 허브</span>
+              <h3 class="mt-2.5 text-lg font-extrabold text-slate-900">1. 입셀</h3>
+              <div class="text-xs font-medium text-slate-500">YiPSCELL</div>
+              <p class="mt-2.5 text-xs text-slate-700 leading-relaxed">iPSC 치료제(MIUChon™)·GMP CDMO·오가노이드(POLAR) 기반, K-CELL 과제에서 <strong>iPSC 배양 공정 표준화 및 실증 허브</strong> 수행.</p>
+            </div>
+            <button type="button" data-jump="15" class="mt-4 text-left text-xs font-bold text-blue-700 hover:underline">상세 장표 보기 →</button>
+          </div>
+
+          <div class="p-4 rounded-xl border-t-4 border-t-teal-600 border border-slate-200 bg-white flex flex-col justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[11px] font-bold">로보틱스 HW (손)</span>
+              <h3 class="mt-2.5 text-lg font-extrabold text-slate-900">2. 로봇앤드디자인</h3>
+              <div class="text-xs font-medium text-slate-500">Robot &amp; Design</div>
+              <p class="mt-2.5 text-xs text-slate-700 leading-relaxed">400종+ 반도체 정밀 로봇 기술을 바이오로 확장. K-CELL에서 <strong>살아있는 세포를 다루는 자동화 로봇 HW</strong> 구현 담당.</p>
+            </div>
+            <button type="button" data-jump="16" class="mt-4 text-left text-xs font-bold text-teal-700 hover:underline">상세 장표 보기 →</button>
+          </div>
+
+          <div class="p-4 rounded-xl border-t-4 border-t-indigo-600 border border-slate-200 bg-white flex flex-col justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold">공통 OS · SW (신경망)</span>
+              <h3 class="mt-2.5 text-lg font-extrabold text-slate-900">3. 셀틱스테크놀로지</h3>
+              <div class="text-xs font-medium text-slate-500">Celltics Technology</div>
+              <p class="mt-2.5 text-xs text-slate-700 leading-relaxed">이종 장비·로봇을 공통 언어로 추상화. K-CELL에서 <strong>설계·수행·분석·학습을 잇는 공통 운영 플랫폼(OS)</strong> 구축.</p>
+            </div>
+            <button type="button" data-jump="17" class="mt-4 text-left text-xs font-bold text-indigo-700 hover:underline">상세 장표 보기 →</button>
+          </div>
+
+          <div class="p-4 rounded-xl border-t-4 border-t-slate-800 border border-slate-200 bg-white flex flex-col justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800 text-[11px] font-bold">나노 계측·분석 (눈)</span>
+              <h3 class="mt-2.5 text-lg font-extrabold text-slate-900">4. 파크시스템스</h3>
+              <div class="text-xs font-medium text-slate-500">Park Systems (140860)</div>
+              <p class="mt-2.5 text-xs text-slate-700 leading-relaxed">글로벌 원자현미경(AFM) 4년 연속 점유율 1위. 산업·연구용 AFM과 광학 계측 전반의 <strong>최상위 나노 측정 인프라</strong> 보유.</p>
+            </div>
+            <button type="button" data-jump="18" class="mt-4 text-left text-xs font-bold text-slate-800 hover:underline">상세 장표 보기 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 16: YIPSCELL (2/5) ==================== -->
+    <section class="slide-card" data-index="15" data-section="kcell" data-title="4-2. 입셀 (YiPSCELL)">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Part 4 · K-CELL 관련 기업 분석 (2/5)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">입셀 (YiPSCELL) — iPSC 재생의료 플랫폼 &amp; K-CELL 실증 허브</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">16 / 22</span>
+        </div>
+
+        <p class="mt-3 text-sm text-slate-700">
+          유도만능줄기세포(iPSC) 기반 치료제 개발 및 재생의료 플랫폼 기업으로, 임상·GMP 제조·오가노이드 역량을 토대로 K-CELL 자율실험실의 핵심 실증 거점을 맡고 있습니다.
+        </p>
+
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3.5 flex-1">
+          <div class="p-4 rounded-xl border border-blue-200 bg-blue-50/40">
+            <div class="text-xs font-bold text-blue-800">01 · 핵심 파이프라인</div>
+            <h3 class="text-base font-bold text-slate-900 mt-1">iPSC 세포치료제 개발 (MIUChon™)</h3>
+            <p class="text-xs text-slate-700 mt-2 leading-relaxed">
+              주사형 3차원 연골 마이크로펠릿 골관절염 치료제 <strong>MIUChon™</strong>을 핵심 파이프라인으로 보유. <strong>2026년 10월 30명 대상 무작위배정 대조 임상연구 투여를 완료</strong>하며 임상 개발을 가속화.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-white">
+            <div class="text-xs font-bold text-teal-700">02 · 세포주 인프라</div>
+            <h3 class="text-base font-bold text-slate-900 mt-1">세포주 뱅킹·분양 및 범용 세포주</h3>
+            <p class="text-xs text-slate-700 mt-2 leading-relaxed">
+              연구용·임상등급 iPSC 세포주 및 알츠하이머병 등 환자 유래 질환 세포주를 제작·분양. 면역거부반응을 줄인 <strong>저면역원성 범용 세포주(Universal iPSC)</strong> 개발 중.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-white">
+            <div class="text-xs font-bold text-indigo-700">03 · 제조 및 신사업 확장</div>
+            <h3 class="text-base font-bold text-slate-900 mt-1">GMP CDMO · 오가노이드(POLAR) · 화장품 원료</h3>
+            <ul class="text-xs text-slate-700 mt-2 space-y-1.5 leading-relaxed">
+              <li>• <strong>GMP CDMO:</strong> 첨단바이오의약품 제조업·인체세포등 관리업 허가를 갖춘 자체 GMP 시설에서 세포치료제 위탁개발생산 제공.</li>
+              <li>• <strong>오가노이드·엑소좀:</strong> iPSC 유래 오가노이드(피부·장·간·연골 등) 기반 동물대체시험 플랫폼(<strong>POLAR</strong>)과 엑소좀·시크리톰 화장품 원료 사업 확장.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900 text-white">
+            <div class="text-xs font-bold text-teal-300">04 · SDL 핵심 역할</div>
+            <h3 class="text-base font-bold text-white mt-1">K-CELL 자율실험실 실증 허브</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              총 <strong>82.5억 원 규모 K-CELL 범용 자율실험실 과제</strong>에서 수작업 변동성이 큰 <strong>iPSC 배양 공정 표준화 및 실증 허브</strong> 역할을 수행. 공정 병목지수(BPI) 정의와 세포 품질 재현성·노동력 절감 검증을 주도.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 17: ROBOT & DESIGN (3/5) ==================== -->
+    <section class="slide-card" data-index="16" data-section="kcell" data-title="4-3. 로봇앤드디자인 (Robot & Design)">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Part 4 · K-CELL 관련 기업 분석 (3/5)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">로봇앤드디자인 (Robot &amp; Design) — 반도체 정밀 로봇의 바이오 SDL 확장</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">17 / 22</span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-4 flex-1">
+          <div class="p-5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-800 text-[11px] font-bold">기반 기술 · 1999년 설립</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-3">반도체·디스플레이 정밀 로봇</h3>
+              <p class="text-xs sm:text-[13px] text-slate-700 mt-2.5 leading-relaxed">
+                설립 이후 <strong>400종 이상의 맞춤형 로봇</strong>을 자체 개발하며, 국내 대표 정밀 로보틱스·자동화 장비 기업으로 성장. 반도체·디스플레이 초정밀 공정용 <strong>이송·핸들링 로봇</strong>을 주력으로 공급해 왔습니다.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-200 text-xs font-semibold text-slate-600">
+              핵심 역량: 초정밀 모션 제어 · 클린룸 대응 설계
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl border border-teal-200 bg-teal-50/40 flex flex-col justify-between">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 text-[11px] font-bold">신성장 동력</span>
+              <h3 class="text-lg font-extrabold text-teal-950 mt-3">바이오·메디컬 자동화 확장</h3>
+              <p class="text-xs sm:text-[13px] text-slate-700 mt-2.5 leading-relaxed">
+                반도체에서 축적한 초정밀 제어 기술을 생명과학 분야로 확장해 다음 핵심 장비군 개발에 집중하고 있습니다.
+              </p>
+              <ul class="mt-3 space-y-1.5 text-xs text-slate-800">
+                <li>• <strong>셀컬처링(세포배양) · 바이오뱅킹</strong> 자동화 장비</li>
+                <li>• <strong>체외진단용 샘플 프랩(Sample Prep)</strong> 자동화</li>
+                <li>• <strong>GMP 등급 세포치료제 생산용</strong> 장비</li>
+                <li>• <strong>덴탈(치과) 정밀 가공·자동화</strong> 장비</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-slate-900 text-white flex flex-col justify-between">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 text-[11px] font-bold">K-CELL 핵심 미션</span>
+              <h3 class="text-lg font-extrabold text-white mt-3">자율실험실(SDL) 로봇 하드웨어</h3>
+              <p class="text-xs sm:text-[13px] text-slate-300 mt-2.5 leading-relaxed">
+                K-CELL 자율실험실 과제에서 <strong>살아있는 세포를 다루는 자동화 로봇 하드웨어 구현</strong>을 전담합니다.
+              </p>
+              <div class="mt-4 p-3 rounded-lg bg-white/10 border border-white/10 text-xs text-slate-200 leading-relaxed">
+                <strong>기술적 의의:</strong> 기존 외산 장비 의존도가 높던 바이오 자동화 하드웨어를 국내 반도체급 정밀 로봇 기술로 국산화하는 핵심 축을 담당합니다.
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/15 text-[11px] text-teal-300 font-semibold">
+              "반도체 만들던 로봇, 이제 세포를 키운다"
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 18: CELLTICS (4/5) ==================== -->
+    <section class="slide-card" data-index="17" data-section="kcell" data-title="4-4. 셀틱스테크놀로지 (Celltics Technology)">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Part 4 · K-CELL 관련 기업 분석 (4/5)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">셀틱스테크놀로지 (Celltics Technology) — 이종 장비 통합 공통 OS</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">18 / 22</span>
+        </div>
+
+        <p class="mt-3 text-sm text-slate-700">
+          2020년 설립된 <strong>바이오·제약 로봇 자동화 전문 소프트웨어 기업</strong>으로, 제조사마다 제각각인 실험 장비와 로봇을 하나의 공통 언어로 통합 제어하는 핵심 OS를 개발합니다.
+        </p>
+
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 flex-1">
+          <div class="p-5 rounded-xl border border-indigo-200 bg-indigo-50/40 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold text-indigo-800">CORE 01 · 통합 제어</div>
+              <h3 class="text-base font-extrabold text-slate-900 mt-2">바이오 자동화 로봇 운영 플랫폼</h3>
+              <p class="text-xs sm:text-[13px] text-slate-700 mt-2.5 leading-relaxed">
+                서로 다른 규격의 실험 장비와 로봇 제어 방식을 <strong>공통 언어로 추상화</strong>하여 하나의 시스템으로 통합 제어하는 워크플로우 운영 소프트웨어를 개발. 장비 교체 시에도 프로토콜 재사용 가능.
+              </p>
+            </div>
+            <div class="mt-3 text-[11px] font-semibold text-indigo-900 bg-white rounded p-2 border border-indigo-100">장비 종속성(Vendor Lock-in) 해소 핵심</div>
+          </div>
+
+          <div class="p-5 rounded-xl border border-blue-200 bg-blue-50/40 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold text-blue-800">CORE 02 · 데이터·비전</div>
+              <h3 class="text-base font-extrabold text-slate-900 mt-2">이미지 분석 · 바이오뱅크 SW</h3>
+              <p class="text-xs sm:text-[13px] text-slate-700 mt-2.5 leading-relaxed">
+                <strong>자동 초점(AutoFocus) 기반의 살아있는 부착성 세포 면적(Confluency) 자동 측정</strong> 등 정밀 이미지 분석 기능과 시료 이력을 추적하는 <strong>바이오뱅크 관리 소프트웨어</strong> 제공.
+              </p>
+            </div>
+            <div class="mt-3 text-[11px] font-semibold text-blue-900 bg-white rounded p-2 border border-blue-100">세포 배양 상태의 정량 디지털화 구현</div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-slate-900 text-white flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold text-teal-300">CORE 03 · K-CELL OS</div>
+              <h3 class="text-base font-extrabold text-white mt-2">자율실험실(SDL) 공통 OS 구축</h3>
+              <p class="text-xs sm:text-[13px] text-slate-300 mt-2.5 leading-relaxed">
+                K-CELL 자율실험실 과제에서 <strong>실험의 설계 · 수행 · 분석 · 학습을 하나로 잇는 공통 운영 플랫폼</strong> 구축을 담당.
+              </p>
+            </div>
+            <div class="mt-3 text-[11px] font-semibold text-teal-200 bg-white/10 rounded p-2.5 border border-white/10">
+              장비·로봇·AI를 연결하는 한국형 범용 SDL의 신경망
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 19: PARK SYSTEMS (5/5) ==================== -->
+    <section class="slide-card" data-index="18" data-section="kcell" data-title="4-5. 파크시스템스 (Park Systems)">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Part 4 · K-CELL 관련 기업 분석 (5/5)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">파크시스템스 (Park Systems) — 글로벌 1위 원자현미경(AFM) 나노 계측 인프라</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">19 / 22</span>
+        </div>
+
+        <div class="mt-3 p-3.5 rounded-xl bg-blue-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="text-sm font-bold">글로벌 원자현미경(AFM, Atomic Force Microscopy) 시장 점유율 4년 연속 세계 1위</div>
+          <span class="px-2.5 py-0.5 rounded bg-teal-400 text-slate-950 text-xs font-extrabold shrink-0">나노 계측·검사 글로벌 리더</span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 flex-1">
+          <div class="p-4 rounded-xl border border-slate-200 bg-white flex flex-col justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[11px] font-bold">주력 캐시카우</span>
+              <h3 class="text-base font-extrabold text-slate-900 mt-2">산업용 원자현미경 (Industrial AFM)</h3>
+              <ul class="mt-2.5 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                <li>• 반도체 웨이퍼 초미세 공정 측정</li>
+                <li>• 포토마스크 리페어(Photomask Repair)</li>
+                <li>• 첨단 패키징(Advanced Packaging) 계측</li>
+                <li>• 평판 디스플레이(FPD) 측정 및 HDD 미디어 결함 분석</li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500">초미세 반도체 공정 필수 계측 장비</div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-teal-200 bg-teal-50/40 flex flex-col justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[11px] font-bold">소재·바이오 R&amp;D</span>
+              <h3 class="text-base font-extrabold text-teal-950 mt-2">연구용 원자현미경 (Research AFM)</h3>
+              <ul class="mt-2.5 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                <li>• 대학·국책연구소 및 소재·바이오 R&amp;D용 <strong>소형 시료 AFM (Small Sample AFM)</strong></li>
+                <li>• 나노 단위 화학 성분·물성 동시 분석용 <strong>Nano-IR 원자현미경</strong></li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-teal-100 text-[11px] text-teal-800 font-semibold">정밀 소재·나노 바이오 실험 결과의 원자 단위 검증</div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800 text-[11px] font-bold">토털 나노 에코시스템</span>
+              <h3 class="text-base font-extrabold text-slate-900 mt-2">광학 계측 및 주변 장비</h3>
+              <ul class="mt-2.5 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                <li>• <strong>분광 엘립소미터</strong> (Imaging Spectroscopic Ellipsometry)</li>
+                <li>• 반사형·투과형 <strong>디지털 홀로그래피 현미경(DHM)</strong></li>
+                <li>• <strong>능동형 제진대</strong> (Desktop Isolation Tables)</li>
+                <li>• 소모품 <strong>AFM 프로브(탐침)</strong> 등 나노 측정 에코시스템 전반</li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-200 text-[11px] text-slate-600">비접촉 광학 계측까지 포트폴리오 다각화</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 20: DOMESTIC LISTED 1/3 ==================== -->
+    <section class="slide-card" data-index="19" data-section="domestic" data-title="5-1. 국내 SDL 관련 상장사 5사 — 포지션 & 실적 비교">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Part 5 · 국내 SDL 관련 상장사 분석 (1/3)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">국내 SDL 상장사 4대 포지션 &amp; 핵심 실적 한눈에 비교</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">20 / 22</span>
+        </div>
+
+        <!-- 4 Role Pills -->
+        <div class="mt-3 grid grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+          <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200"><strong class="text-blue-900">① 풀스택 SDL 도입·유통</strong><div class="text-slate-600">JW홀딩스</div></div>
+          <div class="p-2.5 rounded-lg bg-teal-50 border border-teal-200"><strong class="text-teal-900">② 세포 이미징·분석 HW</strong><div class="text-slate-600">큐리오시스 · 토모큐브</div></div>
+          <div class="p-2.5 rounded-lg bg-indigo-50 border border-indigo-200"><strong class="text-indigo-900">③ 나노 계측·검사 장비</strong><div class="text-slate-600">파크시스템스</div></div>
+          <div class="p-2.5 rounded-lg bg-slate-100 border border-slate-300"><strong class="text-slate-900">④ 분자진단·합성 자동화</strong><div class="text-slate-600">바이오니아</div></div>
+        </div>
+
+        <div class="mt-3.5 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 items-start">
+          <div class="lg:col-span-8 overflow-x-auto">
+            <table class="w-full table-clean border border-slate-200 rounded-lg overflow-hidden tabular-nums">
+              <thead>
+                <tr>
+                  <th>기업명 (코드)</th>
+                  <th>SDL·자동화 포지션</th>
+                  <th>대표 제품·기술</th>
+                  <th class="text-right">2025년 연간 (연결)</th>
+                  <th class="text-right">2026년 3Q 누적 / 단독</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-slate-900">큐리오시스<br><span class="text-[11px] text-slate-500 font-normal">494120</span></td>
+                  <td>세포 이미징·선별 HW</td>
+                  <td>Celloger, 콜로니 피킹(CPX)</td>
+                  <td class="text-right">매출 ~73억<br><span class="text-rose-600">영손 ~75.3억</span></td>
+                  <td class="text-right">3Q단독 13.3억<br><span class="text-rose-600">영손 27.5억</span></td>
+                </tr>
+                <tr class="bg-blue-50/30">
+                  <td class="font-bold text-blue-950">JW홀딩스<br><span class="text-[11px] text-slate-500 font-normal">096760</span></td>
+                  <td>풀스택 SDL 유통·도입</td>
+                  <td>엑스탈파이 AI·로봇 국내 독점</td>
+                  <td class="text-right font-semibold">매출 9,696억<br><span class="text-emerald-700">영익 1,679억 (17.3%)</span></td>
+                  <td class="text-right font-semibold">3Q누적 7,679억<br><span class="text-emerald-700">영익 1,519억 (19.8%)</span></td>
+                </tr>
+                <tr class="bg-blue-50/30">
+                  <td class="font-bold text-blue-950">파크시스템스<br><span class="text-[11px] text-slate-500 font-normal">140860</span></td>
+                  <td>나노 계측·초정밀 HW</td>
+                  <td>AFM, 엘립소미터, DHM</td>
+                  <td class="text-right font-semibold">매출 2,056.1억<br><span class="text-emerald-700">영익 421.9억 (20.5%)</span></td>
+                  <td class="text-right font-semibold">3Q누적 1,543.5억<br><span class="text-emerald-700">영익 183.7억</span></td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-slate-900">토모큐브<br><span class="text-[11px] text-slate-500 font-normal">475960</span></td>
+                  <td>비표지 3D 이미징 HW</td>
+                  <td>홀로토모그래피(HT) 3D 분석</td>
+                  <td class="text-right">매출 113.1억<br><span class="text-rose-600">영손 56억</span></td>
+                  <td class="text-right">3Q단독 23.0억<br><span class="text-rose-600">영손 18.1억</span></td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-slate-900">바이오니아<br><span class="text-[11px] text-slate-500 font-normal">064550</span></td>
+                  <td>핵산·분자진단 자동화</td>
+                  <td>ExiPrep/ExiStation, 올리고</td>
+                  <td class="text-right font-semibold">매출 3,301.1억<br><span class="text-emerald-700">영익 152.3억 (4.6%)</span></td>
+                  <td class="text-right">3Q단독 832.6억<br><span class="text-rose-600">영손 40.1억</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-3">
+            <div class="text-xs font-bold text-slate-700 mb-2">2025년 연간 매출 규모 (억 원, 로그 스케일)</div>
+            <div class="relative h-60">
+              <canvas id="chart-domestic"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 21: DOMESTIC LISTED 2/3 ==================== -->
+    <section class="slide-card" data-index="20" data-section="domestic" data-title="5-2. 국내 SDL 상장사 심층 ① — 안정형 현금창출 3사">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Part 5 · 국내 SDL 관련 상장사 분석 (2/3)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">현금창출력 기반 안정형 그룹 — JW홀딩스 · 파크시스템스 · 바이오니아</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">21 / 22</span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-4 flex-1">
+          <!-- JW Holdings -->
+          <div class="p-5 rounded-xl border border-blue-200 bg-blue-50/30 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-blue-950">JW홀딩스</h3>
+                <span class="text-xs font-bold text-blue-700 tabular-nums">096760</span>
+              </div>
+              <div class="text-xs font-semibold text-blue-800 mt-0.5">글로벌 '피지컬 AI' 자율실험실 도입 선도</div>
+              <ul class="mt-3 space-y-2 text-xs text-slate-700 leading-relaxed">
+                <li><strong>핵심 동력:</strong> 2026년 12월 글로벌 AI·로보틱스 선도사 <strong>엑스탈파이(XtalPi)</strong>와 자율실험실 국내 독점 판매 계약 체결. HW·분석기기·AI SW 패키지로 국내 제약사·연구기관 공략.</li>
+                <li><strong>실적 흐름:</strong> JW중외제약 등 자회사 호조로 2025년 연결 매출 <strong>9,696억</strong>, 영업이익 <strong>1,679억(17.3%)</strong>. 2026 3Q 누적 매출 <strong>7,679억</strong>, 영업이익 <strong>1,519억(19.8%)</strong> (별도 3Q 누적 매출 708억/영업이익 260억).</li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-blue-200 text-[11px] font-bold text-blue-900">압도적 현금 창출력 위에서 신사업 전개</div>
+          </div>
+
+          <!-- Park Systems -->
+          <div class="p-5 rounded-xl border border-teal-200 bg-teal-50/30 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-teal-950">파크시스템스</h3>
+                <span class="text-xs font-bold text-teal-700 tabular-nums">140860</span>
+              </div>
+              <div class="text-xs font-semibold text-teal-800 mt-0.5">초미세 나노 계측 글로벌 1위</div>
+              <ul class="mt-3 space-y-2 text-xs text-slate-700 leading-relaxed">
+                <li><strong>SDL 포지션:</strong> 직접 로봇 합성 장비보다 정밀 소재·나노 바이오 실험 결과를 원자 단위로 검증하는 <strong>최상위 분석·계측 인프라</strong> 역할 (AFM · 엘립소미터 · DHM).</li>
+                <li><strong>실적 흐름:</strong> 2025년 매출 <strong>2,056.1억</strong>, 영업이익 <strong>421.9억(20.5%)</strong>의 고수익성 유지. 2026 3Q 누적 매출 <strong>1,543.5억</strong>, 영업이익 <strong>183.7억</strong> 기록 중.</li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-teal-200 text-[11px] font-bold text-teal-900">20%대 고마진 + 글로벌 독점적 계측 지위</div>
+          </div>
+
+          <!-- Bioneer -->
+          <div class="p-5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-slate-900">바이오니아</h3>
+                <span class="text-xs font-bold text-slate-500 tabular-nums">064550</span>
+              </div>
+              <div class="text-xs font-semibold text-slate-700 mt-0.5">분자진단·올리고 합성 자동화 내재화</div>
+              <ul class="mt-3 space-y-2 text-xs text-slate-700 leading-relaxed">
+                <li><strong>핵심 기술:</strong> 자체 개발 자동화 핵산추출·PCR 장비(<strong>ExiPrep / ExiStation</strong>) 및 대용량 올리고·유전자 합성 시스템 보유. 국내 바이오 기업 중 자동화 장비 양산·내재화 경험 최장.</li>
+                <li><strong>실적 흐름:</strong> 2025년 연결 매출 <strong>3,301.1억(+12.3%)</strong>, 영업이익 <strong>152.3억(+213.5%)</strong>으로 큰 폭 개선. 다만 2026 3Q 단독 매출 832.6억, 영업손실 40.1억으로 일시적 적자.</li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-200 text-[11px] font-bold text-slate-700">국내 최장 자동화 장비 양산·내재화 트랙레코드</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 22: DOMESTIC LISTED 3/3 ==================== -->
+    <section class="slide-card" data-index="21" data-section="domestic" data-title="5-3. 국내 SDL 상장사 심층 ② — 고성장 2사 & 투자 모니터링">
+      <div class="slide-accent-bar"></div>
+      <div class="p-6 sm:p-8 flex-1 flex flex-col">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3.5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Part 5 · 국내 SDL 관련 상장사 분석 (3/3)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">고성장 이미징·선별 2사 (큐리오시스·토모큐브) &amp; 투자 모니터링 관점</h2>
+          </div>
+          <span class="text-xs font-bold text-slate-400 tabular-nums shrink-0">22 / 22</span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Curiosis -->
+          <div class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/30">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-extrabold text-indigo-950">큐리오시스 (494120) — 세포 관찰·선별 자동화 특화</h3>
+              <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold">적자 성장주</span>
+            </div>
+            <ul class="mt-2.5 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+              <li><strong>핵심 기술:</strong> 배양기 내 실시간 라이브셀 이미징 <strong>Celloger(셀로거)</strong> 및 시간당 약 <strong>3,000개</strong> 세포 군집을 고속 선별·채취하는 콜로니 피킹 시스템 <strong>CPX</strong>.</li>
+              <li><strong>SDL 포지션:</strong> 폐루프 AI보다 SDL 파이프라인 내 고정밀 관찰·데이터 수집·시료 선별 모듈 공급 강자. <strong>Revvity</strong> 등 글로벌 파트너십 보유.</li>
+              <li><strong>실적:</strong> 2025년 매출 약 73억 / 영업손실 약 75.3억 → 2026 3Q 단독 매출 13.25억 / 영업손실 27.51억 (R&amp;D 및 양산 확대 구간).</li>
+            </ul>
+          </div>
+
+          <!-- Tomocube -->
+          <div class="p-4 rounded-xl border border-teal-200 bg-teal-50/30">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-extrabold text-teal-950">토모큐브 (475960) — 오가노이드·세포 3D 비표지 분석</h3>
+              <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[11px] font-bold">해외 75.9%</span>
+            </div>
+            <ul class="mt-2.5 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+              <li><strong>핵심 기술:</strong> 염색·형광 처리 없이 빛의 굴절률만으로 살아있는 세포·오가노이드를 3D 실시간 관찰하는 <strong>홀로토모그래피(HT)</strong> 현미경.</li>
+              <li><strong>SDL 포지션:</strong> 세포 손상 없는 장기 추적 관찰이 가능해 오가노이드 신약 스크리닝 및 AI 이미지 데이터 확보에 최적화.</li>
+              <li><strong>실적:</strong> 2025년 매출 <strong>113.1억(+90.4% YoY, GPM 65.8%)</strong>, 영업손실 88억→56억 축소(2025 4Q 첫 분기 흑자 4억 달성). 2026 3Q 단독 매출 23.0억 / 영업손실 18.1억.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Investment & Monitoring Strategy Banner -->
+        <div class="mt-4 p-5 rounded-xl bg-slate-900 text-white flex-1 flex flex-col justify-center">
+          <div class="text-xs font-bold text-teal-300 uppercase tracking-wide">투자 · 모니터링 관점의 핵심 차이</div>
+          <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-3.5 rounded-lg bg-white/10 border border-white/15">
+              <div class="text-sm font-bold text-emerald-300">① 실적 안정성 우선 (방어력 최상)</div>
+              <p class="mt-1.5 text-xs text-slate-200 leading-relaxed">
+                본업에서 <strong>15~20%대 영업이익률</strong>을 창출하면서 SDL·초정밀 계측 수요 확대의 수혜를 누리는 <strong>파크시스템스</strong>와 <strong>JW홀딩스</strong>가 하방 경직성과 재무 체력 면에서 가장 견고합니다.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-white/10 border border-white/15">
+              <div class="text-sm font-bold text-amber-300">② 고성장·레버리지 (하이리스크)</div>
+              <p class="mt-1.5 text-xs text-slate-200 leading-relaxed">
+                세포 이미징·분석 장비 수요 본격화 구간에서는 <strong>토모큐브</strong>(해외 비중 75%+, GPM 65.8%)와 <strong>큐리오시스</strong>(CPX·Revvity)의 <strong>매출 성장 속도 및 현금 소진율(Burn Rate)</strong> 추적이 핵심 지표입니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Slide Navigation Bar (Slide View Mode) -->
+  <footer id="slide-footer-nav" class="sticky bottom-0 z-20 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-2.5">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+      <button id="btn-prev" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold text-slate-800 transition">
+        ← 이전
+      </button>
+
+      <div class="flex-1 flex items-center gap-3 max-w-xl">
+        <div id="progress-track" class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden cursor-pointer" title="클릭하여 슬라이드 이동">
+          <div id="progress-fill" class="h-full bg-blue-700 transition-all duration-300" style="width: 4.54%;"></div>
+        </div>
+        <span id="slide-counter" class="text-xs font-bold text-slate-600 tabular-nums shrink-0">1 / 22</span>
+      </div>
+
+      <button id="btn-next" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-900 hover:bg-blue-800 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold text-white transition">
+        다음 →
+      </button>
+    </div>
+  </footer>
+
+  <!-- TOC Drawer -->
+  <div id="toc-drawer" class="fixed inset-0 z-50 hidden">
+    <div id="toc-backdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
+    <aside class="relative w-80 max-w-[85vw] h-full bg-white shadow-2xl flex flex-col">
+      <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-bold text-teal-700">SLIDE INDEX</div>
+          <div class="text-sm font-extrabold text-slate-900">전체 장표 목차 (22장)</div>
+        </div>
+        <button id="btn-toc-close" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 text-sm font-bold">✕</button>
+      </div>
+      <div id="toc-list" class="flex-1 overflow-y-auto p-3 space-y-1"></div>
+    </aside>
+  </div>
+
+  <!-- Sources Modal -->
+  <div id="sources-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="sources-backdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-2xl max-h-[82vh] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+      <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-bold text-blue-700">DATA PROVENANCE</div>
+          <h3 class="text-base font-extrabold text-slate-900">주요 출처 및 공시 기준일 (2026년 12월 기준)</h3>
+        </div>
+        <button id="btn-sources-close" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 text-sm font-bold">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto text-xs text-slate-700 space-y-3 leading-relaxed">
+        <div>
+          <div class="font-bold text-slate-900">1. 써모피셔 사이언티픽 (NYSE: TMO)</div>
+          <p>SEC Form 8-K Ex. 99.1 (FY2025 실적 2026.01.29 / Q3 2026 실적 2026.10.21), FY2025 Form 10-K, Q3 2026 Form 10-Q, NVIDIA 협업(2026.01.12), Clario 인수 완료(2026.03.24), Microbiology 매각(2026.04.27) 공식 보도자료.</p>
+        </div>
+        <div>
+          <div class="font-bold text-slate-900">2. 엑스탈파이 (HKEX: 2228.HK)</div>
+          <p>HKEX FY2025 연간 실적 공시(2026.03.25), H1 2026 반기 실적 공시(2026.08.19), DoveTree 계약(2025.08.07), JW홀딩스 국내 5년 독점 파트너십 공식 보도자료(2026.12.16).</p>
+        </div>
+        <div>
+          <div class="font-bold text-slate-900">3. 인실리코 메디슨 (HKEX: 3696.HK)</div>
+          <p>HKEX IPO 투자설명서(2025.12.18, 상장일 2025.12.30), FY2025 연차보고서(2026.04.28), H1 2026 반기보고서(2026.08.26) 및 IR 실적발표 자료(2026.08.14).</p>
+        </div>
+        <div>
+          <div class="font-bold text-slate-900">4. 깅코 바이오웍스 (NYSE: DNA)</div>
+          <p>FY2025 실적 보도자료(2026.02.26), Q1 2026 Biosecurity 매각 완료 공시(2026.05.07), Q3 2026 실적 보도자료 및 IR 슬라이드(2026.11.05).</p>
+        </div>
+        <div>
+          <div class="font-bold text-slate-900">5. KAIST SHARE Hub · 과기정통부 K-CELL · 국내 기업</div>
+          <p>KAIST 공식 보도자료(2026.08.27), 전자신문(2026.08.27), 과기정통부 신규과제 공고 제2026-0026호(2026.01.09), 머니투데이(2026.06.12), 뉴스와이어/입셀(2026.08.31), 바이오타임즈(2026.12.10), 및 사용자 제공 K-CELL·국내 상장사 실적 자료.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide-card'));
+      const totalSlides = slides.length;
+      const state = {
+        current: 0,
+        scrollMode: false,
+        charts: {}
+      };
+
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnViewToggle = document.getElementById('btn-view-toggle');
+      const btnToc = document.getElementById('btn-toc');
+      const btnTocClose = document.getElementById('btn-toc-close');
+      const tocDrawer = document.getElementById('toc-drawer');
+      const tocBackdrop = document.getElementById('toc-backdrop');
+      const tocList = document.getElementById('toc-list');
+      const btnSources = document.getElementById('btn-sources');
+      const btnSourcesClose = document.getElementById('btn-sources-close');
+      const sourcesModal = document.getElementById('sources-modal');
+      const sourcesBackdrop = document.getElementById('sources-backdrop');
+      const btnPrint = document.getElementById('btn-print');
+      const progressTrack = document.getElementById('progress-track');
+      const progressFill = document.getElementById('progress-fill');
+      const slideCounter = document.getElementById('slide-counter');
+      const sectionPills = Array.from(document.querySelectorAll('.pill-btn'));
+
+      function buildToc() {
+        tocList.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left px-3 py-2 rounded-lg text-xs flex items-center gap-2.5 hover:bg-slate-100 transition';
+          btn.dataset.tocIndex = String(idx);
+          btn.innerHTML =
+            '<span class="w-6 text-center font-bold tabular-nums text-slate-400">' + String(idx + 1).padStart(2, '0') + '</span>' +
+            '<span class="font-medium text-slate-800 truncate">' + (slide.dataset.title || ('Slide ' + (idx + 1))) + '</span>';
+          btn.addEventListener('click', () => {
+            goToSlide(idx);
+            closeToc();
+          });
+          tocList.appendChild(btn);
+        });
+      }
+
+      function updateTocHighlight() {
+        const items = tocList.querySelectorAll('button[data-toc-index]');
+        items.forEach((btn) => {
+          const idx = Number(btn.dataset.tocIndex);
+          if (idx === state.current) {
+            btn.classList.add('bg-blue-50', 'text-blue-900', 'font-bold');
+          } else {
+            btn.classList.remove('bg-blue-50', 'text-blue-900', 'font-bold');
+          }
+        });
+      }
+
+      function resizeCharts() {
+        Object.values(state.charts).forEach((ch) => {
+          if (ch && typeof ch.resize === 'function') {
+            ch.resize();
+          }
+        });
+      }
+
+      function goToSlide(index) {
+        const clamped = Math.max(0, Math.min(totalSlides - 1, index));
+        state.current = clamped;
+
+        if (state.scrollMode) {
+          slides[clamped].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          slides.forEach((s, i) => s.classList.toggle('active', i === clamped));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const pct = ((clamped + 1) / totalSlides) * 100;
+        progressFill.style.width = pct.toFixed(2) + '%';
+        slideCounter.textContent = (clamped + 1) + ' / ' + totalSlides;
+        btnPrev.disabled = clamped === 0;
+        btnNext.disabled = clamped === totalSlides - 1;
+
+        const sec = slides[clamped].dataset.section;
+        sectionPills.forEach((p) => p.classList.toggle('active', p.dataset.sec === sec));
+        updateTocHighlight();
+        setTimeout(resizeCharts, 60);
+      }
+
+      function toggleViewMode() {
+        state.scrollMode = !state.scrollMode;
+        document.body.classList.toggle('scroll-mode', state.scrollMode);
+        btnViewToggle.textContent = state.scrollMode ? '발표 모드' : '전체 스크롤';
+        if (!state.scrollMode) {
+          goToSlide(state.current);
+        } else {
+          setTimeout(resizeCharts, 80);
+        }
+      }
+
+      function openToc() { tocDrawer.classList.remove('hidden'); }
+      function closeToc() { tocDrawer.classList.add('hidden'); }
+      function openSources() {
+        sourcesModal.classList.remove('hidden');
+        sourcesModal.classList.add('flex');
+      }
+      function closeSources() {
+        sourcesModal.classList.add('hidden');
+        sourcesModal.classList.remove('flex');
+      }
+
+      btnPrev.addEventListener('click', () => goToSlide(state.current - 1));
+      btnNext.addEventListener('click', () => goToSlide(state.current + 1));
+      btnViewToggle.addEventListener('click', toggleViewMode);
+      btnToc.addEventListener('click', openToc);
+      btnTocClose.addEventListener('click', closeToc);
+      tocBackdrop.addEventListener('click', closeToc);
+      btnSources.addEventListener('click', openSources);
+      btnSourcesClose.addEventListener('click', closeSources);
+      sourcesBackdrop.addEventListener('click', closeSources);
+      btnPrint.addEventListener('click', () => window.print());
+
+      document.querySelectorAll('[data-jump]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const target = Number(el.dataset.jump);
+          if (!Number.isNaN(target)) goToSlide(target);
+        });
+      });
+
+      progressTrack.addEventListener('click', (e) => {
+        const rect = progressTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        goToSlide(Math.floor(ratio * totalSlides));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeToc();
+          closeSources();
+          return;
+        }
+        if (state.scrollMode) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          goToSlide(state.current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          goToSlide(state.current - 1);
+        } else if (e.key === 'Home') {
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          goToSlide(totalSlides - 1);
+        }
+      });
+
+      function initCharts() {
+        if (typeof Chart === 'undefined') return;
+        Chart.defaults.font.family = "'Inter', 'Noto Sans KR', sans-serif";
+        Chart.defaults.font.size = 11;
+
+        // 1. Thermo Fisher FY2025 Segment Revenue vs Margin
+        const ctxTmo = document.getElementById('chart-tmo');
+        if (ctxTmo) {
+          state.charts.tmo = new Chart(ctxTmo, {
+            type: 'bar',
+            data: {
+              labels: ['Lab Products', 'Life Sciences', 'Analytical Inst.', 'Specialty Diag.'],
+              datasets: [
+                {
+                  label: 'FY25 매출 ($M)',
+                  data: [23984, 10374, 7554, 4676],
+                  backgroundColor: ['#1e3a8a', '#0d9488', '#2563eb', '#6366f1'],
+                  borderRadius: 6,
+                  yAxisID: 'y'
+                },
+                {
+                  label: '영업이익률 (%)',
+                  data: [14.0, 36.3, 23.0, 26.9],
+                  type: 'line',
+                  borderColor: '#d97706',
+                  backgroundColor: '#d97706',
+                  borderWidth: 2.5,
+                  pointRadius: 4,
+                  yAxisID: 'y1'
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } },
+              scales: {
+                y: { beginAtZero: true, title: { display: true, text: '$M' }, grid: { color: '#f1f5f9' } },
+                y1: { beginAtZero: true, max: 45, position: 'right', title: { display: true, text: '%' }, grid: { drawOnChartArea: false } }
+              }
+            }
+          });
+        }
+
+        // 2. XtalPi Segment Revenue Trend (RMB M)
+        const ctxXtal = document.getElementById('chart-xtalpi');
+        if (ctxXtal) {
+          state.charts.xtalpi = new Chart(ctxXtal, {
+            type: 'bar',
+            data: {
+              labels: ['FY2024', 'FY2025', 'H1 2025', 'H1 2026'],
+              datasets: [
+                {
+                  label: 'Drug Discovery',
+                  data: [103.7, 537.9, 435.2, 200.1],
+                  backgroundColor: '#1d4ed8',
+                  borderRadius: 4
+                },
+                {
+                  label: 'AI4S Intelligent',
+                  data: [162.8, 264.7, 81.9, 193.5],
+                  backgroundColor: '#0d9488',
+                  borderRadius: 4
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } },
+              scales: {
+                x: { stacked: true },
+                y: { stacked: true, beginAtZero: true, title: { display: true, text: 'RMB 백만' }, grid: { color: '#f1f5f9' } }
+              }
+            }
+          });
+        }
+
+        // 3. Insilico Medicine Revenue & Core Operating Profit (USD M)
+        const ctxInsilico = document.getElementById('chart-insilico');
+        if (ctxInsilico) {
+          state.charts.insilico = new Chart(ctxInsilico, {
+            type: 'bar',
+            data: {
+              labels: ['FY2024', 'FY2025', 'H1 2025', 'H1 2026'],
+              datasets: [
+                {
+                  label: '총매출 ($M)',
+                  data: [85.83, 56.24, 27.46, 106.30],
+                  backgroundColor: '#2563eb',
+                  borderRadius: 4
+                },
+                {
+                  label: '핵심 영업이익 ($M)',
+                  data: [-37.51, -65.26, -24.43, 28.27],
+                  backgroundColor: ['#e11d48', '#e11d48', '#e11d48', '#059669'],
+                  borderRadius: 4
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } },
+              scales: {
+                y: { title: { display: true, text: 'USD $M' }, grid: { color: '#f1f5f9' } }
+              }
+            }
+          });
+        }
+
+        // 4. Ginkgo Bioworks Revenue vs Cell Eng Segment Op Loss (USD M)
+        const ctxGinkgo = document.getElementById('chart-ginkgo');
+        if (ctxGinkgo) {
+          state.charts.ginkgo = new Chart(ctxGinkgo, {
+            type: 'bar',
+            data: {
+              labels: ['FY2024', 'FY2025', '9M25(계속)', '9M26(계속)'],
+              datasets: [
+                {
+                  label: 'Cell Eng 매출 ($M)',
+                  data: [173.97, 132.75, 106.74, 67.34],
+                  backgroundColor: '#0d9488',
+                  borderRadius: 4
+                },
+                {
+                  label: 'Cell Eng 영업손실 ($M)',
+                  data: [-218.57, -95.53, -83.32, -58.77],
+                  backgroundColor: '#e11d48',
+                  borderRadius: 4
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } },
+              scales: {
+                y: { title: { display: true, text: 'USD $M' }, grid: { color: '#f1f5f9' } }
+              }
+            }
+          });
+        }
+
+        // 5. Domestic 5 Listed Companies FY2025 Revenue (Log Scale, KRW 100M)
+        const ctxDomestic = document.getElementById('chart-domestic');
+        if (ctxDomestic) {
+          state.charts.domestic = new Chart(ctxDomestic, {
+            type: 'bar',
+            data: {
+              labels: ['JW홀딩스', '바이오니아', '파크시스템스', '토모큐브', '큐리오시스'],
+              datasets: [
+                {
+                  label: '2025년 매출 (억 원)',
+                  data: [9696, 3301.1, 2056.1, 113.1, 73],
+                  backgroundColor: ['#1e3a8a', '#475569', '#0d9488', '#6366f1', '#94a3b8'],
+                  borderRadius: 5
+                }
+              ]
+            },
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: {
+                  type: 'logarithmic',
+                  min: 10,
+                  title: { display: true, text: '억 원 (로그 스케일)' },
+                  grid: { color: '#f1f5f9' }
+                }
+              }
+            }
+          });
+        }
+      }
+
+      buildToc();
+      initCharts();
+      goToSlide(0);
+    })();
+  </script>
+</body>
+</html>
