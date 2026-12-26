@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeeCap_StockBriefing_Mobile(26.11-12)</title>
+  <style>
+    :root {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-card-elev: #162033;
+      --bg-fact: rgba(56, 189, 248, 0.08);
+      --border-fact: rgba(56, 189, 248, 0.28);
+      --bg-risk: rgba(251, 146, 60, 0.08);
+      --border-risk: rgba(251, 146, 60, 0.30);
+      --border-card: rgba(148, 163, 184, 0.20);
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --npay-green: #03c75a;
+
+      --green-bg: linear-gradient(135deg, #065f46, #047857);
+      --green-border: #34d399;
+      --yellow-bg: linear-gradient(135deg, #854d0e, #b45309);
+      --yellow-border: #fbbf24;
+      --red-bg: linear-gradient(135deg, #991b1b, #b91c1c);
+      --red-border: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, #0b1120 45%, #070b14 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Sticky Navigation & Controls */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.90);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 14px 20px;
+    }
+
+    .top-bar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: rgba(148, 163, 184, 0.12);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      background: rgba(30, 41, 59, 0.72);
+      color: var(--text-sub);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: rgba(248, 250, 252, 0.5);
+      color: #fff;
+    }
+
+    .filter-btn.active {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #fff;
+    }
+
+    .right-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      width: 200px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: #60a5fa;
+    }
+
+    .view-toggle {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.72);
+      color: var(--text-sub);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .view-toggle:hover {
+      color: #fff;
+      border-color: #94a3b8;
+    }
+
+    /* Main Responsive Grid */
+    .deck-container {
+      max-width: 1440px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .deck-container.single-col {
+      max-width: 560px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 1180px) {
+      .deck-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 740px) {
+      .top-bar {
+        padding: 12px 14px;
+      }
+      .deck-container {
+        grid-template-columns: 1fr;
+        padding: 0 12px;
+        gap: 18px;
+      }
+      .search-input {
+        width: 100%;
+      }
+      .view-toggle {
+        display: none;
+      }
+    }
+
+    /* Individual Briefing Card */
+    .brief-card {
+      background: linear-gradient(180deg, #131c31 0%, #0f172a 100%);
+      border: 1px solid var(--border-card);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38);
+      min-height: 760px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .brief-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(148, 163, 184, 0.40);
+    }
+
+    .brief-card.hidden {
+      display: none;
+    }
+
+    .intro-card {
+      background: linear-gradient(180deg, #172554 0%, #0f172a 100%);
+      border-color: rgba(96, 165, 250, 0.35);
+    }
+
+    .card-inner {
+      padding: 18px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    /* Header */
+    .card-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #93c5fd;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .badge-date:hover {
+      background: rgba(37, 99, 235, 0.38);
+    }
+
+    .badge-intro {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(251, 191, 36, 0.38);
+    }
+
+    .page-num {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .company-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .intro-title {
+      font-size: 1.12rem;
+      line-height: 1.35;
+    }
+
+    .ticker-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.30);
+    }
+
+    .sector-intro {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+
+    /* Equal 3-Part Vertical Split for Company Cards */
+    .three-part-grid {
+      display: grid;
+      grid-template-rows: 1fr 1fr 1fr;
+      gap: 10px;
+      flex: 1;
+    }
+
+    /* Intro 2-Part Split */
+    .intro-body {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .content-box {
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 6px;
+      min-height: 0;
+    }
+
+    .fact-box {
+      background: var(--bg-fact);
+      border: 1px solid var(--border-fact);
+    }
+
+    .risk-box {
+      background: var(--bg-risk);
+      border: 1px solid var(--border-risk);
+    }
+
+    .box-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #e2e8f0;
+      letter-spacing: -0.01em;
+    }
+
+    .fact-box .box-title {
+      color: #7dd3fc;
+    }
+
+    .risk-box .box-title {
+      color: #fdba74;
+    }
+
+    .box-text {
+      font-size: 0.835rem;
+      color: #e2e8f0;
+      line-height: 1.54;
+      word-break: keep-all;
+    }
+
+    /* Weekly Chart Box (Npay Securities) */
+    .chart-box {
+      background: #ffffff;
+      border: 1.5px solid rgba(3, 199, 90, 0.72);
+      padding: 9px 10px 8px;
+      gap: 6px;
+      justify-content: space-between;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .chart-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .npay-badge {
+      background: var(--npay-green);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .chart-hint {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #059669;
+    }
+
+    .chart-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      min-height: 132px;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      text-decoration: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .chart-link img {
+      width: 100%;
+      height: 100%;
+      max-height: 165px;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    .press-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: rgba(3, 199, 90, 0.14);
+      overflow: hidden;
+    }
+
+    .press-progress-bar {
+      width: 0%;
+      height: 100%;
+      background: var(--npay-green);
+      transition: none;
+    }
+
+    .chart-link.pressing .press-progress-bar {
+      width: 100%;
+      transition: width 550ms linear;
+    }
+
+    /* Bottom Traffic-Light Verdict Banner */
+    .verdict-banner {
+      padding: 13px 16px 15px;
+      border-top: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .banner-green {
+      background: var(--green-bg);
+      border-top-color: var(--green-border);
+    }
+
+    .banner-yellow {
+      background: var(--yellow-bg);
+      border-top-color: var(--yellow-border);
+    }
+
+    .banner-red {
+      background: var(--red-bg);
+      border-top-color: var(--red-border);
+    }
+
+    .verdict-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .verdict-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.28);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .verdict-headline {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .verdict-detail {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    /* Empty State & Footer */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .page-footer {
+      max-width: 1440px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--npay-green);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-row">
+        <div class="brand-title">
+          <h1>LeeCap_StockBriefing_Mobile(26.11-12)</h1>
+          <span class="brand-sub">이반장tv 주식 수사반장 · 9편 27개 기업 + 투자원칙 3장</span>
+        </div>
+        <span class="brand-sub" id="visibleCount">표시 중: 30장</span>
+      </div>
+      <div class="controls-row">
+        <div class="filter-pills" role="tablist" aria-label="신호등 필터">
+          <button class="filter-btn active" data-filter="all">전체 (30)</button>
+          <button class="filter-btn" data-filter="intro">📘 투자원칙 (3)</button>
+          <button class="filter-btn" data-filter="green">🟢 초록 긍정 (1)</button>
+          <button class="filter-btn" data-filter="yellow">🟡 노랑 관망 (10)</button>
+          <button class="filter-btn" data-filter="red">🔴 빨강 주의 (16)</button>
+        </div>
+        <div class="right-tools">
+          <input type="search" id="searchInput" class="search-input" placeholder="기업명·티커·날짜 검색..." aria-label="기업명 또는 티커 검색" />
+          <button type="button" id="viewToggle" class="view-toggle">1열 집중 보기</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="deck-container" id="deckContainer">
+    
+    <article class="brief-card intro-card" data-category="intro" data-search="실적은 &#x27;필요조건&#x27;일 뿐 &#x27;필요충분조건&#x27;이 아니다 선반영·과유불급·시장 사이클의 원리 투자원칙">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <span class="badge-date badge-intro">📘 투자 원칙 01</span>
+            <span class="page-num">INTRO 01 / 03</span>
+          </div>
+          <h2 class="company-title intro-title">실적은 &#x27;필요조건&#x27;일 뿐 &#x27;필요충분조건&#x27;이 아니다</h2>
+          <p class="sector-intro">선반영·과유불급·시장 사이클의 원리</p>
+        </header>
+
+        <div class="intro-body">
+          <section class="content-box fact-box">
+            <div class="box-title">📌 선반영과 &#x27;약발 종료&#x27;를 인정하라</div>
+            <p class="box-text">아무리 사상 최대 실적과 역대급 수주잔고가 나와도 주가가 이미 7~10배 이상 선반영했다면 추가 상승은 어렵습니다. 기존 호재보다 훨씬 더 강한 성장 가속도가 나오지 않는 한 주가는 하락하며, 대형주가 급등한 뒤에는 수년간 긴 조정 후유증이 뒤따릅니다.</p>
+          </section>
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 군중 심리와 연속 갭의 경고</div>
+            <p class="box-text">방송과 유튜브에서 모두가 한목소리로 외칠 때가 대개 꼭지이며, 짧은 기간에 연속으로 발생한 갭은 결국 메워지는 속성이 있습니다. 상승장에서는 모든 나무가 푸르러 보이지만 하락장(단풍철)이 와야 진짜 기업의 본색과 실력이 드러납니다.</p>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-yellow">
+        <div class="verdict-top">
+          <span class="verdict-pill">🟡 핵심 원칙 01</span>
+          <strong class="verdict-headline">좋은 회사 ≠ 지금 사야 할 주식</strong>
+        </div>
+        <p class="verdict-detail">실적 호조를 근거로 고점 물타기를 반복하지 말고, 이미 주가에 수년 치 기대가 선반영되었는지 먼저 점검해야 합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card intro-card" data-category="intro" data-search="차트·저평가·테마의 함정에서 벗어나라 천장과 바닥은 후행적으로만 확인된다 투자원칙">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <span class="badge-date badge-intro">📘 투자 원칙 02</span>
+            <span class="page-num">INTRO 02 / 03</span>
+          </div>
+          <h2 class="company-title intro-title">차트·저평가·테마의 함정에서 벗어나라</h2>
+          <p class="sector-intro">천장과 바닥은 후행적으로만 확인된다</p>
+        </header>
+
+        <div class="intro-body">
+          <section class="content-box fact-box">
+            <div class="box-title">📌 &#x27;싸 보인다&#x27;는 착각과 횡보의 함정</div>
+            <p class="box-text">고점 대비 반토막이나 70% 이상 하락했다고 무조건 저평가가 아니며, 매력이 없는 기업은 오랜 기간 저평가에 갇힙니다. 급등 후 고점 부근의 횡보를 &#x27;에너지 응집&#x27;으로 오해하거나 차트 모양만 보고 진입하면 구조적 하락에 물리기 쉽습니다.</p>
+          </section>
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 단일 모멘텀과 숨겨진 리스크 점검</div>
+            <p class="box-text">단일 고객·단일 제품(원소스) 의존, 저마진 유통(상사형) 구조, CB 전환 오버행, 자회사 풋옵션, 지배구조·승계 분쟁은 실적 숫자 뒤에 숨어 주가를 누릅니다. 특히 바이오·테마주는 임상 결과나 일회성 정책 변수에 따라 변동성이 극심하므로 공시와 구조를 끝까지 추적해야 합니다.</p>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 핵심 원칙 02</span>
+          <strong class="verdict-headline">발바닥 매수·상투 매도의 환상을 버려라</strong>
+        </div>
+        <p class="verdict-detail">천장과 바닥을 맞히려는 욕심 대신 무릎 아래·어깨 위 구간을 판단하는 기준을 세우고, 사업 구조와 수급을 함께 공부해야 합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card intro-card" data-category="intro" data-search="소를 잃기 전에 외양간을 고쳐라 100세 시대, 기본기와 빠른 인정이 계좌를 지킨다 투자원칙">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <span class="badge-date badge-intro">📘 투자 원칙 03</span>
+            <span class="page-num">INTRO 03 / 03</span>
+          </div>
+          <h2 class="company-title intro-title">소를 잃기 전에 외양간을 고쳐라</h2>
+          <p class="sector-intro">100세 시대, 기본기와 빠른 인정이 계좌를 지킨다</p>
+        </header>
+
+        <div class="intro-body">
+          <section class="content-box fact-box">
+            <div class="box-title">📌 워런 버핏과 기본기(빌드업)의 힘</div>
+            <p class="box-text">워런 버핏이 만 65세 이후 자산의 90% 이상을 일궜듯, 100세 시대에 근로소득의 한계를 보완할 투자 공부는 나이와 무관한 필수 과제입니다. 한 방의 요행 대신 히딩크·벤투 감독처럼 조롱받더라도 기본기를 착실히 쌓아야 상승장과 하락장을 모두 이겨냅니다.</p>
+          </section>
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 위기를 외면하지 말고 기회로 이동하라</div>
+            <p class="box-text">투자자가 실패하는 이유는 시장이 나빠서가 아니라, 허술한 외양간을 고치지 않고 틀린 판단을 인정하지 않기 때문입니다. 이미 추세가 꺾인 종목에 &#x27;본전만 오면 탈출하겠다&#x27;는 미련으로 묶여 있기보다, 현실을 인정하고 새로운 기회의 영역을 찾아야 합니다.</p>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-green">
+        <div class="verdict-top">
+          <span class="verdict-pill">🟢 핵심 원칙 03</span>
+          <strong class="verdict-headline">스스로의 실력만큼만 투자하고 책임져라</strong>
+        </div>
+        <p class="verdict-detail">누군가의 말에 맹목적으로 의지하지 말고, 내 실력과 기준을 키워 위기의 구간을 피하고 기회의 구간에서 행동으로 옮기십시오.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="red" data-search="LG이노텍 011070 애플향 카메라 모듈(광학솔루션) 및 반도체 기판(FC-BGA) 전문기업 26.10.31 빨강 · 주의/교체">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=Tb_QS564jnc" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.10.31 ↗</a>
+            <span class="page-num">01 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">LG이노텍</h2>
+            <span class="ticker-code">011070</span>
+          </div>
+          <p class="sector-intro">애플향 카메라 모듈(광학솔루션) 및 반도체 기판(FC-BGA) 전문기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">매출의 80% 이상이 애플 아이폰에 납품하는 광학솔루션(카메라 모듈)에서 나오며, 연매출 20조 원 이상의 대형 부품사입니다. 고부가 반도체 기판(FC-BGA)을 담당하는 패키지솔루션과 차량·로봇용 비전 센싱 모듈을 차세대 성장축으로 육성하고 있습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">광학솔루션은 재료비 비중이 높아 영업이익률이 2~4%에 불과하고 원달러 환율 변동에 따라 분기 이익이 크게 출렁입니다. FC-BGA는 전체 매출의 9% 수준인 후발주자임에도 2028년 스토리까지 과도하게 선반영된 뒤 고점 대비 80% 이상 급락하며 시장 인식이 다시 저성장 아이폰 부품주로 회귀했습니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/011070/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/011070/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="LG이노텍 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/011070.png"
+                   alt="LG이노텍(011070) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/011070.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 빨강 · 주의/교체</span>
+          <strong class="verdict-headline">선반영 후유증 심각, 1~3년 소외 우려</strong>
+        </div>
+        <p class="verdict-detail">기판 사업의 의미 있는 실적이 확인되기 전까지 주가 반등이 어렵습니다. 미련을 버리고 새로운 대안을 찾는 편이 합리적입니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="yellow" data-search="로보티즈 108490 휴머노이드 로봇 관절용 스마트 액추에이터(다이나믹셀) 글로벌 표준 기업 26.10.31 노랑 · 관망/실적확인">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=Tb_QS564jnc" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.10.31 ↗</a>
+            <span class="page-num">02 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">로보티즈</h2>
+            <span class="ticker-code">108490</span>
+          </div>
+          <p class="sector-intro">휴머노이드 로봇 관절용 스마트 액추에이터(다이나믹셀) 글로벌 표준 기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">적자였던 자율주행 배송로봇을 물적분할해 사실상 매출 100%가 로봇 핵심 관절 부품인 액추에이터(다이나믹셀)에서 발생합니다. 20년 이상의 업력과 100여 종의 라인업으로 글로벌 빅테크와 연구소의 표준으로 자리 잡았으며, 내년 생산능력(CAPA)을 150만 개로 3배 증설할 예정입니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">2020년 저점 대비 84배 가까이 폭등하며 2028년 이후의 목표 영업이익까지 주가에 미리 당겨 써 현재 밸류에이션 설명이 어렵습니다. 허깅페이스 관련 공급 요청도 연구·교육용 플랫폼 중심이라 본격적인 산업용 휴머노이드 양산과는 아직 거리가 있습니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/108490/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/108490/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="로보티즈 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/108490.png"
+                   alt="로보티즈(108490) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/108490.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-yellow">
+        <div class="verdict-top">
+          <span class="verdict-pill">🟡 노랑 · 관망/실적확인</span>
+          <strong class="verdict-headline">기술력은 최상급이나 과열 부담, 지금 타이밍 비추</strong>
+        </div>
+        <p class="verdict-detail">장기 성장성을 믿는 초장기 관점이 아니라면 당분간 단순 로봇 테마주 변동성에 갇힐 가능성이 높습니다. 추격 매수를 자제하고 관망해야 합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="red" data-search="일진다이아 081000 공업용 합성 다이아몬드 및 수소탱크(자회사 일진하이솔루스) 제조기업 26.10.31 빨강 · 주의/교체">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=Tb_QS564jnc" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.10.31 ↗</a>
+            <span class="page-num">03 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">일진다이아</h2>
+            <span class="ticker-code">081000</span>
+          </div>
+          <p class="sector-intro">공업용 합성 다이아몬드 및 수소탱크(자회사 일진하이솔루스) 제조기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">매출의 70%는 건설·자동차·반도체 공구 소재로 쓰이는 공업용 합성 다이아몬드와 초경합금에서, 30%는 지분 70%를 보유한 자회사 일진하이솔루스의 복합소재에서 발생합니다. 일진하이솔루스는 현대차 넥쏘에 700바급 타입4 수소탱크를 사실상 독과점 공급하고 있습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">중국 저가 공세와 자회사 일진하이솔루스의 부진(단독 영업손실 112억 원)이 겹치며 2023~2025년 3년 연속 연결 영업적자를 기록했습니다. 본업 다이아몬드는 성장성이 부족하고 수소차 시장은 경제성·안전성 우려로 위축돼, 최근 주가도 영일만 시추·중국 수출통제 등 일회성 테마에만 반응하고 있습니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/081000/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/081000/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="일진다이아 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/081000.png"
+                   alt="일진다이아(081000) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/081000.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 빨강 · 주의/교체</span>
+          <strong class="verdict-headline">3년 연속 적자·모멘텀 부재, 단순 테마주화</strong>
+        </div>
+        <p class="verdict-detail">일시적 환율 효과 외에 뚜렷한 업황 개선 동력이 없고 주봉상 하락 추세 돌파도 쉽지 않습니다. 긍정적으로 보기 어려운 구간입니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="yellow" data-search="효성중공업 298040 미국 765kV 초고압 변압기 시장 1위 전력기기·중공업 대표기업 26.11.07 노랑 · 관망/실적확인">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=-dfbGgQoBG8" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.11.07 ↗</a>
+            <span class="page-num">04 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">효성중공업</h2>
+            <span class="ticker-code">298040</span>
+          </div>
+          <p class="sector-intro">미국 765kV 초고압 변압기 시장 1위 전력기기·중공업 대표기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">중공업과 건설 매출 비중은 7:3이지만 영업이익의 95%가 변압기·차단기 등 전력기기 중공업 부문에서 창출됩니다. 진입장벽이 극도로 높은 765kV급 대용량 변압기에서 미국 시장 절반을 점유하며, 현지 멤피스 공장을 보유해 수주잔고가 19조 원으로 역대 최대치를 경신했습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">2023년 이후 주가가 480만 원대까지 과도하게 급등한 뒤, AI 산업 불신과 환율 하락·매출 이연에 따른 3분기 실적 부진으로 고점 대비 반토막 이상 하락했습니다. 미국 중간선거 이후 데이터센터 증설 속도 조절 우려가 겹치며 과거와 같은 가파른 성장 기울기를 유지하기 어려워졌습니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/298040/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/298040/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="효성중공업 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/298040.png"
+                   alt="효성중공업(298040) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/298040.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-yellow">
+        <div class="verdict-top">
+          <span class="verdict-pill">🟡 노랑 · 관망/실적확인</span>
+          <strong class="verdict-headline">고밸류 해소로 급락 제한적, 다만 V자 반등 불가</strong>
+        </div>
+        <p class="verdict-detail">4분기 북미 고마진 물량 인식과 PER 18배 수준 하락으로 바닥은 다지겠으나, 큰 시세 직후라 향후 몇 년간 강한 상승은 기대하기 어렵습니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="red" data-search="메타바이오메드 059210 치과용 근관충전재 세계 1위 및 생분해성 봉합원사 수출 기업 26.11.07 빨강 · 주의/교체">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=-dfbGgQoBG8" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.11.07 ↗</a>
+            <span class="page-num">05 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">메타바이오메드</h2>
+            <span class="ticker-code">059210</span>
+          </div>
+          <p class="sector-intro">치과용 근관충전재 세계 1위 및 생분해성 봉합원사 수출 기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">치과용 재료(덴탈) 50%와 수술용 녹는 실 원료인 생분해성 봉합사 40%가 주력이며, 전체 매출의 약 90%가 해외 수출에서 발생합니다. 봉합사 글로벌 공급 부족에 힘입어 2025년 연매출 1,000억 원을 돌파했고, 배당 확대와 자사주 소각 등 주주환원도 강화하고 있습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">2023년 발행한 8회차 CB 전환 물량(기존 주식의 약 20%, 480만 주)이 수급 부담으로 작용하고 있으며, 2026년 실적도 기저효과와 수출 제약으로 소폭 감소했습니다. 신성장 동력으로 내세운 PDO 필러·미용기기 시장은 이미 치열한 레드오션이라 2030년 매출 5,000억 목표 달성이 쉽지 않아 보입니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/059210/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/059210/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="메타바이오메드 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/059210.png"
+                   alt="메타바이오메드(059210) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/059210.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 빨강 · 주의/교체</span>
+          <strong class="verdict-headline">오버행 부담·레드오션 한계, 반등 시 탈출 권장</strong>
+        </div>
+        <p class="verdict-detail">월봉상 크게 뽑지 않은 차트에 속기 쉬우나 기업 내용상 현재 주가가 적정 수준에 불과합니다. 반등 시 정리하고 다른 대안을 찾는 편이 낫습니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="yellow" data-search="쎄트렉아이 099320 초고해상도(25cm급) 중소형 인공위성 시스템 및 위성영상 서비스 기업 26.11.07 노랑 · 관망/실적확인">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=-dfbGgQoBG8" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.11.07 ↗</a>
+            <span class="page-num">06 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">쎄트렉아이</h2>
+            <span class="ticker-code">099320</span>
+          </div>
+          <p class="sector-intro">초고해상도(25cm급) 중소형 인공위성 시스템 및 위성영상 서비스 기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">한화에어로스페이스가 최대주주(약 34%)인 국내 대표 인공위성 기업으로, 위성 본체·광학 탑재체·지상체 개발 역량을 모두 보유하고 있습니다. 25cm급 자체 위성(스페이스아이-T)을 통한 유럽 임대 계약과 2,831억 원 규모 해외 수주로 수주잔고가 5,500억 원까지 급증하며 서비스업으로 도약 중입니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">스페이스X 상장 기대감으로 주가가 22만 원까지 버블이 낀 뒤, 상장 이후 자금 이탈과 함께 5만 원대까지 고점 대비 약 80% 폭락했습니다. 펀더멘털과 기술력은 양호하나 급등락 후유증으로 수급이 크게 훼손돼 단기간에 추세를 되돌릴 강력한 모멘텀이 부족합니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/099320/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/099320/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="쎄트렉아이 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/099320.png"
+                   alt="쎄트렉아이(099320) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/099320.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-yellow">
+        <div class="verdict-top">
+          <span class="verdict-pill">🟡 노랑 · 관망/실적확인</span>
+          <strong class="verdict-headline">기술력·수주는 탄탄하나 버블 붕괴 후유증 관망</strong>
+        </div>
+        <p class="verdict-detail">중국 저가 공세에서 자유로운 안보 자산이자 실적도 개선 중이지만, 단기 수급 공백이 커 바닥 확인과 시간 조정이 필요합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="red" data-search="LIG디펜스앤에어로스페이스 079550 천궁-II 등 정밀타격 유도무기 중심 방산·항공우주 기업 (구 LIG넥스원) 26.11.14 빨강 · 주의/교체">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=rLrnI3VxDQU" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.11.14 ↗</a>
+            <span class="page-num">07 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">LIG디펜스앤에어로스페이스</h2>
+            <span class="ticker-code">079550</span>
+          </div>
+          <p class="sector-intro">천궁-II 등 정밀타격 유도무기 중심 방산·항공우주 기업 (구 LIG넥스원)</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">매출의 약 60%가 한국형 패트리어트로 불리는 천궁-II 등 정밀타격 유도무기(PGM)에서 발생합니다. 미국 패트리어트 대비 우수한 가성비와 빠른 납기를 바탕으로 UAE·사우디·이라크 등 중동 3개국을 확보하며 24조 원 이상의 수주잔고를 쌓았습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">방사청 뇌물 공여 사건으로 24개월 입찰 참가 자격 제한 제재(집행정지 인용 여부가 관건)라는 치명적 리스크에 직면했습니다. 2분기 영업이익이 전분기 대비 크게 꺾였고, 중동 전쟁 소강·종전 가능성과 2~3년 치 호재 선반영으로 고점 대비 70% 하락한 현재도 밸류 매력이 크지 않습니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/079550/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/079550/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="LIG디펜스앤에어로스페이스 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/079550.png"
+                   alt="LIG디펜스앤에어로스페이스(079550) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/079550.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 빨강 · 주의/교체</span>
+          <strong class="verdict-headline">입찰제재 리스크·방산 사이클 종료, 희망 없음</strong>
+        </div>
+        <p class="verdict-detail">기존 잔고 덕에 당장 매출은 유지되더라도 &#x27;주식나라 법&#x27;상 방산 섹터의 상승 주기는 끝났습니다. 실적에 미련 두지 말고 냉정히 판단해야 합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="red" data-search="대한조선 439260 수에즈막스급 중대형 원유운반선(탱커) 특화 고수익 중형 조선사 26.11.14 빨강 · 주의/교체">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=rLrnI3VxDQU" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.11.14 ↗</a>
+            <span class="page-num">08 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">대한조선</h2>
+            <span class="ticker-code">439260</span>
+          </div>
+          <p class="sector-intro">수에즈막스급 중대형 원유운반선(탱커) 특화 고수익 중형 조선사</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">매출의 약 98%가 수에즈막스급 중대형 탱커에 집중돼 있으며, 동일 선종 반복 건조를 통해 매출원가율을 75%까지 낮췄습니다. 그 결과 영업이익률이 27%에 달해 국내 대형 조선 3사를 압도하는 수익성을 기록 중이며, 2029년까지 3.5년 치 일감을 확보했습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">해남 드라이도크가 1기뿐이라 연간 생산량이 13척으로 제한돼 매출 외형 확대가 어렵고, 안다H자산운용의 25% 지분 락업 해제로 상시 오버행 우려가 큽니다. 조선주는 개별 실적보다 업황 사이클이 절대적인데, 수주에서 매출로 화제가 넘어간 현시점은 사이클 막바지이며 주가도 중요 저점을 이탈했습니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/439260/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/439260/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="대한조선 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/439260.png"
+                   alt="대한조선(439260) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/439260.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 빨강 · 주의/교체</span>
+          <strong class="verdict-headline">도크 한계·오버행·조선 사이클 꺾임, 처분 권장</strong>
+        </div>
+        <p class="verdict-detail">PER 4배 수준의 저밸류나 7,700억 현금만 보고 접근하면 위험합니다. 하락 추세가 끝나지 않았으므로 반등 시 정리하고 다른 대안을 찾는 게 낫습니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="green" data-search="HK이노엔 195940 국내 1위 P-CAB 신약 &#x27;케이캡&#x27;·수액·숙취해소제(컨디션) 보유 제약사 26.11.14 초록 · 긍정/기대">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=rLrnI3VxDQU" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.11.14 ↗</a>
+            <span class="page-num">09 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">HK이노엔</h2>
+            <span class="ticker-code">195940</span>
+          </div>
+          <p class="sector-intro">국내 1위 P-CAB 신약 &#x27;케이캡&#x27;·수액·숙취해소제(컨디션) 보유 제약사</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">한국콜마가 대주주이며 전문의약품(ETC) 90%, 헬스앤뷰티(컨디션 등) 10%의 매출 구조를 갖추고 있습니다. 핵심 제품인 국산 30호 신약 케이캡(P-CAB 계열)은 기존 PPI 대비 빠른 약효와 식전·식후 무관 복용 편의성으로 국내 1위를 지키고 있으며, 55개국 수출 계약을 체결했습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">국내 제약 시장 포화와 경쟁 약물 등장으로 케이캡 국내 점유율이 60%에서 54%로 소폭 하락했고, 증시 수급이 AI·반도체로 쏠리며 제약 섹터 자체가 소외돼 있습니다. 미국 상업화 구조도 원료 공급 중심이라 파트너사(브레인트리)의 생산시설 실사 통과와 판매 성과 확인이 필요합니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/195940/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/195940/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="HK이노엔 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/195940.png"
+                   alt="HK이노엔(195940) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/195940.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-green">
+        <div class="verdict-top">
+          <span class="verdict-pill">🟢 초록 · 긍정/기대</span>
+          <strong class="verdict-headline">상장 후 최저가·미국 FDA 승인 임박, 홀딩 유효</strong>
+        </div>
+        <p class="verdict-detail">주가가 상장 후 최저가 구간이라 가격 부담이 없고, 빠르면 내년 1분기 4조 원 규모 미국 시장 문이 열립니다. 수급만 붙으면 비전이 보이는 종목입니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="red" data-search="신세계 004170 강남점·명동 본점 중심 백화점·면세점·호텔/고속터미널 유통 대기업 26.11.21 빨강 · 주의/교체">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=pWK9FpYliHA" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.11.21 ↗</a>
+            <span class="page-num">10 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">신세계</h2>
+            <span class="ticker-code">004170</span>
+          </div>
+          <p class="sector-intro">강남점·명동 본점 중심 백화점·면세점·호텔/고속터미널 유통 대기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">연매출 약 5조 원 중 백화점이 매출 40%·영업이익 65%를 차지하는 핵심이며, 신세계센트럴(메리어트 호텔·고속터미널)이 영업이익의 20%를 담당합니다. 강남점 거래액 3조 원 돌파, 본점 리뉴얼 효과, 인천공항 DF2 적자 면세점 철수, 분기 배당 확대 및 자사주 소각 등 내실은 견조합니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">20년 가까이 소외되던 대형주가 증시 자산효과·환율·외국인 유입에 힘입어 단기간에 7배 폭등하며 나올 수 있는 모든 호재를 미리 당겨 썼습니다. 이후 자산효과와 환율 엔진이 식으며 고점 대비 약 70% 급락했고, PER 5~6배로 보여도 외부 변수 민감도와 대형주 급등 후유증이 큽니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/004170/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/004170/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="신세계 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/004170.png"
+                   alt="신세계(004170) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/004170.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 빨강 · 주의/교체</span>
+          <strong class="verdict-headline">7배 폭등 후 대형주 후유증, 수년간 솟아날 구멍 없음</strong>
+        </div>
+        <p class="verdict-detail">고속터미널 재개발이나 주주환원 기대감이 있더라도, 7배 급등한 대형주는 수년간 쉬어갈 수밖에 없습니다. 보수적 대응이 필요합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="red" data-search="에스앤디 260970 삼양식품 &#x27;불닭볶음면&#x27; 핵심 소스 원료 독점 공급 식품소재 기업 26.11.21 빨강 · 주의/교체">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=pWK9FpYliHA" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.11.21 ↗</a>
+            <span class="page-num">11 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">에스앤디</h2>
+            <span class="ticker-code">260970</span>
+          </div>
+          <p class="sector-intro">삼양식품 &#x27;불닭볶음면&#x27; 핵심 소스 원료 독점 공급 식품소재 기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">라면·스낵 조미소재와 건강기능식품을 제조하며, 전체 매출의 70~80%가 삼양식품 불닭볶음면 스프·액상소스 핵심 원료 독점 공급에서 발생합니다. 불닭의 글로벌 수출 호조에 맞춰 연간 생산능력을 4만 5,500톤으로 80% 증설하며 실적이 가파르게 성장했습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">바닥 대비 10배 이상 급등한 뒤 삼양식품의 스프 제조사(GNF) 인수에 따른 내재화 우려로 주가가 급락했고, 식품 섹터 수급 공백까지 겹쳤습니다. 대표의 장남 지분 증여(약 20%)에 따른 증여세 산정 기간(내년 1월까지)으로 주가 부양 의지가 낮고, 불닭 &#x27;원소스&#x27; 외 사업 다변화가 부족합니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/260970/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/260970/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="에스앤디 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/260970.png"
+                   alt="에스앤디(260970) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/260970.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 빨강 · 주의/교체</span>
+          <strong class="verdict-headline">원소스 한계·증여 구간·추가 모멘텀 부재</strong>
+        </div>
+        <p class="verdict-detail">실적은 필요조건일 뿐이며 이미 알려진 불닭 호재를 뛰어넘을 새 동력이 없습니다. K-푸드 반등 기대감만으로 보유하기엔 비전이 약합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="red" data-search="트루엔 417790 국내 공공 조달 1위 AI 지능형 IP카메라 및 IoT 홈캠(이글루) 기업 26.11.21 빨강 · 주의/교체">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=pWK9FpYliHA" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.11.21 ↗</a>
+            <span class="page-num">12 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">트루엔</h2>
+            <span class="ticker-code">417790</span>
+          </div>
+          <p class="sector-intro">국내 공공 조달 1위 AI 지능형 IP카메라 및 IoT 홈캠(이글루) 기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">매출의 85%가 공공기관·지자체용 AI 지능형 IP카메라(방범·주차단속 등)에서 나오며, 국내 공공 조달 시장 점유율 40%로 1위입니다. 국정원 보안 인증 장벽과 중국산 배제 정책 덕분에 공공 납품임에도 20%대의 높은 영업이익률을 유지하고 있습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">국내 매출이 100% 공공 예산에 종속돼 있어 조기 대선·지방선거 등 정치 일정에 따라 예산 집행이 멈추면 실적이 바로 역성장하는 구조적 한계가 있습니다. 미국·인도·일본 등 중국산 배제 반사이익으로 해외와 B2C(이글루) 확장을 추진 중이나 아직 매출 비중이 미미합니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/417790/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/417790/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="트루엔 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/417790.png"
+                   alt="트루엔(417790) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/417790.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 빨강 · 주의/교체</span>
+          <strong class="verdict-headline">안전마진은 있으나 성장 매력 부재, 장기 저평가 우려</strong>
+        </div>
+        <p class="verdict-detail">해외 수주가 실제 숫자로 크게 찍히기 전까지 주가 탄력이 매우 제한적입니다. 싸 보인다는 이유만으로 접근할 매력적인 종목은 아닙니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="yellow" data-search="인제니아테라퓨틱스 950260 혈관 정상화(Tie2) 기전 항체신약 개발 미국 법인 바이오텍 (KDR) 26.11.28 노랑 · 관망/실적확인">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=vLONpau9r4c" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.11.28 ↗</a>
+            <span class="page-num">13 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">인제니아테라퓨틱스</h2>
+            <span class="ticker-code">950260</span>
+          </div>
+          <p class="sector-intro">혈관 정상화(Tie2) 기전 항체신약 개발 미국 법인 바이오텍 (KDR)</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">기존 VEGF 억제제와 달리 손상된 미세혈관을 원천 복구하는 Tie2 활성화(타이바디) 및 이중항체(엘시텍) 기술을 보유한 보스턴 소재 바이오텍입니다. 핵심 물질 IGT-427(황반변성·당뇨병성 황반부종)을 기술이전한 파트너사를 글로벌 빅파마 머크(Merck)가 인수해 1조 원을 투입하며 대규모 임상 3상을 진행 중입니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">시가총액(약 1.2조 원) 대부분이 IGT-427 단일 파이프라인에 집중돼 있어 임상 3상에서 차질이 생기면 대안이 없는 전형적인 하이리스크·하이리턴 구조입니다. 또한 임상 3상 탑라인 결과 발표가 2028년, 상업화가 2030년으로 예정돼 있어 결과가 나오기까지 대기 시간이 매우 깁니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/950260/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/950260/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="인제니아테라퓨틱스 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/950260.png"
+                   alt="인제니아테라퓨틱스(950260) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/950260.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-yellow">
+        <div class="verdict-top">
+          <span class="verdict-pill">🟡 노랑 · 관망/실적확인</span>
+          <strong class="verdict-headline">머크 3상 매력적이나 단일 파이프라인 장기전</strong>
+        </div>
+        <p class="verdict-detail">신규 상장 패턴과 원천 기술은 돋보이지만 리스크도 그만큼 큽니다. 섣부른 확신보다 공시와 임상 진척을 꾸준히 추적하며 관망해야 합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="red" data-search="한화비전 489790 서구권 AI 영상보안(CCTV) 및 HBM TC본더(한화세미텍) 기업 26.11.28 빨강 · 주의/교체">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=vLONpau9r4c" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.11.28 ↗</a>
+            <span class="page-num">14 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">한화비전</h2>
+            <span class="ticker-code">489790</span>
+          </div>
+          <p class="sector-intro">서구권 AI 영상보안(CCTV) 및 HBM TC본더(한화세미텍) 기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">매출의 75%는 미주·유럽 등 서구권에서 중국산 배제 수혜를 받는 AI 영상보안(영업이익률 16%)에서, 25%는 자회사 한화세미텍의 반도체 후공정 장비(HBM TC본더)에서 발생합니다. 올해 3분기 상장 후 처음으로 분기 영업이익 1,000억 원을 돌파하며 본업과 실적은 견조합니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">안정적인 시큐리티 실적에도 주가는 SK하이닉스 설비투자에 종속된 한화세미텍과 AI 반도체 업황에 과도하게 연동돼 고점 대비 3분의 1 토막이 났습니다. SK하이닉스 신규 발주 지연과 한미반도체와의 TC본더 특허 맞소송(법원 조정 중) 등 불확실성이 겹쳐 있습니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/489790/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/489790/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="한화비전 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/489790.png"
+                   alt="한화비전(489790) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/489790.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 빨강 · 주의/교체</span>
+          <strong class="verdict-headline">PER 7~8배 바닥권이나 물타기 비추, 반등 시 축소</strong>
+        </div>
+        <p class="verdict-detail">AI 수익성 의문이 해소되기 전까지 싸다는 이유만으로 수급이 돌아오기 어렵습니다. 물타기하지 말고 반등이 나올 때마다 물량을 줄이는 전략이 유효합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="red" data-search="롯데이노베이트 286940 롯데그룹 IT서비스(SI/SM)·일반 데이터센터·전기차충전(EVSIS) 기업 26.11.28 빨강 · 주의/교체">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=vLONpau9r4c" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.11.28 ↗</a>
+            <span class="page-num">15 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">롯데이노베이트</h2>
+            <span class="ticker-code">286940</span>
+          </div>
+          <p class="sector-intro">롯데그룹 IT서비스(SI/SM)·일반 데이터센터·전기차충전(EVSIS) 기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">롯데지주가 66%를 보유한 구 롯데정보통신으로, 계열사 전산 시스템 구축(SI 75%, 이익률 2~3%)과 유지보수(SM 20%, 이익률 10%), 전기차 충전(5%)을 영위합니다. 서울·용인 등 4곳에서 데이터센터를 운영하며 장기 계약 기반 매출 비중을 늘리고 있습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">매출과 영업이익이 5년째 제자리걸음이며, 데이터센터도 시장이 열광하는 AI 데이터센터가 아닌 일반 데이터센터라 주가 수혜가 제한적입니다. 롯데그룹 전반의 체력 약화, 메타버스(칼리버스) 및 전기차 충전 적자에 더해 2027년 EVSIS 적격 IPO 실패 시 448억 원 규모의 풋옵션 상환 부담이 치명적입니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/286940/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/286940/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="롯데이노베이트 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/286940.png"
+                   alt="롯데이노베이트(286940) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/286940.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 빨강 · 주의/교체</span>
+          <strong class="verdict-headline">그룹 의존·자회사 적자·448억 풋옵션 삼중고</strong>
+        </div>
+        <p class="verdict-detail">시총 2,300억 원으로 싸 보이지만 싼 데는 이유가 있습니다. 데이터센터 외부 매출과 풋옵션 해결 전까지 매력이 없으므로 교체를 검토해야 합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="red" data-search="우리금융지주 316140 우리은행 중심 종합금융지주 (증권·생명보험 인수로 비은행 확대) 26.12.05 빨강 · 주의/교체">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=qkLocjj-8F8" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.12.05 ↗</a>
+            <span class="page-num">16 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">우리금융지주</h2>
+            <span class="ticker-code">316140</span>
+          </div>
+          <p class="sector-intro">우리은행 중심 종합금융지주 (증권·생명보험 인수로 비은행 확대)</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">2021년 완전 민영화 이후 우리투자증권 출범 및 동양생명·ABL생명 인수를 통해 취약했던 비은행 포트폴리오를 보강하며 종합금융그룹 체제를 갖췄습니다. 올해 3분기 순이익 1조 490억 원으로 두 분기 연속 1조 원을 돌파했고, 자사주 소각 확대와 내년 주주환원율 50% 목표 등 주주환원을 강화 중입니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">경쟁 금융지주 대비 은행 의존도가 여전히 높고, 인수한 동양생명·ABL생명의 3분기 합산 적자(270억 원)와 지급여력비율(K-ICS) 급락이 발목을 잡아 타 은행주 대비 주가가 소외됐습니다. 무엇보다 20년간 소외되던 은행주가 밸류업·배당 정책으로 90% 이상 급등하며 이미 호재를 대부분 선반영했습니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/316140/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/316140/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="우리금융지주 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/316140.png"
+                   alt="우리금융지주(316140) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/316140.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 빨강 · 주의/교체</span>
+          <strong class="verdict-headline">밸류업·배당 호재 선반영 완료, 추가 상승 동력 부족</strong>
+        </div>
+        <p class="verdict-detail">이미 나온 정책·배당 재료를 뛰어넘을 새 동력이 보이지 않습니다. 달리는 말에서 떨어질 위험을 경계하며 보수적으로 판단해야 합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="red" data-search="에스피소프트 443670 MS SPLA 소프트웨어 국내 1위 유통·클라우드·IDC IT솔루션 기업 26.12.05 빨강 · 주의/교체">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=qkLocjj-8F8" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.12.05 ↗</a>
+            <span class="page-num">17 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">에스피소프트</h2>
+            <span class="ticker-code">443670</span>
+          </div>
+          <p class="sector-intro">MS SPLA 소프트웨어 국내 1위 유통·클라우드·IDC IT솔루션 기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">가비아·KINX 계열사로, 마이크로소프트 서버형 소프트웨어(SPLA)를 월정액 형태로 유통하는 국내 점유율 70%의 1위 사업자(매출 50%)입니다. 자회사 인수를 통해 웹하드 중복 데이터 통합 클라우드(피플커넥트)와 IDC 운영 대행(유호스트, 30%)으로 외형을 키웠습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">본업이 빅테크(MS) 소프트웨어 단순 유통이라 기술 진입장벽과 성장성이 낮고 전사 영업이익률도 5~6%대에 머뭅니다. 그럼에도 PER 40배 수준의 고밸류에 놓여 있으며, 모회사 가비아·KINX 공개매수(중복상장 해소) 대상에서도 소액주주 보호 방안 없이 제외돼 M&amp;A 기대감의 근거가 약합니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/443670/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/443670/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="에스피소프트 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/443670.png"
+                   alt="에스피소프트(443670) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/443670.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 빨강 · 주의/교체</span>
+          <strong class="verdict-headline">저마진 유통·고밸류·테마 의존, 반등 시 전량 정리</strong>
+        </div>
+        <p class="verdict-detail">보안 발언이나 그룹 M&amp;A 기대감에 흔들리는 테마주 성격이 강합니다. 모아갈 종목이 아니므로 반등이나 급등이 나올 때 과감히 매도해야 합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="yellow" data-search="한올바이오파마 009420 자가면역질환 FcRn 억제제 신약개발 및 전문의약품 제약사 26.12.05 노랑 · 관망/실적확인">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=qkLocjj-8F8" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.12.05 ↗</a>
+            <span class="page-num">18 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">한올바이오파마</h2>
+            <span class="ticker-code">009420</span>
+          </div>
+          <p class="sector-intro">자가면역질환 FcRn 억제제 신약개발 및 전문의약품 제약사</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">대웅제약이 대주주로 매출의 90%는 국내 전문의약품(바이오탑·노르믹스 등)에서 나오지만, 시총 3조 원의 핵심 가치는 파트너사 이뮤노반트가 글로벌 임상을 진행 중인 FcRn 억제제 신약에 있습니다. 부작용이 있던 1세대(바토클리맙)를 접고 2세대 IMVT-1402에 집중해 최근 류마티스 관절염 임상에서 통계적 유의성을 입증했습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">임상 이벤트 결과에 따라 점하한가와 급등을 오가는 극단적 변동성을 보이며, 올해도 갑상선안병증 임상 미충족과 루푸스 개발 중단으로 주가가 출렁였습니다. 기업가치의 절반 이상(약 2.3조 원)을 차지하는 그레이브스병 임상 결과가 내년에 판가름 나는데, 성공 여부를 외부에서 확신할 수 없습니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/009420/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/009420/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="한올바이오파마 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/009420.png"
+                   alt="한올바이오파마(009420) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/009420.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-yellow">
+        <div class="verdict-top">
+          <span class="verdict-pill">🟡 노랑 · 관망/실적확인</span>
+          <strong class="verdict-headline">내년 그레이브스병 임상이 운명 결정, 기회·위기 공존</strong>
+        </div>
+        <p class="verdict-detail">대체 치료제가 없는 그레이브스병 임상에 성공하면 회사가 달라지지만 실패 시 급락 위험이 큽니다. 내년 핵심 임상 결과를 주시하며 신중히 대응해야 합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="red" data-search="풍산 103140 구리 가공(신동) 및 K9 포탄·미국 민간탄약(PMC) 방산 제조기업 26.12.12 빨강 · 주의/교체">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=1kp5pX5gyGw" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.12.12 ↗</a>
+            <span class="page-num">19 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">풍산</h2>
+            <span class="ticker-code">103140</span>
+          </div>
+          <p class="sector-intro">구리 가공(신동) 및 K9 포탄·미국 민간탄약(PMC) 방산 제조기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">매출은 구리 가공 신동 부문이 70%, 탄약 방산 부문이 30%지만, 신동 영업이익률이 1%대에 불과해 실제 회사 영업이익의 70~90%가 방산(특히 고마진 해외 수출과 미국 PMC)에서 나옵니다. K9 자주포 글로벌 점유율 확대와 러·우 전쟁 포탄 수요 폭증으로 큰 수혜를 입었습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">하반기 구리 가격·환율 하락과 연말 성과급 반영으로 3~4분기 수익성이 둔화되고 있습니다. 특히 오너 3세의 미국 국적 취득에 따른 승계 문제로 핵심 이익원인 방산 매각 추진과 노조 반대·가격 이견 무산이 겹치며 팔아도 악재, 안 팔아도 악재인 &#x27;외통수&#x27; 지배구조 리스크에 빠졌습니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/103140/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/103140/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="풍산 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/103140.png"
+                   alt="풍산(103140) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/103140.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 빨강 · 주의/교체</span>
+          <strong class="verdict-headline">방산 매각 외통수·K방산 고점 통과, 미련 버려라</strong>
+        </div>
+        <p class="verdict-detail">PER 7배로 싸 보이나 승계·지배구조 불신과 방산 섹터 사이클 종료가 겹쳤습니다. 향후 2~3년간 방산주는 보지 않는 편이 현명합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="red" data-search="대원미디어 048910 닌텐도 공식 총판 및 일본 캐릭터 IP 수입·유통·애니메이션 기업 26.12.12 빨강 · 주의/교체">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=1kp5pX5gyGw" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.12.12 ↗</a>
+            <span class="page-num">20 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">대원미디어</h2>
+            <span class="ticker-code">048910</span>
+          </div>
+          <p class="sector-intro">닌텐도 공식 총판 및 일본 캐릭터 IP 수입·유통·애니메이션 기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">닌텐도 코리아 공식 총판(국내 콘솔 점유율 60%)이자 짱구·도라에몽·지브리·치이카와 등 일본 인기 IP를 수입해 방송·출판·굿즈로 확장하는 IP 종합상사입니다. 올해 3분기 닌텐도 소프트웨어 판매와 지브리 제주, 극장판 흥행에 힘입어 사상 최대 분기 매출(1,280억 원)을 기록했습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">외형 매출은 크지만 대부분 해외 원작자에게 로열티를 지급하는 유통·상사 구조라 1~3분기 누적 영업이익률이 5% 수준에 불과한 근본적 한계가 있습니다. 진정한 기업가치 도약을 위해 필요한 자체 IP(아머드사우루스 등)가 아직 의미 있는 실적을 내지 못해 과거 급등 후 장기 침체를 반복하고 있습니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/048910/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/048910/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="대원미디어 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/048910.png"
+                   alt="대원미디어(048910) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/048910.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 빨강 · 주의/교체</span>
+          <strong class="verdict-headline">로열티 한계·자체 IP 부재, 바닥 차트에 속지 마라</strong>
+        </div>
+        <p class="verdict-detail">단기 실적 개선과 바닥 탈출처럼 보이는 차트 모양에 현혹되기 쉽지만, 히트 자체 IP가 나오기 전까지는 테마주 한계를 벗어나기 어렵습니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="yellow" data-search="이오테크닉스 039030 반도체 레이저 마커(글로벌 60%)·어닐링·커팅·PCB 드릴러 장비 기업 26.12.12 노랑 · 관망/실적확인">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=1kp5pX5gyGw" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.12.12 ↗</a>
+            <span class="page-num">21 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">이오테크닉스</h2>
+            <span class="ticker-code">039030</span>
+          </div>
+          <p class="sector-intro">반도체 레이저 마커(글로벌 60%)·어닐링·커팅·PCB 드릴러 장비 기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">국내에서 거의 유일하게 핵심 레이저 광원을 내재화했으며, 반도체 레이저 마커 국내 90%·글로벌 60% 점유율을 차지하는 독보적 장비사입니다. 미세화·고단층화에 필수적인 전공정 어닐링과 후공정 커팅·PCB 드릴러 호황으로 리드타임이 6개월 이상 밀려 안성 공장을 1조 원 CAPA로 증설 중입니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">개별 기업의 기술력과 실적 성장성은 흠잡을 데 없으나, 반도체 슈퍼사이클 기대감으로 주가가 먼저 크게 상승한 상태입니다. 현재는 개별 호재를 덮어버리는 AI·국내 반도체 섹터(삼성전자·SK하이닉스) 전반의 조정 흐름에 갇혀 있어 독자적인 반등이 쉽지 않습니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/039030/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/039030/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="이오테크닉스 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/039030.png"
+                   alt="이오테크닉스(039030) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/039030.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-yellow">
+        <div class="verdict-top">
+          <span class="verdict-pill">🟡 노랑 · 관망/실적확인</span>
+          <strong class="verdict-headline">최상급 기업이나 섹터 조정 국면, 매수 타이밍 보류</strong>
+        </div>
+        <p class="verdict-detail">회사는 매우 훌륭하지만 시장을 덮는 반도체·AI 섹터의 불확실성이 해소되고 주도주가 돌아서기 전까지는 주가 매력이 제한적입니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="yellow" data-search="리가켐바이오 141080 글로벌 ADC 플랫폼 &#x27;콘주올&#x27; 전문 바이오텍 (오리온 최대주주) 26.12.19 노랑 · 관망/실적확인">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=QHt5zYd4-Qk" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.12.19 ↗</a>
+            <span class="page-num">22 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">리가켐바이오</h2>
+            <span class="ticker-code">141080</span>
+          </div>
+          <p class="sector-intro">글로벌 ADC 플랫폼 &#x27;콘주올&#x27; 전문 바이오텍 (오리온 최대주주)</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">오리온 그룹(지분 약 25%)이 최대주주로 자금력과 신뢰도를 확보했으며, 자체 ADC 플랫폼 &#x27;콘주올&#x27;로 누적 14건(약 12조 원 규모)의 기술이전을 성사시켰습니다. 최근 영국 자회사 익수다를 통해 블록버스터 엔허투 내성 환자에게 효과를 보인 LCB14 임상 1상 초기 데이터를 발표하며 포스트 엔허투 시장을 겨냥하고 있습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">2년간 꾸준히 오른 주가가 올해 들어 신규 기술이전 부재, 중국 ADC 바이오텍과의 경쟁 격화, 5,000억 원 규모 국민성장펀드 제3자 배정 자금조달 이슈와 맞물려 1년 만에 상승분을 대부분 반납했습니다. 급락 이후 충분한 기간 조정(쉬는 시간)이 부족하고, 초기 1상 데이터의 과대해석과 임상 리스크를 경계해야 합니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/141080/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/141080/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="리가켐바이오 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/141080.png"
+                   alt="리가켐바이오(141080) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/141080.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-yellow">
+        <div class="verdict-top">
+          <span class="verdict-pill">🟡 노랑 · 관망/실적확인</span>
+          <strong class="verdict-headline">숨 고르기 필요, 내년 임상·기술이전 시너지 확인</strong>
+        </div>
+        <p class="verdict-detail">당장 급반등보다 기간 조정을 거치며 매물을 소화한 뒤, 내년 LCB14 중국 3상 종료·LCB84 학회 발표 등 이벤트와 맞물릴 때 기회를 노려볼 만합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="yellow" data-search="한국공항 005430 한진그룹 계열 국내 최대 항공기 지상조업·화물조업·급유 전문기업 26.12.19 노랑 · 관망/실적확인">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=QHt5zYd4-Qk" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.12.19 ↗</a>
+            <span class="page-num">23 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">한국공항</h2>
+            <span class="ticker-code">005430</span>
+          </div>
+          <p class="sector-intro">한진그룹 계열 국내 최대 항공기 지상조업·화물조업·급유 전문기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">대한항공이 약 60% 지분을 보유한 국내 최대 항공기 지상조업사로, 항공기 견인·화물 탑재·급유·기내 청소 등 운항 편수에 연동되는 안정적 사업을 영위합니다. 올해 1분기 어닝서프라이즈와 3분기 사상 최대 매출(1,800억 원 돌파), 중국 등 그룹 외 신규 고객 물량 20% 증가로 실적이 탄탄합니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">대한항공-아시아나 통합에 따른 아시아나에어포트와의 조업사 합병 기대감으로 하반기 주가가 이미 꽤 올랐지만, 실제 조업사 합병 여부와 조건은 아직 미정입니다. 합병을 통한 규모의 경제 효과를 제외하면 본업 자체의 높은 외형 성장성을 기대하기 어렵습니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/005430/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/005430/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="한국공항 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/005430.png"
+                   alt="한국공항(005430) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/005430.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-yellow">
+        <div class="verdict-top">
+          <span class="verdict-pill">🟡 노랑 · 관망/실적확인</span>
+          <strong class="verdict-headline">신규 진입 만류, 보유자는 합병 이슈 급등 시 매도</strong>
+        </div>
+        <p class="verdict-detail">PER 7배 수준이고 합병 재료가 아직 살아있으나 이미 주가가 오른 상태입니다. 장기 보유보다 향후 조업사 합병 확정 이슈로 튈 때 매도 기회로 삼아야 합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="red" data-search="한화갤러리아 452260 압구정 명품관 중심 백화점 및 하이엔드 부동산 개발 기업 26.12.19 빨강 · 주의/교체">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=QHt5zYd4-Qk" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.12.19 ↗</a>
+            <span class="page-num">24 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">한화갤러리아</h2>
+            <span class="ticker-code">452260</span>
+          </div>
+          <p class="sector-intro">압구정 명품관 중심 백화점 및 하이엔드 부동산 개발 기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">백화점 매출이 90%를 차지하며 그중 압구정 명품관이 전체 매출의 40~50%를 책임지는 구조로, 한화 인적분할 후 김동선 사장 산하 신설 지주사로 편입됐습니다. 백화점 성장 한계를 넘기 위해 9,000억 원 규모 압구정 명품관 재건축과 4,500억 원대 순화동·신사동 하이엔드 부동산 개발을 추진 중입니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">압구정점을 제외한 지방 4개 점포가 모두 역성장 중이며, 예상 영업이익(400억 원 안팎)의 상당 부분이 이자비용으로 빠져나가는 데다 대전 타임월드 매각 협상마저 결렬됐습니다. 인적분할·파이브가이즈 매각 등 지배구조 이슈로 급등했던 재료가 소진됐고, 부동산 개발 성과는 빨라야 2031년 이후에나 가시화됩니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/452260/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/452260/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="한화갤러리아 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/452260.png"
+                   alt="한화갤러리아(452260) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/452260.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 빨강 · 주의/교체</span>
+          <strong class="verdict-headline">재료 소진·이자 부담·성과 장기화, 종목 교체 권장</strong>
+        </div>
+        <p class="verdict-detail">PBR 0.5배라는 수치만 보고 저평가라 확대해석하면 안 됩니다. 주가에 반영될 재료는 이미 다 나왔으므로 다른 종목으로 교체하는 편이 현명합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="yellow" data-search="에스피지 058610 소형 기어드모터 국내 1위 및 로봇용 정밀 감속기·액추에이터 기업 26.12.26 노랑 · 관망/실적확인">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=Q0fHTsOVq_0" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.12.26 ↗</a>
+            <span class="page-num">25 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">에스피지</h2>
+            <span class="ticker-code">058610</span>
+          </div>
+          <p class="sector-intro">소형 기어드모터 국내 1위 및 로봇용 정밀 감속기·액추에이터 기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">표준 AC 기어드모터 국내 1위(점유율 50% 이상)이자 수출 비중 70%의 모터 전문기업으로, 레인보우로보틱스에 로봇용 정밀 감속기를 공급하며 로보틱스 영역으로 확장 중입니다. 북미 빅테크향 휴머노이드 액추에이터 샘플 공급 임박과 중국의 보행로봇·관절 수출 허가제 시행에 따른 반사이익이 기대됩니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">공장 자동화·가전 등 기존 본업이 매출의 90% 이상인데 3분기 영업이익이 30% 급감하고 순손실로 적자 전환하는 등 본업이 부진합니다. 정작 주가를 움직이는 로봇용 감속기 매출 비중은 아직 5% 미만이며, 2조 4,000억 원대 시가총액은 본업 실적만으로 설명하기 어려운 테마주 성격이 짙습니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/058610/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/058610/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="에스피지 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/058610.png"
+                   alt="에스피지(058610) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/058610.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-yellow">
+        <div class="verdict-top">
+          <span class="verdict-pill">🟡 노랑 · 관망/실적확인</span>
+          <strong class="verdict-headline">1년 조정으로 거품 완화, 1월 CES 모멘텀 지켜볼 만</strong>
+        </div>
+        <p class="verdict-detail">로봇 실적 숫자가 아직 안 찍히는 한계는 분명하나, 올해 충분히 조정을 받아 거품이 많이 빠졌습니다. 매수가가 무리 없다면 1월 CES 레인보우로보틱스 휴머노이드 공개 반응을 보며 보유해 볼 만합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="red" data-search="가온전선 000500 LS전선 계열 전력 케이블 및 북미 AI 데이터센터 버스덕트(LSCS) 기업 26.12.26 빨강 · 주의/교체">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=Q0fHTsOVq_0" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.12.26 ↗</a>
+            <span class="page-num">26 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">가온전선</h2>
+            <span class="ticker-code">000500</span>
+          </div>
+          <p class="sector-intro">LS전선 계열 전력 케이블 및 북미 AI 데이터센터 버스덕트(LSCS) 기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">저마진 내수 배전 케이블(이익률 3%) 중심에서 벗어나 작년 미국 법인(LSCS)을 100% 자회사로 편입하며 북미 전력 인프라 기업으로 탈바꿈했습니다. AI 데이터센터용 대용량 배전반인 버스덕트 매출이 1년 만에 6배 폭증하고 미국 빅테크 4조 원 장기 계약을 따내며 수주잔고가 1조 원으로 5배 급증했습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">2024년 3만 원대던 주가가 올해 35만 원까지 10배 이상 폭등하며 펀더멘털 개선 스토리를 이미 주가에 반영하고도 남았습니다. 버스덕트가 그룹사(LS전선·LS에코에너지) 제조 물량을 판매하는 상품 매출 구조라 마진 배분 이슈가 있고, 미국 민주당 중간선거 승리 이후 AI 데이터센터 정책 변수에 크게 흔들리고 있습니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/000500/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/000500/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="가온전선 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/000500.png"
+                   alt="가온전선(000500) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/000500.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-red">
+        <div class="verdict-top">
+          <span class="verdict-pill">🔴 빨강 · 주의/교체</span>
+          <strong class="verdict-headline">10배 폭등 &#x27;금단의 열매&#x27;, 호재 선반영으로 장기 정체 우려</strong>
+        </div>
+        <p class="verdict-detail">3분기 사상 최대 실적에도 주가가 멈춘 것은 이미 모든 호재를 다 당겨 썼기 때문입니다. 대형주 급등 후유증으로 수년간 묶일 수 있으니 경계해야 합니다.</p>
+      </footer>
+    </article>
+    
+    <article class="brief-card company-card" data-category="yellow" data-search="디아이 003160 삼성전자 번인테스터·SK하이닉스 HBM 웨이퍼테스터 양대 축 검사장비 기업 26.12.26 노랑 · 관망/실적확인">
+      <div class="card-inner">
+        <header class="card-header">
+          <div class="meta-row">
+            <a class="badge-date" href="https://www.youtube.com/watch?v=Q0fHTsOVq_0" target="_blank" rel="noopener noreferrer" title="유튜브 원문 영상 보기">📅 26.12.26 ↗</a>
+            <span class="page-num">27 / 27</span>
+          </div>
+          <div class="title-row">
+            <h2 class="company-title">디아이</h2>
+            <span class="ticker-code">003160</span>
+          </div>
+          <p class="sector-intro">삼성전자 번인테스터·SK하이닉스 HBM 웨이퍼테스터 양대 축 검사장비 기업</p>
+        </header>
+
+        <div class="three-part-grid">
+          <section class="content-box fact-box">
+            <div class="box-title">🔍 핵심 사업 구조</div>
+            <p class="box-text">매출의 90%가 반도체 검사장비에서 나오며, 본사(디아이)는 삼성전자에 DRAM·NAND 번인테스터를, 지분 70% 자회사 디지털프론티어는 SK하이닉스에 HBM 웨이퍼테스터를 공급합니다. SK하이닉스 장비 국산화 수혜로 올해 3분기 매출 2,177억 원·영업이익 약 600억 원의 폭발적 성장을 기록했습니다.</p>
+          </section>
+
+          <section class="content-box risk-box">
+            <div class="box-title">⚠️ 핵심 리스크</div>
+            <p class="box-text">3분기 어닝서프라이즈에 4분기 실적이 일부 선반영돼 4분기 매출 감소가 예상되며, 삼성·SK하이닉스 두 고객사에 집중돼 발주가 끊기면 이익이 급감하는 전형적인 사이클 업종입니다. AI 반도체 섹터 불확실성으로 주가 변동성이 크며, 고점 대비 조정은 받았으나 신고점 돌파는 쉽지 않아 보입니다.</p>
+          </section>
+
+          <section class="content-box chart-box">
+            <div class="chart-header">
+              <span class="chart-title"><span class="npay-badge">Npay 증권</span> 주봉 차트</span>
+              <span class="chart-hint">길게 눌러 이동 (클릭 가능) ↗</span>
+            </div>
+            <a class="chart-link longpress-target"
+               href="https://m.stock.naver.com/domestic/stock/003160/chart"
+               data-href="https://m.stock.naver.com/domestic/stock/003160/chart"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="디아이 Npay 증권 주봉 차트 보기">
+              <img src="https://ssl.pstatic.net/imgfinance/chart/item/candle/week/003160.png"
+                   alt="디아이(003160) Npay 증권 주봉 차트"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='https://ssl.pstatic.net/imgfinance/chart/item/area/year/003160.png';" />
+              <div class="press-progress-track"><div class="press-progress-bar"></div></div>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <footer class="verdict-banner banner-yellow">
+        <div class="verdict-top">
+          <span class="verdict-pill">🟡 노랑 · 관망/실적확인</span>
+          <strong class="verdict-headline">내년 삼성향 성장 기대, 지금 매도보다 내년 반등 시점 노려라</strong>
+        </div>
+        <p class="verdict-detail">내년 삼성전자 필리핀·베트남 후공정 증설과 1분기 신규 수주 여부가 핵심입니다. 신고점 돌파는 어렵더라도 보유자는 당장 팔기보다 내년 반등 시 매도 기회를 노려볼 만합니다.</p>
+      </footer>
+    </article>
+    
+    <div class="empty-state" id="emptyState">검색 또는 필터 조건에 일치하는 카드가 없습니다.</div>
+  </main>
+
+  <footer class="page-footer">
+    본 리포트는 이반장tv [주식 수사반장] 2026년 10월 5주차~12월 4주차(총 9편) 영상 내용을 정리한 참고 자료이며, 최종 투자 판단과 책임은 투자자 본인에게 있습니다.<br />
+    주봉 차트 이미지는 Npay 증권(stock.naver.com) 실시간 제공 이미지를 연동했으며, 차트를 길게 누르거나 클릭하면 Npay 증권 상세 차트 페이지로 이동합니다.
+  </footer>
+
+  <div class="toast" id="toast">Npay 증권 차트 페이지로 이동합니다...</div>
+
+  <script>
+    (function () {
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const searchInput = document.getElementById("searchInput");
+      const cards = document.querySelectorAll(".brief-card");
+      const emptyState = document.getElementById("emptyState");
+      const visibleCount = document.getElementById("visibleCount");
+      const viewToggle = document.getElementById("viewToggle");
+      const deckContainer = document.getElementById("deckContainer");
+      const toast = document.getElementById("toast");
+
+      let activeFilter = "all";
+
+      function applyFilters() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        let shown = 0;
+
+        cards.forEach((card) => {
+          const cat = card.dataset.category;
+          const text = (card.dataset.search || "").toLowerCase();
+          const matchCat = activeFilter === "all" || cat === activeFilter;
+          const matchSearch = !q || text.includes(q);
+          const visible = matchCat && matchSearch;
+          card.classList.toggle("hidden", !visible);
+          if (visible) shown++;
+        });
+
+        visibleCount.textContent = "표시 중: " + shown + "장";
+        emptyState.style.display = shown === 0 ? "block" : "none";
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.dataset.filter;
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener("input", applyFilters);
+
+      viewToggle.addEventListener("click", () => {
+        const isSingle = deckContainer.classList.toggle("single-col");
+        viewToggle.textContent = isSingle ? "그리드 보기" : "1열 집중 보기";
+      });
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1800);
+      }
+
+      // Long-press (550ms) handler for Npay Securities chart images (works alongside standard click)
+      const LONG_PRESS_MS = 550;
+      document.querySelectorAll(".longpress-target").forEach((el) => {
+        let timer = null;
+        let triggered = false;
+
+        const startPress = () => {
+          triggered = false;
+          el.classList.add("pressing");
+          timer = setTimeout(() => {
+            triggered = true;
+            el.classList.remove("pressing");
+            const url = el.getAttribute("data-href");
+            if (url) {
+              showToast("Npay 증권 주봉 차트 페이지를 엽니다 ↗");
+              window.open(url, "_blank", "noopener,noreferrer");
+            }
+          }, LONG_PRESS_MS);
+        };
+
+        const cancelPress = () => {
+          if (timer) {
+            clearTimeout(timer);
+            timer = null;
+          }
+          el.classList.remove("pressing");
+        };
+
+        el.addEventListener("touchstart", startPress, { passive: true });
+        el.addEventListener("touchend", cancelPress);
+        el.addEventListener("touchmove", cancelPress);
+        el.addEventListener("touchcancel", cancelPress);
+
+        el.addEventListener("mousedown", (e) => {
+          if (e.button !== 0) return;
+          startPress();
+        });
+        el.addEventListener("mouseup", cancelPress);
+        el.addEventListener("mouseleave", cancelPress);
+
+        el.addEventListener("click", (e) => {
+          if (triggered) {
+            e.preventDefault();
+            triggered = false;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
